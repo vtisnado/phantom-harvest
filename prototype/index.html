@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phantom Harvest: Corn crop report, Story County, Iowa (SAMPLE)</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="theme-color" content="#0f1410">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="icon-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r="0.6" fill="currentColor"/>
+  </symbol>
+  <symbol id="icon-leaf" viewBox="0 0 64 64">
+    <path d="M32 8c-12 6-18 16-16 28 1 8 8 14 16 16 8-2 15-8 16-16 2-12-4-22-16-28z" fill="currentColor"/>
+    <path d="M32 16v38M32 29l-8-6M32 38l9-7M32 46l-7-5" stroke="#0f1410" stroke-width="3" stroke-linecap="round" fill="none"/>
+  </symbol>
+</svg>
+
+<div class="sample-banner" role="note">
+  SAMPLE DATA: this page shows made-up numbers to test the design. It is not a real assessment.
+</div>
+
+<main>
+
+  <header>
+    <p class="wordmark"><svg aria-hidden="true" focusable="false"><use href="#icon-leaf"/></svg>Phantom <span>Harvest</span></p>
+    <h1>Corn crop report: Story County, Iowa</h1>
+    <p class="muted">Report date: 2026-07-15</p>
+  </header>
+
+  <!-- 1. Risk summary -->
+  <section class="risk" aria-labelledby="risk-h">
+    <h2 id="risk-h"><span class="icon" aria-hidden="true">!</span> Moderate risk</h2>
+    <p>Your corn is at moderate risk: it has been much drier than normal, and local news reports corn pests nearby.</p>
+  </section>
+
+  <!-- 2. Cited claims -->
+  <section aria-labelledby="why-h">
+    <h2 id="why-h">Why we say this</h2>
+    <ul class="claims">
+      <li>
+        Rainfall from June 1 to July 14 was 6.7 inches. That is 27% below the
+        <span>10-year average<button class="info" popovertarget="tip-avg" aria-label="What is the 10-year average?"><svg aria-hidden="true" focusable="false"><use href="#icon-info"/></svg></button></span>
+        for the same dates.
+        <a class="cite" href="#source-weather" aria-label="Source 1: Open-Meteo">1</a>
+      </li>
+      <li>
+        Cornfields are losing water to the air faster than rain is replacing it (this is called
+        <span>evapotranspiration<button class="info" popovertarget="tip-et" aria-label="What is evapotranspiration?"><svg aria-hidden="true" focusable="false"><use href="#icon-info"/></svg></button></span>).
+        <a class="cite" href="#source-weather" aria-label="Source 1: Open-Meteo">1</a>
+      </li>
+      <li>
+        The cash price for corn is $4.15 per
+        <span>bushel<button class="info" popovertarget="tip-bushel" aria-label="What is a bushel?"><svg aria-hidden="true" focusable="false"><use href="#icon-info"/></svg></button></span>,
+        about 9% below the 10-year average.
+        <a class="cite" href="#source-market" aria-label="Source 2: USDA NASS QuickStats">2</a>
+      </li>
+      <li>
+        Two local news stories in the last 14 days mention corn pests in central Iowa.
+        <a class="cite" href="#source-news" aria-label="Source 3: GDELT">3</a>
+      </li>
+    </ul>
+    <p class="hint">The numbered circles show where each fact came from. Tap one to jump to the source.</p>
+  </section>
+
+  <!-- 3. Historical reference -->
+  <section aria-labelledby="hist-h">
+    <h2 id="hist-h">
+      This year compared with past years
+      <button class="info" popovertarget="tip-avg" aria-label="What is the 10-year average?"><svg aria-hidden="true" focusable="false"><use href="#icon-info"/></svg></button>
+    </h2>
+
+    <div class="charts">
+
+      <!-- Rainfall -->
+      <figure class="chart">
+        <div class="name">Rainfall <a class="cite" href="#source-weather" aria-label="Source 1: Open-Meteo">1</a></div>
+        <p class="muted">June 1 to July 14, each year</p>
+        <p class="big">6.7 <span>inches</span></p>
+        <span class="chip warn">27% below the 10-year average</span>
+        <div class="plot" role="img" aria-label="Rainfall, 2026: 6.7 inches. 27% below the 10-year average. Average of the previous 10 years: 9.2 inches.">
+          <div class="bars">
+            <div class="bar" style="height:81.7%"></div>
+            <div class="bar" style="height:67.5%"></div>
+            <div class="bar" style="height:86.7%"></div>
+            <div class="bar" style="height:93.3%"></div>
+            <div class="bar" style="height:65.8%"></div>
+            <div class="bar" style="height:75%"></div>
+            <div class="bar" style="height:56.7%"></div>
+            <div class="bar" style="height:84.2%"></div>
+            <div class="bar" style="height:79.2%"></div>
+            <div class="bar" style="height:72.5%"></div>
+            <div class="bar now warn" style="height:55.8%"></div>
+          </div>
+          <div class="baseline" style="bottom:76.3%"><span class="baseline-label">Avg 9.2 in</span></div>
+        </div>
+        <div class="years" aria-hidden="true"><span>'16</span><span>'17</span><span>'18</span><span>'19</span><span>'20</span><span>'21</span><span>'22</span><span>'23</span><span>'24</span><span>'25</span><span>'26</span></div>
+        <ul class="legend"><li><i class="l-now"></i>This year</li><li><i class="l-past"></i>Past years</li><li><i class="l-avg"></i>10-year average</li></ul>
+        <ul class="sr-only"><li>2016: 9.8 inches</li><li>2017: 8.1</li><li>2018: 10.4</li><li>2019: 11.2</li><li>2020: 7.9</li><li>2021: 9.0</li><li>2022: 6.8</li><li>2023: 10.1</li><li>2024: 9.5</li><li>2025: 8.7</li><li>2026: 6.7</li></ul>
+      </figure>
+
+      <!-- Price -->
+      <figure class="chart">
+        <div class="name">Corn price <a class="cite" href="#source-market" aria-label="Source 2: USDA NASS QuickStats">2</a></div>
+        <p class="muted">Yearly average price received</p>
+        <p class="big">$4.15 <span>per bushel</span></p>
+        <span class="chip warn">9% below the 10-year average</span>
+        <div class="plot" role="img" aria-label="Corn price, 2026: 4.15 dollars per bushel. 9% below the 10-year average. Average of the previous 10 years: 4.58 dollars.">
+          <div class="bars">
+            <div class="bar" style="height:50%"></div>
+            <div class="bar" style="height:48.6%"></div>
+            <div class="bar" style="height:50%"></div>
+            <div class="bar" style="height:54.3%"></div>
+            <div class="bar" style="height:77.1%"></div>
+            <div class="bar" style="height:92.9%"></div>
+            <div class="bar" style="height:94.3%"></div>
+            <div class="bar" style="height:67.1%"></div>
+            <div class="bar" style="height:61.4%"></div>
+            <div class="bar" style="height:58.6%"></div>
+            <div class="bar now warn" style="height:59.3%"></div>
+          </div>
+          <div class="baseline" style="bottom:65.4%"><span class="baseline-label">Avg $4.58</span></div>
+        </div>
+        <div class="years" aria-hidden="true"><span>'16</span><span>'17</span><span>'18</span><span>'19</span><span>'20</span><span>'21</span><span>'22</span><span>'23</span><span>'24</span><span>'25</span><span>'26</span></div>
+        <ul class="legend"><li><i class="l-now"></i>This year</li><li><i class="l-past"></i>Past years</li><li><i class="l-avg"></i>10-year average</li></ul>
+        <ul class="sr-only"><li>2016: 3.50 dollars</li><li>2017: 3.40</li><li>2018: 3.50</li><li>2019: 3.80</li><li>2020: 5.40</li><li>2021: 6.50</li><li>2022: 6.60</li><li>2023: 4.70</li><li>2024: 4.30</li><li>2025: 4.10</li><li>2026: 4.15</li></ul>
+      </figure>
+
+      <!-- Yield, with one missing year -->
+      <figure class="chart">
+        <div class="name">Corn yield <a class="cite" href="#source-market" aria-label="Source 2: USDA NASS QuickStats">2</a></div>
+        <p class="muted">Bushels harvested per acre</p>
+        <p class="big">188 <span>bushels per acre</span></p>
+        <span class="chip warn">6% below the 9-year average</span>
+        <p class="muted" style="margin-top:.5rem">
+          2021 is "n/a": the government source did not publish a number, so it is left out of the average.
+          <button class="info" popovertarget="tip-na" aria-label="Why is one year not available?"><svg aria-hidden="true" focusable="false"><use href="#icon-info"/></svg></button>
+        </p>
+        <div class="plot" role="img" aria-label="Corn yield, 2026: 188 bushels per acre. 6% below the 9-year average. 2021 not available.">
+          <div class="bars">
+            <div class="bar" style="height:87.3%"></div>
+            <div class="bar" style="height:89.1%"></div>
+            <div class="bar" style="height:91.4%"></div>
+            <div class="bar" style="height:89.5%"></div>
+            <div class="bar" style="height:93.2%"></div>
+            <div class="bar na">n/a</div>
+            <div class="bar" style="height:86.4%"></div>
+            <div class="bar" style="height:92.3%"></div>
+            <div class="bar" style="height:94.5%"></div>
+            <div class="bar" style="height:91.4%"></div>
+            <div class="bar now warn" style="height:85.5%"></div>
+          </div>
+          <div class="baseline" style="bottom:90.5%"><span class="baseline-label">Avg 199</span></div>
+        </div>
+        <div class="years" aria-hidden="true"><span>'16</span><span>'17</span><span>'18</span><span>'19</span><span>'20</span><span>'21</span><span>'22</span><span>'23</span><span>'24</span><span>'25</span><span>'26</span></div>
+        <ul class="legend"><li><i class="l-now"></i>This year</li><li><i class="l-past"></i>Past years</li><li><i class="l-avg"></i>Average</li></ul>
+        <ul class="sr-only"><li>2016: 192</li><li>2017: 196</li><li>2018: 201</li><li>2019: 197</li><li>2020: 205</li><li>2021: not available</li><li>2022: 190</li><li>2023: 203</li><li>2024: 208</li><li>2025: 201</li><li>2026: 188</li></ul>
+      </figure>
+
+    </div>
+  </section>
+
+  <!-- 4. Recommendation -->
+  <section class="rec" aria-labelledby="rec-h">
+    <h2 id="rec-h">What to do</h2>
+    <p>
+      Walk your fields this week and look for pest damage on leaves. Check soil moisture.
+      Ask your local extension office about pest treatment if you find damage.
+      <a class="cite" href="#source-weather" aria-label="Source 1: Open-Meteo">1</a>
+      <a class="cite" href="#source-news" aria-label="Source 3: GDELT">3</a>
+    </p>
+  </section>
+
+  <!-- 5. Sources -->
+  <section aria-labelledby="src-h">
+    <h2 id="src-h">Where the facts came from</h2>
+    <div class="sources">
+
+      <article class="source" id="source-weather">
+        <h3><span class="cite" style="margin:0">1</span>
+          Open-Meteo Historical Weather
+          <button class="info" popovertarget="tip-openmeteo" aria-label="What is Open-Meteo?"><svg aria-hidden="true" focusable="false"><use href="#icon-info"/></svg></button>
+        </h3>
+        <dl>
+          <div><dt>What it gave us: </dt><dd>Daily rainfall and water loss from plants and soil for Story County, 2016 to 2026.</dd></div>
+          <div><dt>Retrieved: </dt><dd>2026-07-15</dd></div>
+          <div><dt>Status: </dt><dd>✓ Retrieved</dd></div>
+          <div class="row"><dt>Exact query: </dt><dd><a href="https://archive-api.open-meteo.com/v1/archive?latitude=42.04&amp;longitude=-93.47&amp;daily=precipitation_sum,et0_fao_evapotranspiration" rel="noopener noreferrer">archive-api.open-meteo.com/v1/archive?latitude=42.04&amp;longitude=-93.47&amp;daily=precipitation_sum,et0_fao_evapotranspiration</a></dd></div>
+        </dl>
+      </article>
+
+      <article class="source" id="source-market">
+        <h3><span class="cite" style="margin:0">2</span>
+          USDA NASS QuickStats
+          <button class="info" popovertarget="tip-nass" aria-label="What is USDA NASS QuickStats?"><svg aria-hidden="true" focusable="false"><use href="#icon-info"/></svg></button>
+        </h3>
+        <dl>
+          <div><dt>What it gave us: </dt><dd>Corn price received and yield per acre for Story County and Iowa.</dd></div>
+          <div><dt>Retrieved: </dt><dd>2026-07-15</dd></div>
+          <div><dt>Status: </dt><dd>✓ Retrieved</dd></div>
+          <div class="row"><dt>Exact query: </dt><dd><a href="https://quickstats.nass.usda.gov/api/api_GET/?commodity_desc=CORN&amp;state_alpha=IA" rel="noopener noreferrer">quickstats.nass.usda.gov/api/api_GET/?commodity_desc=CORN&amp;state_alpha=IA</a></dd></div>
+        </dl>
+      </article>
+
+      <article class="source" id="source-news">
+        <h3><span class="cite" style="margin:0">3</span>
+          GDELT news index
+          <button class="info" popovertarget="tip-gdelt" aria-label="What is GDELT?"><svg aria-hidden="true" focusable="false"><use href="#icon-info"/></svg></button>
+        </h3>
+        <dl>
+          <div><dt>What it gave us: </dt><dd>News articles from the last 14 days that mention corn pests, fire or severe weather in Iowa.</dd></div>
+          <div><dt>Retrieved: </dt><dd>2026-07-15</dd></div>
+          <div><dt>Status: </dt><dd>✓ Retrieved</dd></div>
+          <div class="row"><dt>Exact query: </dt><dd><a href="https://api.gdeltproject.org/api/v2/doc/doc?query=corn%20pest%20Iowa&amp;mode=artlist&amp;timespan=14d" rel="noopener noreferrer">api.gdeltproject.org/api/v2/doc/doc?query=corn pest Iowa&amp;mode=artlist&amp;timespan=14d</a></dd></div>
+        </dl>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 6. Design preview of the failure state (not part of a normal report) -->
+  <section aria-labelledby="fail-h">
+    <h2 id="fail-h">Design preview: what a failed source looks like</h2>
+    <p class="preview-note">Shown only so you can review the look. In a real report this card replaces the normal card for the failed source, and no value from that source appears anywhere.</p>
+    <article class="source unavailable">
+      <h3><span class="cite" style="margin:0">3</span> GDELT news index</h3>
+      <p role="alert">✕ Unavailable. We could not reach GDELT news index, so this report shows no news information. We did not guess.</p>
+    </article>
+  </section>
+
+</main>
+
+<!-- Info tips: one pattern, click/tap to open, Escape or outside click to close -->
+<div id="tip-avg" class="tip" popover><strong>10-year average</strong>We add up the same measurement for each of the last 10 years and divide by 10. It shows what is usual for this time of year.</div>
+<div id="tip-et" class="tip" popover><strong>Evapotranspiration</strong>The amount of water that leaves the field each day, both from the soil surface and from the corn plants themselves. When it is higher than rainfall, the soil dries out.</div>
+<div id="tip-bushel" class="tip" popover><strong>Bushel</strong>A standard farm measure for grain. For corn, one bushel weighs about 56 pounds.</div>
+<div id="tip-na" class="tip" popover><strong>Why is a year "n/a"?</strong>The government source did not publish a number for that year. We show "n/a" and leave it out of the average. We never fill in a guess.</div>
+<div id="tip-openmeteo" class="tip" popover><strong>Open-Meteo</strong>A free weather service that keeps daily records from weather stations and satellites going back decades.</div>
+<div id="tip-nass" class="tip" popover><strong>USDA NASS QuickStats</strong>NASS is the statistics office of the US Department of Agriculture. QuickStats is its public database of farm surveys and census numbers.</div>
+<div id="tip-gdelt" class="tip" popover><strong>GDELT</strong>A free project that collects news stories from around the world and lets us search them by topic and place.</div>
+
+</body>
+</html>
