@@ -142,9 +142,6 @@ const { title, description = 'Plain-language corn crop risk report for Story Cou
   /* Anchors clear the sticky header. */
   :global(section[id]) { scroll-margin-top: 8.5rem; }
 
-  /* Temporary: empty sections need height so the nav highlight can be tested.
-     Each later round removes this class from the section it builds. */
-  :global(.placeholder) { min-height: 60vh; }
 
   @media (prefers-reduced-motion: reduce) {
     .blob { animation: none; }

@@ -56,7 +56,7 @@ function onEnter() {
         <span v-if="view.rain" class="rain" aria-hidden="true"><i></i><i></i><i></i></span>
       </h3>
       <p class="value">{{ view.num }}{{ view.sep }}<span class="unit">{{ view.unit }}</span></p>
-      <ZonePill :zone="view.zone" :text="view.pill" style="margin-top: 0.5rem" />
+      <ZonePill :zone="view.zone" :text="view.pill" style="margin-top: 0.7rem" />
     </div>
   </article>
 </template>

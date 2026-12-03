@@ -1,0 +1,26 @@
+{
+  "_note": "Sample source statuses for UI development. The data pipeline replaces this file with the real retrieval results.",
+  "sources": [
+    {
+      "id": "weather",
+      "name": "Open-Meteo Historical Weather",
+      "provides": "Daily rainfall and evapotranspiration for Story County, 2012 to 2026.",
+      "endpoint": "archive-api.open-meteo.com/v1/archive?latitude=42.04&longitude=-93.47",
+      "status": "retrieved"
+    },
+    {
+      "id": "market",
+      "name": "USDA NASS QuickStats",
+      "provides": "Corn price received and yield per acre for Story County and Iowa.",
+      "endpoint": "quickstats.nass.usda.gov/api/api_GET/?commodity_desc=CORN&state_alpha=IA",
+      "status": "retrieved"
+    },
+    {
+      "id": "news",
+      "name": "GDELT news index",
+      "provides": "News about corn pests, storms and drought in central Iowa.",
+      "endpoint": "api.gdeltproject.org/api/v2/doc/doc",
+      "status": "retrieved"
+    }
+  ]
+}

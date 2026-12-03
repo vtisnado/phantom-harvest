@@ -1,4 +1,4 @@
-import type { ReportFile, Zone } from '../data/report-types';
+import type { ReportFile, SourcesFile, Zone } from '../data/report-types';
 import { valueToZone } from './gauge';
 
 /** Thrown when report data is malformed. The message names the field path. */
@@ -132,6 +132,12 @@ export function parseReportFile(input: unknown): ReportFile {
     });
   }
 
+  // A selected year must have a bar in the history charts.
+  seasons.forEach((s, i) => {
+    const y = (s as { year: number }).year;
+    if (!(hy as number[]).includes(y)) fail(`seasons[${i}].year`, `year ${y} is not in history.years`);
+  });
+
   arr(f.actions, 'actions').forEach((a, i) => {
     const p = `actions[${i}]`;
     const act = rec(a, p);
@@ -139,4 +145,32 @@ export function parseReportFile(input: unknown): ReportFile {
   });
 
   return input as ReportFile;
+}
+
+/**
+ * Validate the sources file. Ids must be weather, market or news, and unique.
+ * Never repairs a value.
+ */
+export function parseSourcesFile(input: unknown): SourcesFile {
+  const f = rec(input, 'file');
+  str(f._note, '_note');
+
+  const list = arr(f.sources, 'sources');
+  if (list.length === 0) fail('sources', 'must not be empty');
+  const seen = new Set<string>();
+  list.forEach((item, i) => {
+    const p = `sources[${i}]`;
+    const s = rec(item, p);
+    if (!SOURCES.includes(s.id as string)) fail(`${p}.id`, `must be one of ${SOURCES.join(', ')}`);
+    if (seen.has(s.id as string)) fail(`${p}.id`, `duplicate id "${String(s.id)}"`);
+    seen.add(s.id as string);
+    str(s.name, `${p}.name`);
+    str(s.provides, `${p}.provides`);
+    str(s.endpoint, `${p}.endpoint`);
+    if (s.status !== 'retrieved' && s.status !== 'unavailable') {
+      fail(`${p}.status`, 'must be "retrieved" or "unavailable"');
+    }
+  });
+
+  return input as SourcesFile;
 }

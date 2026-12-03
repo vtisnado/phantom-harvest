@@ -36,3 +36,16 @@ export interface ReportFile {
   history: History;
   actions: Action[];
 }
+
+export interface SourceStatus {
+  id: SourceId;
+  name: string;
+  provides: string;
+  endpoint: string;
+  status: 'retrieved' | 'unavailable';
+}
+
+export interface SourcesFile {
+  _note: string;
+  sources: SourceStatus[];
+}

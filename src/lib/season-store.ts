@@ -1,7 +1,8 @@
 import { reactive } from 'vue';
 import raw from '../fixtures/seasons.sample.json';
 import type { SeasonReport } from '../data/report-types';
-import { parseReportFile } from './parse-report';
+import sourcesRaw from '../fixtures/sources.sample.json';
+import { parseReportFile, parseSourcesFile } from './parse-report';
 
 /**
  * Where the data comes from. The pipeline round switches this line and the
@@ -11,6 +12,7 @@ const DATA_SOURCE: 'fixture' | 'pipeline' = 'fixture';
 
 // Invalid data throws here, so a build never ships a guessed value.
 const file = parseReportFile(raw);
+const sourcesFile = parseSourcesFile(sourcesRaw);
 
 /**
  * One reactive store shared by every Astro island on the page. Vite puts this
@@ -22,6 +24,8 @@ export const store = reactive({
   history: file.history,
   actions: file.actions,
   updatedLabel: file.updatedLabel,
+  /** Source retrieval status, in file order. */
+  sources: sourcesFile.sources,
   isSample: DATA_SOURCE === 'fixture',
   /** performance.now() value until which the arcs surge. */
   surgeUntil: 0,

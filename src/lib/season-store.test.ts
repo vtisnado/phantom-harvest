@@ -23,6 +23,11 @@ describe('season store', () => {
     expect(store.updatedLabel).toBe('Jul 15, 2026 · 6:00 AM');
   });
 
+  it('exposes the sources in file order', () => {
+    expect(store.sources.map((x) => x.id)).toEqual(['weather', 'market', 'news']);
+    expect(store.sources.every((x) => x.status === 'retrieved')).toBe(true);
+  });
+
   it('throws for an unknown year instead of falling back', () => {
     store.year = 1999;
     expect(() => store.season).toThrow('1999');
