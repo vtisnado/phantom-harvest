@@ -1,0 +1,86 @@
+---
+import type { SectionIcon } from '../data/shell-content';
+
+interface Props {
+  id: string;
+  icon: SectionIcon;
+  eyebrow: string;
+  title: string;
+  count: string;
+}
+
+const { id, icon, eyebrow, title, count } = Astro.props;
+
+const paths: Record<SectionIcon, string[]> = {
+  flask: ['M9 3h6M10 3v6L4.5 19a1.5 1.5 0 001.3 2h12.4a1.5 1.5 0 001.3-2L14 9V3', 'M7 15h10'],
+  pipette: ['M15 3l6 6M16.5 4.5L6.5 14.5a3.2 3.2 0 004.5 4.5l10-10', 'M9 12h6'],
+  pulse: ['M2 12h3l2-6 4 12 3-9 2 3h6'],
+  plug: ['M9 2v5M15 2v5M6 7h12v4a6 6 0 01-12 0zM12 17v5'],
+};
+---
+
+<header class="head">
+  <div class="left">
+    <svg
+      class="icon"
+      viewBox="0 0 24 24"
+      width="28"
+      height="28"
+      fill="none"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {paths[icon].map((d) => <path d={d} />)}
+    </svg>
+    <div>
+      <p class="eyebrow" aria-hidden="true">{eyebrow}</p>
+      <h2 id={`${id}-h`}>{title}</h2>
+    </div>
+  </div>
+  <p class="count">{count}</p>
+</header>
+
+<style>
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+  .icon {
+    flex: none;
+    stroke: var(--lab);
+    filter: drop-shadow(0 0 6px rgba(132, 204, 22, 0.55));
+  }
+  .eyebrow {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--lab);
+  }
+  h2 {
+    margin: 0.1rem 0 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .count {
+    margin: 0;
+    flex: none;
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink-faint);
+  }
+</style>

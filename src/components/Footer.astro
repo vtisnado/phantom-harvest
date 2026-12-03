@@ -1,0 +1,93 @@
+---
+// Footer: disclaimer, links, methodology, credit.
+// TODO(owner): "Contact" has no destination yet. Replace href="#" with a real one.
+---
+
+<footer class="footer">
+  <div class="inner">
+    <p class="disclaimer">
+      Phantom Harvest combines public weather, market, and news data into an informational risk
+      estimate. It is not agronomic, financial, or legal advice and does not replace your local
+      extension office or a licensed advisor. Always verify field conditions in person before acting.
+    </p>
+
+    <ul class="links">
+      <li><a href="#sources">How we get and process this data</a></li>
+      <li><a href="#sources">View raw sources</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+
+    <details class="method">
+      <summary>Methodology</summary>
+      <p>
+        Every few hours, an automated job pulls current and historical records from Open-Meteo,
+        USDA NASS QuickStats, and GDELT, computes 5 to 10 year baselines, and applies a fixed set
+        of rules to resolve disagreement between sources. If a source fails, it is marked
+        unavailable and excluded from the score rather than estimated.
+      </p>
+    </details>
+
+    <p class="credit">3D model: "Ear of corn" by Poly by Google, CC-BY 4.0.</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    margin-top: 4rem;
+    border-top: 1px solid var(--line);
+    background: rgba(18, 19, 38, 0.85);
+  }
+  .inner {
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 1.75rem 1.25rem 2.5rem;
+    display: grid;
+    gap: 1.1rem;
+  }
+  .disclaimer {
+    margin: 0;
+    max-width: 52rem;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .links a {
+    display: inline-block;
+    padding: 0.5rem 0;
+    color: var(--ink);
+    font-size: 0.9rem;
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 4px;
+  }
+  .links a:hover { text-decoration-color: var(--lab); color: #d9f99d; }
+  .method summary {
+    cursor: pointer;
+    padding: 0.5rem 0;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .method p {
+    margin: 0.4rem 0 0;
+    max-width: 52rem;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+  }
+  .credit {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+  }
+</style>

@@ -1,0 +1,72 @@
+/* Design tokens: single source for CSS and Tailwind.
+   Values come from .kiro/steering/design-system.md. */
+
+:root {
+  --bg: #0b0c18;
+  --bg-soft: #121326;
+  --card: #171930;
+  --card-hi: #1f213d;
+  --line: #2b2e55;
+  --ink: #eef0fb;
+  --ink-soft: #a9adce;
+  --ink-faint: #868bb8;
+
+  --accent: #6366f1;
+  --accent2: #3b82f6;
+
+  --lab: #84cc16;
+  --lab-dim: #1a260c;
+  --amber: #f59e0b;
+  --amber-dim: #3a2c12;
+  --red: #fb7185;
+  --red-dim: #3a1626;
+  --teal: #34d399;
+  --teal-dim: #102b22;
+
+  --src-weather: #38bdf8;
+  --src-weather-dim: #0c2433;
+  --src-market: #f59e0b;
+  --src-market-dim: #2e2009;
+  --src-news: #e879f9;
+  --src-news-dim: #2e1230;
+
+  --radius: 16px;
+  --shadow: 0 10px 34px rgb(0 0 0 / 0.45);
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* Expose the same variables to Tailwind utilities (bg-card, text-ink-soft, font-display...). */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-soft: var(--bg-soft);
+  --color-card: var(--card);
+  --color-card-hi: var(--card-hi);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-accent: var(--accent);
+  --color-accent2: var(--accent2);
+  --color-lab: var(--lab);
+  --color-lab-dim: var(--lab-dim);
+  --color-amber: var(--amber);
+  --color-amber-dim: var(--amber-dim);
+  --color-red: var(--red);
+  --color-red-dim: var(--red-dim);
+  --color-teal: var(--teal);
+  --color-teal-dim: var(--teal-dim);
+  --color-src-weather: var(--src-weather);
+  --color-src-weather-dim: var(--src-weather-dim);
+  --color-src-market: var(--src-market);
+  --color-src-market-dim: var(--src-market-dim);
+  --color-src-news: var(--src-news);
+  --color-src-news-dim: var(--src-news-dim);
+  --radius-lab: var(--radius);
+  --shadow-lab: var(--shadow);
+  --font-display: var(--font-display);
+  --font-ui: var(--font-ui);
+  --font-mono: var(--font-mono);
+}

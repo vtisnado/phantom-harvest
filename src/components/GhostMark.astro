@@ -1,0 +1,65 @@
+---
+// Brand mark: friendly ghost with a corn sprout, in a dark tile.
+// Decorative. The surrounding link carries the accessible name.
+---
+
+<span class="tile" aria-hidden="true">
+  <svg class="ghost" viewBox="0 0 40 48" focusable="false">
+    <path d="M20 7c0-4 3-6.5 7.5-6 -1 3.5-3.5 5.5-7.5 6z" fill="#84cc16"></path>
+    <path
+      d="M20 7C11.2 7 5 13.6 5 22.5V44l5-4 5 4 5-4 5 4 5-4 5 4V22.5C35 13.6 28.8 7 20 7z"
+      fill="#eef0fb"></path>
+    <ellipse class="eye" cx="15" cy="22" rx="2.6" ry="3.6" fill="#0b0c18"></ellipse>
+    <ellipse class="eye" cx="25" cy="22" rx="2.6" ry="3.6" fill="#0b0c18"></ellipse>
+    <path
+      d="M17.5 30.5q2.5 2 5 0"
+      stroke="#0b0c18"
+      stroke-width="1.6"
+      stroke-linecap="round"
+      fill="none"></path>
+  </svg>
+</span>
+
+<style>
+  .tile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    border: 1px solid #3d4170;
+    background:
+      radial-gradient(circle at 50% 70%, rgba(132, 204, 22, 0.22), transparent 65%),
+      linear-gradient(160deg, #24274a, #121329);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.07),
+      0 0 16px rgba(132, 204, 22, 0.15);
+  }
+  .ghost {
+    width: 62%;
+    height: auto;
+    filter: drop-shadow(0 0 6px rgba(190, 242, 100, 0.55));
+    animation: float 3.2s ease-in-out infinite alternate;
+  }
+  .eye {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: blink 5s infinite;
+  }
+  @keyframes float {
+    from { transform: translateY(1.5px) rotate(-3deg); }
+    to   { transform: translateY(-2.5px) rotate(3deg); }
+  }
+  @keyframes blink {
+    0%, 44%, 48%, 100% { transform: scaleY(1); }
+    46% { transform: scaleY(0.1); }
+  }
+  @media (max-width: 699.98px) {
+    .tile { width: 40px; height: 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ghost, .eye { animation: none; }
+  }
+</style>
