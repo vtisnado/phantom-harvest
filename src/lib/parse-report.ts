@@ -1,0 +1,142 @@
+import type { ReportFile, Zone } from '../data/report-types';
+import { valueToZone } from './gauge';
+
+/** Thrown when report data is malformed. The message names the field path. */
+export class ReportParseError extends Error {
+  readonly path: string;
+  constructor(path: string, problem: string) {
+    super(`${path}: ${problem}`);
+    this.name = 'ReportParseError';
+    this.path = path;
+  }
+}
+
+const fail = (path: string, problem: string): never => {
+  throw new ReportParseError(path, problem);
+};
+
+function rec(v: unknown, path: string): Record<string, unknown> {
+  if (typeof v !== 'object' || v === null || Array.isArray(v)) fail(path, 'must be an object');
+  return v as Record<string, unknown>;
+}
+
+function arr(v: unknown, path: string): unknown[] {
+  if (!Array.isArray(v)) fail(path, 'must be an array');
+  return v as unknown[];
+}
+
+function str(v: unknown, path: string): string {
+  if (typeof v !== 'string' || v.trim() === '') fail(path, 'must be a non-empty string');
+  return v as string;
+}
+
+function num(v: unknown, path: string, min = -Infinity, max = Infinity): number {
+  if (typeof v !== 'number' || !Number.isFinite(v)) fail(path, 'must be a finite number');
+  if ((v as number) < min || (v as number) > max) {
+    fail(path, `must be between ${min} and ${max}, got ${v}`);
+  }
+  return v as number;
+}
+
+function int(v: unknown, path: string, min = -Infinity): number {
+  const n = num(v, path, min);
+  if (!Number.isInteger(n)) fail(path, `must be a whole number, got ${n}`);
+  return n;
+}
+
+/** The zone must be valid and must agree with the value it describes. */
+function zone(v: unknown, path: string, value: number): Zone {
+  if (v !== 'low' && v !== 'mod' && v !== 'high') fail(path, 'must be "low", "mod" or "high"');
+  const expected = valueToZone(value);
+  if (v !== expected) fail(path, `is "${String(v)}" but the value ${value} belongs to "${expected}"`);
+  return v as Zone;
+}
+
+const TONES = ['bad', 'good', 'warn', 'now'];
+const SOURCES = ['weather', 'market', 'news'];
+
+function parseSeason(input: unknown, path: string): void {
+  const s = rec(input, path);
+  int(s.year, `${path}.year`);
+  str(s.asOf, `${path}.asOf`);
+  str(s.event, `${path}.event`);
+  if (!TONES.includes(s.tone as string)) fail(`${path}.tone`, `must be one of ${TONES.join(', ')}`);
+  str(s.label, `${path}.label`);
+
+  const risk = rec(s.risk, `${path}.risk`);
+  const score = num(risk.score, `${path}.risk.score`, 0, 100);
+  zone(risk.zone, `${path}.risk.zone`, score);
+  str(risk.title, `${path}.risk.title`);
+  str(risk.text, `${path}.risk.text`);
+  str(risk.pill, `${path}.risk.pill`);
+
+  const soil = rec(s.soil, `${path}.soil`);
+  const soilGauge = num(soil.gauge, `${path}.soil.gauge`, 0, 100);
+  num(soil.deltaPct, `${path}.soil.deltaPct`);
+  zone(soil.zone, `${path}.soil.zone`, soilGauge);
+  str(soil.pill, `${path}.soil.pill`);
+
+  const news = rec(s.news, `${path}.news`);
+  const newsGauge = num(news.gauge, `${path}.news.gauge`, 0, 100);
+  str(news.title, `${path}.news.title`);
+  int(news.count, `${path}.news.count`, 0);
+  int(news.windowDays, `${path}.news.windowDays`, 1);
+  zone(news.zone, `${path}.news.zone`, newsGauge);
+  str(news.pill, `${path}.news.pill`);
+
+  arr(s.observations, `${path}.observations`).forEach((o, i) => {
+    const p = `${path}.observations[${i}]`;
+    const obs = rec(o, p);
+    if (!SOURCES.includes(obs.source as string)) fail(`${p}.source`, `must be one of ${SOURCES.join(', ')}`);
+    str(obs.headline, `${p}.headline`);
+    str(obs.detail, `${p}.detail`);
+    str(obs.citation, `${p}.citation`);
+  });
+
+  num(s.specimenHealth, `${path}.specimenHealth`, 0, 1);
+}
+
+/**
+ * Validate unknown data against the ReportFile contract and return it typed.
+ * Never repairs a value: a null history entry stays null.
+ */
+export function parseReportFile(input: unknown): ReportFile {
+  const f = rec(input, 'file');
+  str(f._note, '_note');
+  str(f.updatedLabel, 'updatedLabel');
+
+  const seasons = arr(f.seasons, 'seasons');
+  if (seasons.length === 0) fail('seasons', 'must not be empty');
+  const years = new Set<number>();
+  seasons.forEach((s, i) => {
+    parseSeason(s, `seasons[${i}]`);
+    const y = (s as { year: number }).year;
+    if (years.has(y)) fail(`seasons[${i}].year`, `duplicate year ${y}`);
+    years.add(y);
+  });
+
+  const h = rec(f.history, 'history');
+  const hy = arr(h.years, 'history.years');
+  if (hy.length === 0) fail('history.years', 'must not be empty');
+  hy.forEach((y, i) => {
+    int(y, `history.years[${i}]`);
+    if (i > 0 && (y as number) <= (hy[i - 1] as number)) fail(`history.years[${i}]`, 'must be ascending');
+  });
+  for (const key of ['rain', 'price', 'yield'] as const) {
+    const series = arr(h[key], `history.${key}`);
+    if (series.length !== hy.length) {
+      fail(`history.${key}`, `has ${series.length} entries but history.years has ${hy.length}`);
+    }
+    series.forEach((v, i) => {
+      if (v !== null) num(v, `history.${key}[${i}]`);
+    });
+  }
+
+  arr(f.actions, 'actions').forEach((a, i) => {
+    const p = `actions[${i}]`;
+    const act = rec(a, p);
+    for (const k of ['id', 'title', 'detail', 'due']) str(act[k], `${p}.${k}`);
+  });
+
+  return input as ReportFile;
+}

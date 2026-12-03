@@ -1,29 +1,42 @@
 ---
 import LabLayout from '../layouts/LabLayout.astro';
+import Hero from '../components/hero/Hero.astro';
 import SectionHead from '../components/SectionHead.astro';
 import StitchDivider from '../components/StitchDivider.astro';
-import { sectionMeta } from '../data/shell-content';
+import { sectionMeta, sourceCount } from '../data/shell-content';
+import { countLabel } from '../lib/count-label';
+import { store } from '../lib/season-store';
+
+// Counts come from the shared store (fixture for now).
+const counts = {
+  why: countLabel(store.season.observations.length, 'observation'),
+  actions: countLabel(store.actions.length, 'action'),
+  history: `${store.history.years[0]} to ${store.history.years[store.history.years.length - 1]} · hover a bar`,
+  sources: countLabel(sourceCount, 'source'),
+};
 ---
 
 <LabLayout title="Phantom Harvest: corn crop risk, Story County, Iowa">
-  <section id="overview" class="placeholder" aria-label="Overview"></section>
+  <section id="overview" aria-labelledby="hero-title">
+    <Hero />
+  </section>
 
   <StitchDivider />
 
   <section id="why" class="placeholder" aria-labelledby="why-h">
-    <SectionHead {...sectionMeta.why} />
+    <SectionHead {...sectionMeta.why} count={counts.why} />
   </section>
 
   <StitchDivider />
 
   <section id="actions" class="placeholder" aria-labelledby="actions-h">
-    <SectionHead {...sectionMeta.actions} />
+    <SectionHead {...sectionMeta.actions} count={counts.actions} />
   </section>
 
   <StitchDivider />
 
   <section id="history" class="placeholder" aria-labelledby="history-h">
-    <SectionHead {...sectionMeta.history} />
+    <SectionHead {...sectionMeta.history} count={counts.history} />
   </section>
 
   <StitchDivider />
@@ -33,6 +46,6 @@ import { sectionMeta } from '../data/shell-content';
   <StitchDivider />
 
   <section id="sources" class="placeholder" aria-labelledby="sources-h">
-    <SectionHead {...sectionMeta.sources} />
+    <SectionHead {...sectionMeta.sources} count={counts.sources} />
   </section>
 </LabLayout>

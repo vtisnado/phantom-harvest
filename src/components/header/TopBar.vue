@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import type { NavLink, SelectItem } from '../../data/shell-content';
 import { pickActive, type SectionState } from '../../lib/active-section';
+import { store } from '../../lib/season-store';
 import LabNav from './LabNav.vue';
 import LabSelect from './LabSelect.vue';
 
@@ -10,8 +11,9 @@ defineProps<{
   zones: SelectItem[];
   zoneShortName: string;
   nav: NavLink[];
-  updated: string;
 }>();
+
+const updated = computed(() => `Updated ${store.updatedLabel}`);
 
 interface InstallPromptEvent extends Event {
   prompt: () => Promise<void>;

@@ -61,15 +61,14 @@ export const navLinks: NavLink[] = [
   { id: 'sources', label: 'Sources' },
 ];
 
-// PLACEHOLDER: section counts are fixed text for round 1. Round 2 replaces
-// them with values derived from the data file.
-export const sectionMeta: Record<'why' | 'actions' | 'history' | 'sources', SectionMeta> = {
-  why: { id: 'why', icon: 'flask', eyebrow: 'EXP. 02 / OBSERVATIONS', title: 'Why we say this', count: '4 observations' },
-  actions: { id: 'actions', icon: 'pipette', eyebrow: 'EXP. 03 / PROCEDURE', title: 'What to do this week', count: '4 actions' },
-  history: { id: 'history', icon: 'pulse', eyebrow: 'EXP. 04 / READINGS', title: 'This year vs. past years', count: '2012 to 2026 · hover a bar' },
-  sources: { id: 'sources', icon: 'plug', eyebrow: 'EXP. 05 / POWER SUPPLY', title: 'Where the facts came from', count: '3 sources' },
+export type SectionHeadMeta = Omit<SectionMeta, 'count'>;
+
+export const sectionMeta: Record<'why' | 'actions' | 'history' | 'sources', SectionHeadMeta> = {
+  why: { id: 'why', icon: 'flask', eyebrow: 'EXP. 02 / OBSERVATIONS', title: 'Why we say this' },
+  actions: { id: 'actions', icon: 'pipette', eyebrow: 'EXP. 03 / PROCEDURE', title: 'What to do this week' },
+  history: { id: 'history', icon: 'pulse', eyebrow: 'EXP. 04 / READINGS', title: 'This year vs. past years' },
+  sources: { id: 'sources', icon: 'plug', eyebrow: 'EXP. 05 / POWER SUPPLY', title: 'Where the facts came from' },
 };
 
-// PLACEHOLDER: fixed timestamp for round 1. Round 2 replaces it with the
-// generation time from the data file.
-export const updatedLabel = 'Updated Jul 15, 2026 · 6:00 AM';
+/** The three data sources behind every report: weather, market and news. */
+export const sourceCount = 3;

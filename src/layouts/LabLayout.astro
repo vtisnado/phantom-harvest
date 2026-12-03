@@ -3,7 +3,7 @@ import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 import GhostMark from '../components/GhostMark.astro';
 import TopBar from '../components/header/TopBar.vue';
-import { crops, zones, zoneShortName, navLinks, updatedLabel } from '../data/shell-content';
+import { crops, zones, zoneShortName, navLinks } from '../data/shell-content';
 
 interface Props {
   title: string;
@@ -16,6 +16,20 @@ const { title, description = 'Plain-language corn crop risk report for Story Cou
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <!-- Marks scripts as enabled before first paint, so gauges can start at zero
+         without showing the true value first. If a gauge never goes live after 5 s
+         (hydration failed), the class is removed and the true static values show. -->
+    <script is:inline>
+      // Reduced motion: no zero-start, so the true static values show from the first paint.
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('js');
+      }
+      setTimeout(function () {
+        if (document.querySelector('[data-gauge]:not([data-live])')) {
+          document.documentElement.classList.remove('js');
+        }
+      }, 5000);
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0b0c18" />
@@ -41,7 +55,6 @@ const { title, description = 'Plain-language corn crop risk report for Story Cou
       zones={zones}
       zoneShortName={zoneShortName}
       nav={navLinks}
-      updated={updatedLabel}
     >
       <GhostMark slot="brand" />
     </TopBar>

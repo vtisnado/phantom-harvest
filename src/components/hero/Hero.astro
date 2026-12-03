@@ -1,0 +1,75 @@
+---
+import { store } from '../../lib/season-store';
+import FusionChamber from './FusionChamber.vue';
+import Instrument from './Instrument.vue';
+---
+
+<div class="hero">
+  <p class="eyebrow">Field report · Story County, Iowa</p>
+  <h1 id="hero-title">Corn <span class="stitched">risk</span> report</h1>
+  <p class="lead">
+    Three data sources that never talk to each other, wired into one reading. One glance tells you
+    where things stand; scroll for the reasoning and what to do next.
+  </p>
+  {store.isSample && <p class="sample-note">Sample data for UI development</p>}
+
+  <div class="chamber-wrap">
+    <FusionChamber client:load />
+  </div>
+
+  <div class="instruments">
+    <Instrument client:load kind="soil" />
+    <Instrument client:load kind="news" />
+  </div>
+</div>
+
+<style>
+  .eyebrow {
+    margin: 0 0 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--lab);
+  }
+  h1 {
+    margin: 0;
+    font-size: 2.3rem;
+    line-height: 1.1;
+  }
+  .stitched {
+    display: inline-block;
+    margin: 0 0.06em;
+    font-family: var(--font-mono);
+    font-style: italic;
+    color: var(--lab);
+    transform: rotate(-2.5deg) translateY(1px);
+  }
+  .lead {
+    margin: 0.6rem 0 0;
+    max-width: 36rem;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+  .sample-note {
+    margin: 0.5rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--amber);
+  }
+  .chamber-wrap {
+    margin-top: 1.6rem;
+  }
+  .instruments {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  @media (max-width: 639.98px) {
+    .instruments {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

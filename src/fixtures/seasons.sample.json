@@ -1,0 +1,377 @@
+{
+  "_note": "SAMPLE values for UI development only. The data pipeline must replace every number with real Open-Meteo, USDA NASS and GDELT values.",
+  "updatedLabel": "Jul 15, 2026 · 6:00 AM",
+  "seasons": [
+    {
+      "year": 2012,
+      "asOf": "Jul 15, 2012",
+      "event": "Drought",
+      "tone": "bad",
+      "label": "the 2012 drought",
+      "risk": {
+        "score": 92,
+        "zone": "high",
+        "title": "🔥 High risk: severe drought",
+        "text": "Rain is a fraction of normal, the soil is drying out fast, and reports of crop damage are piling up. This is the 2012 drought, when Iowa corn yields fell sharply.",
+        "pill": "High · act now"
+      },
+      "soil": {
+        "gauge": 95,
+        "deltaPct": -68,
+        "zone": "high",
+        "pill": "Severe drought"
+      },
+      "news": {
+        "gauge": 88,
+        "title": "Damage reports",
+        "count": 41,
+        "windowDays": 14,
+        "zone": "high",
+        "pill": "Spike in reports"
+      },
+      "observations": [
+        {
+          "source": "weather",
+          "headline": "Rainfall is 68% below the long-term average",
+          "detail": "June 1 to July 14 brought 2.9 inches, versus 9.1 inches in a typical season.",
+          "citation": "Open-Meteo Historical Weather"
+        },
+        {
+          "source": "weather",
+          "headline": "Heat is pulling water out of the soil",
+          "detail": "Daily highs above 95°F during pollination hit corn when it is most vulnerable.",
+          "citation": "Open-Meteo Historical Weather"
+        },
+        {
+          "source": "market",
+          "headline": "Corn price is near a record high ($6.89/bu)",
+          "detail": "That is 61% above average. Short supply lifts prices, which partly offsets lost bushels.",
+          "citation": "USDA NASS QuickStats"
+        },
+        {
+          "source": "news",
+          "headline": "41 local reports of drought damage in 14 days",
+          "detail": "Coverage of wilting and failed pollination spiked across central Iowa.",
+          "citation": "GDELT news index"
+        }
+      ],
+      "specimenHealth": 0.2
+    },
+    {
+      "year": 2016,
+      "asOf": "Jul 15, 2016",
+      "event": "Record",
+      "tone": "good",
+      "label": "2016, a record-yield season",
+      "risk": {
+        "score": 18,
+        "zone": "low",
+        "title": "✅ Low risk: textbook season",
+        "text": "Rain is on track, there are no damage reports nearby, and the crop is pacing toward a strong yield. Keep your normal routine.",
+        "pill": "Low · business as usual"
+      },
+      "soil": {
+        "gauge": 16,
+        "deltaPct": 13,
+        "zone": "low",
+        "pill": "Near normal"
+      },
+      "news": {
+        "gauge": 8,
+        "title": "News alert level",
+        "count": 0,
+        "windowDays": 14,
+        "zone": "low",
+        "pill": "All quiet"
+      },
+      "observations": [
+        {
+          "source": "weather",
+          "headline": "Rainfall is 13% above the long-term average",
+          "detail": "9.8 inches from June 1 to July 14, right where corn wants it at this stage.",
+          "citation": "Open-Meteo Historical Weather"
+        },
+        {
+          "source": "weather",
+          "headline": "Soil moisture is holding steady",
+          "detail": "Rain is keeping up with water loss, so no stress is building.",
+          "citation": "Open-Meteo Historical Weather"
+        },
+        {
+          "source": "market",
+          "headline": "Corn price is low ($3.36/bu)",
+          "detail": "26% below average. A big crop keeps prices soft: not a crop risk, but worth planning sales around.",
+          "citation": "USDA NASS QuickStats"
+        },
+        {
+          "source": "news",
+          "headline": "No damage reports nearby",
+          "detail": "No news of pests, storms or drought in central Iowa in the last 14 days.",
+          "citation": "GDELT news index"
+        }
+      ],
+      "specimenHealth": 1
+    },
+    {
+      "year": 2019,
+      "asOf": "Jul 15, 2019",
+      "event": "Too wet",
+      "tone": "warn",
+      "label": "2019, a soaked spring",
+      "risk": {
+        "score": 58,
+        "zone": "mod",
+        "title": "🌧️ Moderate risk: too wet",
+        "text": "A record wet spring delayed planting, so the crop is running behind. Too much water can hurt as much as too little.",
+        "pill": "Moderate · watch this week"
+      },
+      "soil": {
+        "gauge": 62,
+        "deltaPct": 31,
+        "zone": "mod",
+        "pill": "Wetter than usual"
+      },
+      "news": {
+        "gauge": 38,
+        "title": "News alert level",
+        "count": 9,
+        "windowDays": 14,
+        "zone": "mod",
+        "pill": "Planting delays"
+      },
+      "observations": [
+        {
+          "source": "weather",
+          "headline": "Rainfall is 31% above the long-term average",
+          "detail": "11.2 inches from June 1 to July 14, on top of a soaked spring.",
+          "citation": "Open-Meteo Historical Weather"
+        },
+        {
+          "source": "weather",
+          "headline": "Planting ran weeks late",
+          "detail": "A shorter season raises the risk of frost before the crop matures.",
+          "citation": "Open-Meteo Historical Weather"
+        },
+        {
+          "source": "market",
+          "headline": "Corn price is flat ($3.56/bu)",
+          "detail": "21% below average: not enough to offset a smaller, later crop.",
+          "citation": "USDA NASS QuickStats"
+        },
+        {
+          "source": "news",
+          "headline": "9 local reports of planting delays",
+          "detail": "Coverage focused on flooded fields and acres that never got planted.",
+          "citation": "GDELT news index"
+        }
+      ],
+      "specimenHealth": 0.7
+    },
+    {
+      "year": 2020,
+      "asOf": "Aug 14, 2020",
+      "event": "Derecho",
+      "tone": "bad",
+      "label": "the August 2020 derecho",
+      "risk": {
+        "score": 81,
+        "zone": "high",
+        "title": "⚡ High risk: storm damage",
+        "text": "Moisture looked fine, but the August 10 derecho brought winds over 100 mph and flattened corn across central Iowa. Weather and news together caught what rainfall alone would have missed.",
+        "pill": "High · inspect fields now"
+      },
+      "soil": {
+        "gauge": 40,
+        "deltaPct": -10,
+        "zone": "mod",
+        "pill": "Slightly dry"
+      },
+      "news": {
+        "gauge": 96,
+        "title": "Damage reports",
+        "count": 63,
+        "windowDays": 14,
+        "zone": "high",
+        "pill": "Storm damage"
+      },
+      "observations": [
+        {
+          "source": "weather",
+          "headline": "Wind gusts topped 100 mph on Aug 10",
+          "detail": "The derecho crossed Story County in under an hour, bending and snapping standing corn.",
+          "citation": "Open-Meteo Historical Weather"
+        },
+        {
+          "source": "weather",
+          "headline": "Rainfall was 10% below average",
+          "detail": "On its own, this reading would have suggested a manageable season.",
+          "citation": "Open-Meteo Historical Weather"
+        },
+        {
+          "source": "market",
+          "headline": "Corn price is recovering ($4.53/bu)",
+          "detail": "2% above average as lost acres tightened supply.",
+          "citation": "USDA NASS QuickStats"
+        },
+        {
+          "source": "news",
+          "headline": "63 local reports of wind damage in 14 days",
+          "detail": "The biggest spike in the record, concentrated in central Iowa.",
+          "citation": "GDELT news index"
+        }
+      ],
+      "specimenHealth": 0.4
+    },
+    {
+      "year": 2026,
+      "asOf": "Jul 15, 2026",
+      "event": "Now",
+      "tone": "now",
+      "label": "now",
+      "risk": {
+        "score": 60,
+        "zone": "mod",
+        "title": "⚠️ Moderate risk",
+        "text": "Drier than normal soil plus a nearby pest report push this above baseline. Nothing urgent tonight, but this week's actions below matter.",
+        "pill": "Moderate · watch this week"
+      },
+      "soil": {
+        "gauge": 72,
+        "deltaPct": -24,
+        "zone": "high",
+        "pill": "Drier than usual"
+      },
+      "news": {
+        "gauge": 46,
+        "title": "News alert level",
+        "count": 2,
+        "windowDays": 14,
+        "zone": "mod",
+        "pill": "Worth a field check"
+      },
+      "observations": [
+        {
+          "source": "weather",
+          "headline": "Rainfall is 24% below the long-term average",
+          "detail": "Rainfall from June 1 to July 14 was 6.7 inches, versus 8.9 inches in a typical season.",
+          "citation": "Open-Meteo Historical Weather · retrieved Jul 15, 2026"
+        },
+        {
+          "source": "weather",
+          "headline": "Fields are losing water faster than rain replaces it",
+          "detail": "Evapotranspiration is outpacing rainfall, so soil is drying out even where it looks fine above ground.",
+          "citation": "Open-Meteo Historical Weather"
+        },
+        {
+          "source": "market",
+          "headline": "Corn price is 7% below the long-term average",
+          "detail": "Cash price is $4.15 per bushel, versus $4.47 on average.",
+          "citation": "USDA NASS QuickStats"
+        },
+        {
+          "source": "news",
+          "headline": "2 local news reports mention corn pests nearby",
+          "detail": "2 articles in 14 days from central Iowa outlets mention pest activity, which raises the score because it lines up with the dry conditions above.",
+          "citation": "GDELT news index"
+        }
+      ],
+      "specimenHealth": 0.85
+    }
+  ],
+  "history": {
+    "years": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "rain": [
+      2.9,
+      8.6,
+      10.8,
+      11.4,
+      9.8,
+      8.1,
+      10.4,
+      11.2,
+      7.9,
+      9,
+      6.8,
+      6.1,
+      12.3,
+      8.7,
+      6.7
+    ],
+    "price": [
+      6.89,
+      4.46,
+      3.7,
+      3.61,
+      3.36,
+      3.36,
+      3.61,
+      3.56,
+      4.53,
+      5.95,
+      6.54,
+      4.65,
+      4.24,
+      4.1,
+      4.15
+    ],
+    "yield": [
+      137,
+      165,
+      178,
+      192,
+      203,
+      202,
+      196,
+      198,
+      177,
+      null,
+      200,
+      201,
+      211,
+      204,
+      188
+    ]
+  },
+  "actions": [
+    {
+      "id": "walk-fields",
+      "title": "Walk your fields for pest damage",
+      "detail": "Focus on leaf undersides near the county line, where the news reports originated.",
+      "due": "Within 3 days"
+    },
+    {
+      "id": "soil-check",
+      "title": "Check soil moisture at 6 inch depth",
+      "detail": "If it's dry below the surface, irrigating now protects more yield than waiting for rain.",
+      "due": "Within 3 days"
+    },
+    {
+      "id": "hold-sales",
+      "title": "Hold selling decisions for now",
+      "detail": "Price is already below average. Selling into a further dip from confirmed damage would compound the loss.",
+      "due": "After your field check"
+    },
+    {
+      "id": "extension",
+      "title": "Call your local extension office",
+      "detail": "If you find damage, they can confirm the pest and recommend treatment.",
+      "due": "Only if damage is found"
+    }
+  ]
+}
