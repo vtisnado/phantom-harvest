@@ -1,11 +1,11 @@
 {
-  "_note": "Source statuses for the run on Dec 3, 2026. Endpoints are the real queries, without the API key.",
+  "_note": "Source statuses for the run on Dec 4, 2026. Endpoints are the real queries, without the API key.",
   "sources": [
     {
       "id": "weather",
       "name": "Open-Meteo Historical Weather",
       "provides": "Daily rainfall and evapotranspiration for Story County, 2012 to 2026.",
-      "endpoint": "archive-api.open-meteo.com/v1/archive?latitude=42.04&longitude=-93.47&start_date=2012-01-01&end_date=2026-12-03&daily=precipitation_sum%2Cet0_fao_evapotranspiration&precipitation_unit=inch&timezone=America%2FChicago",
+      "endpoint": "archive-api.open-meteo.com/v1/archive?latitude=42.04&longitude=-93.47&start_date=2012-01-01&end_date=2026-12-04&daily=precipitation_sum%2Cet0_fao_evapotranspiration&precipitation_unit=inch&timezone=America%2FChicago",
       "status": "retrieved"
     },
     {

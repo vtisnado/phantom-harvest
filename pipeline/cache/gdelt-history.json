@@ -36,9 +36,22 @@
       "median": 105,
       "yearsUsed": 9,
       "gapDays": 0,
-      "links": null,
+      "links": [
+        {
+          "title": "Windstorm takes toll on Iowa crops",
+          "url": "https://www.farmprogress.com/disaster/windstorm-takes-toll-iowa-crops"
+        },
+        {
+          "title": "Iowa farmers still reeling after Monday historic derecho",
+          "url": "https://www.agweek.com/business/agriculture/6615390-Iowa-farmers-still-reeling-after-Mondays-historic-derecho"
+        },
+        {
+          "title": "Belski Blog - Extreme crop damage in Iowa",
+          "url": "https://www.wlky.com/article/belskis-blog-extreme-crop-damage-in-iowa/33584674"
+        }
+      ],
       "retrieved": "2026-12-03",
-      "linksRetrieved": null
+      "linksRetrieved": "2026-12-04"
     }
   },
   "windows": {}
