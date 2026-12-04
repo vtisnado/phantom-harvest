@@ -1,7 +1,9 @@
 ---
 import { store } from '../../lib/season-store';
+import TimeMachine from '../TimeMachine.vue';
 import FusionChamber from './FusionChamber.vue';
 import Instrument from './Instrument.vue';
+import ReplayBanner from './ReplayBanner.vue';
 ---
 
 <div class="hero">
@@ -13,8 +15,16 @@ import Instrument from './Instrument.vue';
   </p>
   {store.isSample && <p class="sample-note">Sample data for UI development</p>}
 
-  <div class="chamber-wrap">
-    <FusionChamber client:load />
+  <!-- Below 1150px the time machine lives here. From 1150px it lives in the aside. -->
+  <div class="tm-hero">
+    <TimeMachine placement="hero" client:media="(max-width: 1149.98px)" />
+  </div>
+
+  <div class="stage">
+    <ReplayBanner client:load />
+    <div class="chamber-wrap">
+      <FusionChamber client:load />
+    </div>
   </div>
 
   <div class="instruments">
@@ -58,8 +68,22 @@ import Instrument from './Instrument.vue';
     font-size: 0.7rem;
     color: var(--amber);
   }
-  .chamber-wrap {
-    margin-top: 1.6rem;
+  /* Below 1150px the time machine sits in the hero: 1.3rem above, 1.1rem below, and the
+     stage adds no extra gap. From 1150px it moves to the aside and the stage keeps the
+     round 2 spacing of 1.6rem. */
+  .tm-hero {
+    margin: 1.3rem 0 1.1rem;
+  }
+  .stage {
+    margin-top: 0;
+  }
+  @media (min-width: 1150px) {
+    .tm-hero {
+      display: none;
+    }
+    .stage {
+      margin-top: 1.6rem;
+    }
   }
   .instruments {
     display: grid;

@@ -9,7 +9,7 @@ import {
   ZONE_ARCS,
   ZONE_COLOR,
 } from '../../lib/gauge';
-import { surge } from '../../lib/season-store';
+import { store, surge } from '../../lib/season-store';
 import { useNeedle } from '../../lib/use-needle';
 
 const props = defineProps<{
@@ -31,7 +31,8 @@ const props = defineProps<{
 
 const root = ref<HTMLElement | null>(null);
 const value = toRef(props, 'value');
-const { angle, display, live, replay } = useNeedle(value, root);
+// The token makes the needle swing again from zero on every season change.
+const { angle, display, live, replay } = useNeedle(value, root, toRef(store, 'replayToken'));
 
 const zone = computed(() => valueToZone(props.value));
 const zoneWord = computed(() => ({ low: 'low', mod: 'moderate', high: 'high' })[zone.value]);

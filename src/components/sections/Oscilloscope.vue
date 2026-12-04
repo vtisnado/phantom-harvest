@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue';
 import { store } from '../../lib/season-store';
 import {
   altText,
@@ -84,9 +84,11 @@ const grown = ref(false);
 const screen = ref<HTMLElement | null>(null);
 let io: IntersectionObserver | null = null;
 
-onMounted(() => {
-  armed.value = true;
-  document.addEventListener('pointerdown', onDocDown);
+// Grow the bars when 30% of the screen is visible. Called on mount and again on every
+// season change, so the bars regrow from zero each time the time machine replays.
+function armGrow() {
+  io?.disconnect();
+  io = null;
   if (!('IntersectionObserver' in window) || !screen.value) {
     grown.value = true;
     return;
@@ -101,7 +103,24 @@ onMounted(() => {
     { threshold: 0.3 },
   );
   io.observe(screen.value);
+}
+
+onMounted(() => {
+  armed.value = true;
+  document.addEventListener('pointerdown', onDocDown);
+  armGrow();
 });
+
+// Replay: drop the bars to zero and grow them again. Under reduced motion the `js` class
+// is absent and the grow animation is off, so the bars just change.
+watch(
+  () => store.replayToken,
+  () => {
+    if (!armed.value) return;
+    grown.value = false;
+    armGrow();
+  },
+);
 
 onBeforeUnmount(() => {
   io?.disconnect();

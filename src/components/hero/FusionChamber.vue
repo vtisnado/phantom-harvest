@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { nextTick, ref, watch } from 'vue';
 import { store } from '../../lib/season-store';
 import NeckBolt from '../NeckBolt.vue';
 import AnalogGauge from './AnalogGauge.vue';
@@ -10,10 +11,27 @@ const inputs = [
   { id: 'market', name: 'Market', source: 'USDA NASS', color: 'var(--src-market)', delay: '.6s' },
   { id: 'news', name: 'News', source: 'GDELT', color: 'var(--src-news)', delay: '1.2s' },
 ];
+
+// Season change: the chamber glitches once. The class goes off, waits one frame and goes on,
+// so the CSS animation restarts on every change. Reduced motion turns the animation off in CSS.
+const glitching = ref(false);
+watch(
+  () => store.replayToken,
+  async () => {
+    glitching.value = false;
+    await nextTick();
+    requestAnimationFrame(() => {
+      glitching.value = true;
+    });
+  },
+);
+function onAnimationEnd(e: AnimationEvent) {
+  if (e.animationName.includes('glitch')) glitching.value = false;
+}
 </script>
 
 <template>
-  <section class="chamber" aria-label="Risk reading">
+  <section class="chamber" :class="{ glitch: glitching }" aria-label="Risk reading" @animationend="onAnimationEnd">
     <NeckBolt :angle="28" style="top: -9px; left: 26px" />
     <NeckBolt :angle="-17" style="top: -9px; left: 62px" />
     <ArcCanvas />
@@ -179,7 +197,22 @@ const inputs = [
   }
 }
 
+/* Chamber glitch from the steering motion catalogue: .55s steps(2) flash with a 3px shake. */
+.chamber.glitch {
+  animation: glitch 0.55s steps(2);
+}
+@keyframes glitch {
+  0% { filter: none; transform: none; }
+  20% { filter: brightness(1.9) hue-rotate(40deg); transform: translateX(3px); }
+  45% { filter: brightness(0.55); transform: translateX(-3px); }
+  70% { filter: brightness(1.35); }
+  100% { filter: none; transform: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .chamber.glitch {
+    animation: none;
+  }
   .electrode {
     animation: none;
   }

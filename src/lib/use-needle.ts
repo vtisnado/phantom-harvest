@@ -11,7 +11,7 @@ const STEP_MS = 1000 / 60;
  * itself live in the same update (see the html.js rules in AnalogGauge.vue).
  * The first swing starts when 40% of the gauge is visible.
  */
-export function useNeedle(value: Ref<number>, root: Ref<HTMLElement | null>) {
+export function useNeedle(value: Ref<number>, root: Ref<HTMLElement | null>, replayToken?: Ref<number>) {
   const targetAngle = () => valueToAngle(value.value);
 
   const angle = ref(targetAngle());
@@ -93,6 +93,29 @@ export function useNeedle(value: Ref<number>, root: Ref<HTMLElement | null>) {
     settled.value = false;
     ensureLoop();
   });
+
+  // Time machine: every season change swings the needle again from zero, even when it
+  // was still moving and even when the value did not change. Runs after the value
+  // watcher above, so when both fire together the swing from zero wins.
+  if (replayToken) {
+    watch(replayToken, () => {
+      if (!live.value) return;
+      if (reduce) {
+        angle.value = targetAngle();
+        display.value = Math.round(value.value);
+        settled.value = true;
+        return;
+      }
+      if (!started) return; // not seen yet: it will swing to the new value at first sight
+      state = { a: -90, vel: 0 };
+      settled.value = false;
+      angle.value = -90;
+      display.value = 0;
+      last = 0;
+      acc = 0;
+      ensureLoop();
+    });
+  }
 
   onMounted(() => {
     reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

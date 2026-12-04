@@ -63,7 +63,7 @@ const { title, description = 'Plain-language corn crop risk report for Story Cou
       <main class="main">
         <slot />
       </main>
-      <aside class="specimen" aria-hidden="true"></aside>
+      <aside class="specimen"><slot name="specimen" /></aside>
     </div>
 
     <Footer />
@@ -121,7 +121,8 @@ const { title, description = 'Plain-language corn crop risk report for Story Cou
     padding: 2rem 1.25rem 0;
   }
   .main { min-width: 0; }
-  .specimen { display: none; }
+  /* Height of the sticky header at this width: top bar plus sub bar below 1200px. */
+  .specimen { display: none; --header-h: 110px; }
 
   @media (min-width: 1150px) {
     .page {
@@ -136,7 +137,17 @@ const { title, description = 'Plain-language corn crop risk report for Story Cou
       position: sticky;
       top: 0;
       height: 100vh;
+      /* Centre the content in the space under the sticky header, so the jar is never under it. */
+      box-sizing: border-box;
+      padding-top: var(--header-h);
+      /* At scroll 0 a sticky box sits at its natural spot, below the header and the page's top
+         padding. Pull it up to the top of the viewport so the whole column is visible on load. */
+      margin-top: calc(-1 * (var(--header-h) + 2rem));
     }
+  }
+  /* From 1200px the sub bar folds into the top bar, so the header is one row. */
+  @media (min-width: 1200px) {
+    .specimen { --header-h: 81px; }
   }
 
   /* Anchors clear the sticky header. */

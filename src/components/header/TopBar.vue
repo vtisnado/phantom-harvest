@@ -2,6 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import type { NavLink, SelectItem } from '../../data/shell-content';
 import { pickActive, type SectionState } from '../../lib/active-section';
+import { timestampText } from '../../lib/replay';
 import { store } from '../../lib/season-store';
 import LabNav from './LabNav.vue';
 import LabSelect from './LabSelect.vue';
@@ -13,7 +14,8 @@ defineProps<{
   nav: NavLink[];
 }>();
 
-const updated = computed(() => `Updated ${store.updatedLabel}`);
+// "Updated ..." for the current season, "Replaying <date>" while a past season is selected.
+const updated = computed(() => timestampText(store.isReplaying, store.updatedLabel, store.season.asOf));
 
 interface InstallPromptEvent extends Event {
   prompt: () => Promise<void>;

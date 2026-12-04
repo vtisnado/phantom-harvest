@@ -4,6 +4,8 @@ import { loadChecked, progress, saveChecked, toggle } from '../../lib/checklist'
 import { store } from '../../lib/season-store';
 
 const ids = computed(() => store.actions.map((a) => a.id));
+// While a past season is replayed the checklist is read-only. The checked state is kept.
+const replaying = computed(() => store.isReplaying);
 const checked = ref<string[]>([]);
 const prog = computed(() => progress(checked.value, ids.value));
 
@@ -22,7 +24,10 @@ function onChange(id: string) {
 
 <template>
   <div class="rack">
-    <div class="strip">
+    <p v-if="replaying" class="replay-note">
+      You're replaying a past season. This checklist is for the current season; jump back to {{ store.currentYear }} to use it.
+    </p>
+    <div class="strip" :class="{ replaying }">
       <p class="msg">Tap a test tube when you finish that step. It fills up so you can see your week's progress.</p>
       <div class="meter">
         <div class="ptube" aria-hidden="true">
@@ -32,10 +37,10 @@ function onChange(id: string) {
       </div>
     </div>
 
-    <div class="cards">
+    <div class="cards" :class="{ replaying }">
       <label v-for="a in store.actions" :key="a.id" class="card" :class="{ done: isChecked(a.id) }">
         <span class="tubewrap">
-          <input class="box" type="checkbox" :checked="isChecked(a.id)" @change="onChange(a.id)" />
+          <input class="box" type="checkbox" :checked="isChecked(a.id)" :disabled="replaying" @change="onChange(a.id)" />
           <span class="tube" aria-hidden="true">
             <span class="liquid"></span>
             <i class="bubble b1"></i>
@@ -65,6 +70,21 @@ function onChange(id: string) {
   border-radius: 12px;
   background: var(--card);
 }
+.replay-note {
+  margin: 0 0 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #fde68a;
+}
+/* Replaying a past season: read-only. Dimmed, desaturated, no pointer events. */
+.strip.replaying,
+.cards.replaying {
+  opacity: 0.38;
+  filter: grayscale(0.6);
+  pointer-events: none;
+}
+
 .msg {
   margin: 0;
   font-size: 0.85rem;

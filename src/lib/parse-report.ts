@@ -115,6 +115,12 @@ export function parseReportFile(input: unknown): ReportFile {
     years.add(y);
   });
 
+  // "Now" is the one season tagged with tone "now". Replay needs exactly one.
+  const nowCount = seasons.filter((s) => (s as { tone: string }).tone === 'now').length;
+  if (nowCount !== 1) {
+    fail('seasons', `must contain exactly one season with tone "now", found ${nowCount}`);
+  }
+
   const h = rec(f.history, 'history');
   const hy = arr(h.years, 'history.years');
   if (hy.length === 0) fail('history.years', 'must not be empty');

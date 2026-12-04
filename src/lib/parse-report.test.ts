@@ -136,3 +136,19 @@ describe('sources fixture', () => {
     expect(() => parseSourcesFile(null)).toThrow(ReportParseError);
   });
 });
+
+describe('exactly one "now" season', () => {
+  it('rejects a file with no now season, with the field path', () => {
+    expect(pathOf((d) => (d.seasons[4].tone = 'warn'))).toBe('seasons');
+  });
+
+  it('rejects a file with two now seasons, with the field path', () => {
+    expect(pathOf((d) => (d.seasons[0].tone = 'now'))).toBe('seasons');
+  });
+
+  it('names the count in the message', () => {
+    const d = clone();
+    d.seasons[0].tone = 'now';
+    expect(() => parseReportFile(d)).toThrow('found 2');
+  });
+});

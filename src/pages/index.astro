@@ -8,6 +8,8 @@ import TestTubeChecklist from '../components/sections/TestTubeChecklist.vue';
 import Oscilloscope from '../components/sections/Oscilloscope.vue';
 import KnifeSwitchSubscribe from '../components/sections/KnifeSwitchSubscribe.vue';
 import SourceBoard from '../components/sections/SourceBoard.vue';
+import SpecimenChamber from '../components/specimen/SpecimenChamber.vue';
+import TimeMachine from '../components/TimeMachine.vue';
 import { sectionMeta, sourceCount } from '../data/shell-content';
 import { countLabel } from '../lib/count-label';
 import { store } from '../lib/season-store';
@@ -22,6 +24,13 @@ const counts = {
 ---
 
 <LabLayout title="Phantom Harvest: corn crop risk, Story County, Iowa">
+  <!-- The right-hand column, from 1150px: the specimen, then the time machine under it.
+       Both hydrate only on wide screens, so narrow screens never download three.js or the model. -->
+  <div slot="specimen" class="aside-stack">
+    <SpecimenChamber client:media="(min-width: 1150px)" />
+    <TimeMachine placement="aside" client:media="(min-width: 1150px)" />
+  </div>
+
   <section id="overview" aria-labelledby="hero-title">
     <Hero />
   </section>
@@ -70,6 +79,11 @@ const counts = {
 </LabLayout>
 
 <style>
+  .aside-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
   .body {
     margin-top: 1rem;
   }
