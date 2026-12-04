@@ -95,7 +95,9 @@ Scope stays at one crop (corn) and one county (Story County, IA). `.kiro/steerin
 ### Requirement 8: Actions
 1. THE Pipeline SHALL write actions for the Current_Season only, in the rule order of the design, at most 4.
 2. THE ids SHALL be `soil-check`, `drainage`, `walk-fields`, `hold-sales`, `extension`, `routine`. `routine` SHALL appear only when no other rule fires.
-3. Due tags SHALL be As_Of plus 3 days ("By Oct 3"), "Only if damage is found" for `extension`, "After your field check" for `hold-sales`.
+3. Due tags SHALL be As_Of plus 3 days ("By Oct 3"), or the run date plus 3 days when that is later, "Only if damage is found" for `extension`, "Before your next sale" for `hold-sales`.
+4. WHEN the run date is after the Current_Season's last day (Sep 30), THE risk text SHALL end with "The growing season closed on {last day}, so this is its final reading.", THE risk pill SHALL be "{Zone} · final reading", field actions SHALL be due "Before spring planting", and `walk-fields` SHALL become "Review this season's problem areas". No action SHALL be due before the run date.
+5. GDELT requests for the Current_Season (its window, its one-day checks, its links) SHALL come before the long series, and the Run_Log SHALL say whether the checks passed.
 
 ### Requirement 9: Output and failure handling
 1. THE Pipeline SHALL write `report.json`, `sources.json` and `run-log.json` only after the output passes `parseReportFile` and `parseSourcesFile`.
@@ -137,7 +139,7 @@ Scope stays at one crop (corn) and one county (Story County, IA). `.kiro/steerin
 5. `.env` SHALL stay ignored. `src/data/live/` SHALL NOT be ignored.
 
 ### Requirement 14: GitHub Actions
-1. `.github/workflows/refresh-data.yml` SHALL run on cron `"17 */6 * * *"` and `workflow_dispatch`, with `contents: write`, one concurrent run, and a job timeout of about 20 minutes.
+1. `.github/workflows/refresh-data.yml` SHALL run on cron `"17 */6 * * *"` and `workflow_dispatch`, with `contents: write`, one concurrent run, and a job timeout of 30 minutes.
 2. THE steps SHALL be: `actions/checkout@v4`, `actions/setup-node@v4` (Node 22, npm cache), `npm ci`, `npm run pipeline` (Key from secrets), `npm test`, `npm run build`, then compare `report.json` and `sources.json` with the committed versions, ignoring `updatedLabel` and `generatedAt`. Only if something else changed, commit those two files as "phantom-harvest-bot" with message "Refreshed data" and push. Otherwise skip the commit.
 3. THE workflow SHALL NOT commit `run-log.json`. It SHALL upload it as a workflow artifact. Locally the Run_Log is still written, and the first real one is part of this spec's commit.
 4. A failed step SHALL stop the job.

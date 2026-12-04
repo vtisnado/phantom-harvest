@@ -27,6 +27,7 @@ Checked on Dec 3, 2026 from the `node:22-alpine` container. Details and replies 
 - The archive starts on 2017-01-01. An earlier start returns HTTP 200 with the text `Invalid query start date.`.
 - Throttle: text starting `Please limit requests to one every 5 seconds`, with HTTP 429 (earlier seen as 200). Never send two requests less than 10 s apart. Retry up to 3 times, waiting 20, 40 and 80 s. Check that a body is JSON.
 - `timelinevolraw` gives one `{date, value}` per day. GDELT leaves out days with no matching articles. In the other-year windows, a left-out day counts as zero. In a season's own window, each left-out day gets a one-day article search first. Zero articles means zero. Any article, or a failed or throttled check, means that season has no news reading.
+- Request order: the current season's window, its one-day checks and its links come first, while the rate limit is fresh. The long series for the usual levels and the past seasons' links come after. `run-log.json` records the check result in `newsChecks`.
 - `artlist` returns at most 250 records. Count unique titles. A capped count is a lower bound.
 - The query is `NEWS_QUERY` in `pipeline/gdelt.ts`: the base crop-damage query plus `-futures -CBOT`.
 - The news gauge is `round(count / usual * 25)`. A normal level reads 25 and is low.

@@ -76,6 +76,10 @@ const RISK_PILL: Record<Zone, string> = {
   mod: 'Moderate · watch this week',
   high: 'High · act now',
 };
+/** Zone words used when the season has closed. */
+const ZONE_WORD: Record<Zone, string> = { low: 'Low', mod: 'Moderate', high: 'High' };
+const ZONE_WORD_LOWER: Record<Zone, string> = { low: 'low', mod: 'moderate', high: 'high' };
+
 const RISK_CLOSING: Record<Zone, string> = {
   low: 'Keep your normal routine.',
   mod: "Nothing urgent tonight, but this week's actions below matter.",
@@ -115,7 +119,8 @@ export type NewsInput =
       gapDays: number;
       links: ArticleLink[] | null;
     }
-  | { state: 'incomplete'; gapDays: number }
+  /** The season's own window had left-out days that could not be confirmed as zero. */
+  | { state: 'incomplete'; gapDays: number; reason: 'article-found' | 'rate-limited' }
   | { state: 'before-2017' }
   | { state: 'no-baseline' }
   | { state: 'failed' };
@@ -144,7 +149,11 @@ function newsSentence(news: NewsInput, block: NewsGauge | null): string {
   if (news.state === 'ok' && block) return `News coverage is ${newsPhrase(news.count, news.median, block.zone)}`;
   if (news.state === 'before-2017') return "GDELT's news archive starts in 2017, so this season has no news signal";
   if (news.state === 'no-baseline') return 'GDELT has no fully covered years to compare with, so this season has no news signal';
-  if (news.state === 'incomplete') return "GDELT's daily counts were incomplete for this window, so this season has no news signal";
+  if (news.state === 'incomplete') {
+    return news.reason === 'rate-limited'
+      ? 'GDELT rate-limited our news checks for this window, so this season has no news signal'
+      : "GDELT's daily counts were incomplete for this window, so this season has no news signal";
+  }
   return 'News was unavailable for this run';
 }
 
@@ -166,9 +175,13 @@ export interface SeasonInputs {
   lastYear: number;
   /** The GDELT query, quoted in the news citation. */
   newsQuery: string;
+  /** Set when the run date is after this season's last day: the season's last day. */
+  closedOn?: Iso;
 }
 
 const usd = (n: number): string => `$${n.toFixed(2)}`;
+/** Counts always carry a thousands separator: 1,014. */
+export const countText = (n: number): string => n.toLocaleString('en-US', { maximumFractionDigits: 1 });
 const inch = (n: number): string => n.toFixed(1);
 
 /** "24% below", "7% above", or "on" when the rounded percent is 0. */
@@ -297,7 +310,10 @@ function newsObservation(i: SeasonInputs, block: NewsGauge | null): Observation 
     return {
       source: 'news',
       headline: 'News could not be confirmed for this window',
-      detail: `GDELT left ${news.gapDays} ${news.gapDays === 1 ? 'day' : 'days'} out of its daily counts, and we could not confirm that nothing was published on ${news.gapDays === 1 ? 'that day' : 'those days'}, so this season uses weather only.`,
+      detail:
+        news.reason === 'rate-limited'
+          ? `GDELT left ${countText(news.gapDays)} ${news.gapDays === 1 ? 'day' : 'days'} out of its daily counts and rate-limited our checks of ${news.gapDays === 1 ? 'that day' : 'those days'}, so this season uses weather only.`
+          : `GDELT left ${countText(news.gapDays)} ${news.gapDays === 1 ? 'day' : 'days'} out of its daily counts, and we could not confirm that nothing was published on ${news.gapDays === 1 ? 'that day' : 'those days'}, so this season uses weather only.`,
       citation: `GDELT news index · DOC 2.0 timelinevolraw and artlist · retrieved ${i.retrieved}`,
     };
   }
@@ -314,11 +330,11 @@ function newsObservation(i: SeasonInputs, block: NewsGauge | null): Observation 
   const linkNote = news.links === null ? ' Article links were not available for this run.' : links ? '' : ' GDELT returned no article links for these dates.';
   return {
     source: 'news',
-    headline: `${news.count} ${news.count === 1 ? 'news report' : 'news reports'} about corn trouble in Iowa in ${NEWS_WINDOW_DAYS} days`,
+    headline: `${countText(news.count)} ${news.count === 1 ? 'news report' : 'news reports'} about corn trouble in Iowa in ${NEWS_WINDOW_DAYS} days`,
     detail:
-      `GDELT counted ${news.count} articles from ${shortDate(news.from)} to ${shortDate(news.to)}. That is ${phrase}. ` +
-      (news.gapDays > 0 ? `${news.gapDays} ${news.gapDays === 1 ? 'day' : 'days'} in this window had no matching articles. ` : '') +
-      `The usual level is ${Number.isInteger(news.median) ? news.median : news.median.toFixed(1)} articles, the median of the same days in ${news.yearsUsed} other ${news.yearsUsed === 1 ? 'year' : 'years'} since 2017.${linkNote}`,
+      `GDELT counted ${countText(news.count)} articles from ${shortDate(news.from)} to ${shortDate(news.to)}. That is ${phrase}. ` +
+      (news.gapDays > 0 ? `${countText(news.gapDays)} ${news.gapDays === 1 ? 'day' : 'days'} in this window had no matching articles. ` : '') +
+      `The usual level is ${countText(news.median)} articles, the median of the same days in ${news.yearsUsed} other ${news.yearsUsed === 1 ? 'year' : 'years'} since 2017.${linkNote}`,
     citation: `GDELT news index · DOC 2.0 timelinevolraw and artlist, ${shortDate(news.from)} to ${shortDate(news.to)} · query: ${i.newsQuery} · retrieved ${i.retrieved}`,
     ...(links ? { links } : {}),
   };
@@ -350,7 +366,10 @@ export function buildSeason(i: SeasonInputs): SeasonReport {
 
   const rainSentence = `Rain since Jun 1 is ${direction(rainPercent)} the ${span} average`;
   const water = i.et !== null && i.et > rain ? ', and fields are losing water faster than rain replaces it' : '';
-  const text = `${rainSentence}${water}. ${newsSentence(i.news, block)}. ${RISK_CLOSING[zone]}`;
+  // A closed season gives its final reading instead of advice for this week.
+  const closing = i.closedOn ? `The growing season closed on ${shortDate(i.closedOn)}, so this is its final reading.` : RISK_CLOSING[zone];
+  const pill = i.closedOn ? `${ZONE_WORD[zone]} · final reading` : RISK_PILL[zone];
+  const text = `${rainSentence}${water}. ${newsSentence(i.news, block)}. ${closing}`;
 
   return {
     year: spec.year,
@@ -358,7 +377,7 @@ export function buildSeason(i: SeasonInputs): SeasonReport {
     event: spec.event,
     tone: spec.tone,
     label: spec.label,
-    risk: { score, zone, title: riskTitle(zone, driver), text, pill: RISK_PILL[zone] },
+    risk: { score, zone, title: riskTitle(zone, driver), text, pill },
     soil: { gauge: soil, deltaPct: rainPercent, zone: soilZone, pill: soilPill(rainPercent, soilZone) },
     news: block,
     observations: [
@@ -374,6 +393,9 @@ export function buildSeason(i: SeasonInputs): SeasonReport {
 
 // ---------------------------------------------------------------- actions
 
+/** Due tag for actions that wait for the next season. */
+export const NEXT_SEASON_DUE = 'Before spring planting';
+
 /**
  * Actions for the current season. Rules in this order, at most 4:
  * soil-check: soil is not low and rain is below average.
@@ -382,51 +404,75 @@ export function buildSeason(i: SeasonInputs): SeasonReport {
  * hold-sales: the risk is not low and the price is below average.
  * extension: walk-fields fired.
  * routine: only when none of the above fired.
+ * While the season runs, dated actions are due 3 days after the reading date (never before the run date).
+ * Once the season has closed, field actions wait for spring and walk-fields becomes a review of the season.
  */
 export function buildActions(args: {
   asOf: Iso;
   season: SeasonReport;
   pricePercent: number | null;
+  /** Run date in Chicago. Defaults to the reading date. */
+  runDate?: Iso;
+  /** True when the run date is after the season's last day. */
+  closed?: boolean;
 }): Action[] {
-  const { season, pricePercent } = args;
-  const due = `By ${dueDate(args.asOf)}`;
+  const { season, pricePercent, closed = false } = args;
+  const due = closed ? NEXT_SEASON_DUE : `By ${dueDate(args.asOf, args.runDate ?? args.asOf)}`;
   const rainPercent = season.soil.deltaPct;
   const out: Action[] = [];
 
   if (season.soil.zone !== 'low' && rainPercent < 0) {
-    out.push({
-      id: 'soil-check',
-      title: 'Check soil moisture at 6 inch depth',
-      detail: `Rain is ${Math.abs(rainPercent)}% below average (Open-Meteo). If it is dry below the surface, irrigating now protects more yield than waiting for rain.`,
-      due,
-    });
+    out.push(
+      closed
+        ? {
+            id: 'soil-check',
+            title: 'Check soil moisture before planting',
+            detail: `Rain was ${Math.abs(rainPercent)}% below average this season (Open-Meteo). Check moisture at 6 inch depth before you plant.`,
+            due,
+          }
+        : {
+            id: 'soil-check',
+            title: 'Check soil moisture at 6 inch depth',
+            detail: `Rain is ${Math.abs(rainPercent)}% below average (Open-Meteo). If it is dry below the surface, irrigating now protects more yield than waiting for rain.`,
+            due,
+          },
+    );
   }
   if (season.soil.zone !== 'low' && rainPercent > 0) {
     out.push({
       id: 'drainage',
       title: 'Check field drainage',
-      detail: `Rain is ${rainPercent}% above average (Open-Meteo). Look for standing water and make sure ditches and tile outlets run clear.`,
+      detail: `Rain ${closed ? 'was' : 'is'} ${rainPercent}% above average (Open-Meteo). Look for standing water and make sure ditches and tile outlets run clear.`,
       due,
     });
   }
-  const walk = (season.news !== null && season.news.zone !== 'low') || season.risk.zone === 'high';
+  const newsHigh = season.news !== null && season.news.zone !== 'low';
+  const walk = newsHigh || season.risk.zone === 'high';
   if (walk) {
-    out.push({
-      id: 'walk-fields',
-      title: 'Walk your fields for damage',
-      detail:
-        season.news !== null && season.news.zone !== 'low'
-          ? 'News reports about corn trouble are above their usual level (GDELT). Check leaves and stalks, starting near field edges.'
-          : 'The risk is high. Check leaves and stalks, starting near field edges.',
-      due,
-    });
+    out.push(
+      closed
+        ? {
+            id: 'walk-fields',
+            title: "Review this season's problem areas",
+            detail: `The season closed at ${ZONE_WORD_LOWER[season.risk.zone]} risk. Note where the crop struggled, so you can plan for next year.`,
+            due,
+          }
+        : {
+            id: 'walk-fields',
+            title: 'Walk your fields for damage',
+            detail: newsHigh
+              ? 'News reports about corn trouble are above their usual level (GDELT). Check leaves and stalks, starting near field edges.'
+              : 'The risk is high. Check leaves and stalks, starting near field edges.',
+            due,
+          },
+    );
   }
   if (season.risk.zone !== 'low' && pricePercent !== null && pricePercent < 0) {
     out.push({
       id: 'hold-sales',
       title: 'Hold selling decisions for now',
-      detail: `The corn price is ${Math.abs(pricePercent)}% below average (USDA NASS). Selling into a further dip from confirmed damage would compound the loss.`,
-      due: 'After your field check',
+      detail: `The corn price is ${Math.abs(pricePercent)}% below average (USDA NASS). There is no need to sell into a low price in a hurry.`,
+      due: 'Before your next sale',
     });
   }
   if (walk) {

@@ -103,10 +103,10 @@ Before task 1 the owner adds `NASS_API_KEY` to `.env`.
   - Commit only when `report.json` or `sources.json` changed beyond `updatedLabel` and `generatedAt`. Upload `run-log.json` as an artifact. Not pushed
   - _Requirements: 14_
   - Result: Written, not pushed. `pipeline/data-changed.ts` (4 tests) compares without `updatedLabel` and `generatedAt`. Run log uploaded as an artifact. `git pull --rebase --autostash` before the bot's push, so a concurrent push does not fail the job
-- [ ] 23. Register MCP in `.kiro/settings/mcp.json`
+- [x] 23. Register MCP in `.kiro/settings/mcp.json`
   - Absolute paths, `autoApprove: []`. Prove with the JSON-RPC client
   - _Requirements: 16.3_
-  - Result: BLOCKED for the agent: a Kiro permission rule denies agent writes under `.kiro/settings/`. The owner adds `.kiro/settings/mcp.json` by hand with the content below. Workspace-relative command, `autoApprove: []`. Tools proved with the JSON-RPC client in Docker
+  - Result: The owner added `.kiro/settings/mcp.json` by hand (a Kiro permission rule blocks agent writes under `.kiro/settings/`) with the content below, and Kiro shows the server as connected with the workspace-relative command, no absolute path. One `get_weather` call through Kiro's own tool, Jun 1 to Sep 29, 2026, returned 27.82 inches, equal to `history.rain` for 2026 in `report.json`. Workspace-relative command, `autoApprove: []`. Tools proved with the JSON-RPC client in Docker
     ```json
     {
       "mcpServers": {
@@ -136,6 +136,18 @@ Before task 1 the owner adds `NASS_API_KEY` to `.env`.
   - Record results in this file
   - _Requirements: 13.4, 17.3, 18.3_
   - Result: check 0 errors; 256 tests in 22 files; normal and fixture builds pass. Key-leak scan over `dist`, `src`, `docs`, `.kiro`, `public`, `pipeline`, `.github`: no file. Fixture hashes unchanged. `product-principles.md`, `design-system.md`, `git-workflow.md` untouched. `.kiro/` and `src/data/live/` not ignored. Screenshots at 1280 and 375 for 2026 and 2012 in `docs/screenshots/data-01-pipeline/`
+## Wave 9: Follow-up fixes after the first real run
+- [x] 29. Closed season
+  - When the run date is after the current season's last day (Sep 30): the risk text ends with "The growing season closed on {last day}, so this is its final reading.", the pill is "{Zone} · final reading", drainage and the season review are due "Before spring planting", and "Walk your fields for damage" becomes "Review this season's problem areas" with the real zone word
+  - Runs from Jun 15 to Sep 30 keep the weekly wording. Dated actions are due 3 days after the reading date, or after the run date when that is later
+  - Example tests for both cases, and a fast-check property: no action due date is earlier than the run date
+  - Result: `seasonEnd`, `isClosed`, `dueIso` in `seasons.ts`; `closedOn` in the season inputs; `buildActions` takes `runDate` and `closed`. A closed dry season also changes "Check soil moisture at 6 inch depth" to "Check soil moisture before planting", due "Before spring planting" (my wording, not in the brief). Note: from Jun 1 to Jun 14 the current season is still last year's (the Jun 15 rule), so those runs show the closed wording
+- [x] 30. Wording
+  - Counts with thousands separators (pipeline text and the news instrument). Rate-limited checks have their own risk text and observation detail with the real day count. "Hold selling decisions for now" has the new detail and is due "Before your next sale"
+- [x] 31. GDELT order
+  - The current season's window goes first, then a one-day search for each left-out day, then its article links, then the long series for the usual levels, then the past seasons' links. `run-log.json` gets a `newsChecks` block with the result (`passed`, `none-needed`, `article-found`, `rate-limited` or `volume-failed`). A test asserts the request order
+- [x] 32. Workflow timeout raised from 20 to 30 minutes
+- [x] 33. Kiro MCP check recorded in `docs/data-source-verification.md` (task 23)
 - [ ] 28. Commit proposal (STOP)
   - Show `git status --short` and the exact message. Wait for approval. Stage by name. No push
   - _Requirements: 19_

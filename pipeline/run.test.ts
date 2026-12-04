@@ -200,7 +200,8 @@ describe('runPipeline', () => {
     const now = outputs.report.seasons.at(-1)!;
     expect(now.news).not.toBeNull();
     expect(now.observations[3].detail).toContain('1 day in this window had no matching articles.');
-    expect(outputs.runLog.notes.join(' ')).toContain('A one-day article search found nothing for each, so they count as zero');
+    expect(outputs.runLog.newsChecks).toMatchObject({ season: 2026, leftOutDays: ['2026-09-20'], result: 'passed' });
+    expect(outputs.runLog.notes.join(' ')).toContain('found nothing for any of the 1 left-out day (2026-09-20), so they count as zero');
   });
 
   it('gives no news reading when a left-out day has articles', async () => {
@@ -209,6 +210,8 @@ describe('runPipeline', () => {
     expect(now.news).toBeNull();
     expect(now.risk.score).toBe(now.soil.gauge);
     expect(now.observations[3].headline).toBe('News could not be confirmed for this window');
+    expect(outputs.runLog.newsChecks?.result).toBe('article-found');
+    expect(now.risk.text).toContain("GDELT's daily counts were incomplete");
     expect(outputs.sources.sources[2].status).toBe('retrieved');
     // earlier seasons are not affected
     expect(outputs.report.seasons[2].news).not.toBeNull();
@@ -216,8 +219,43 @@ describe('runPipeline', () => {
 
   it('gives no news reading when the one-day check fails', async () => {
     const { outputs } = await run({ ...ALL_OK, gap: 'zero', artlist: 'fail' }, tmp());
-    expect(outputs.report.seasons.at(-1)!.news).toBeNull();
-    expect(outputs.runLog.notes.join(' ')).toContain('could not check the days GDELT left out');
+    const now = outputs.report.seasons.at(-1)!;
+    expect(now.news).toBeNull();
+    expect(outputs.runLog.newsChecks?.result).toBe('rate-limited');
+    expect(now.risk.text).toContain('GDELT rate-limited our news checks for this window, so this season has no news signal.');
+    expect(now.observations[3].detail).toBe(
+      'GDELT left 1 day out of its daily counts and rate-limited our checks of that day, so this season uses weather only.',
+    );
+  });
+
+  it('asks GDELT about the current season first: its window, the one-day checks, its links, then the long series', async () => {
+    const { outputs } = await run({ ...ALL_OK, gap: 'zero' }, tmp());
+    const gdelt = outputs.runLog.requests.filter((r) => r.url.includes('gdeltproject')).map((r) => new URL(r.url).searchParams);
+    const label = (p: URLSearchParams) => `${p.get('mode')} ${p.get('startdatetime')!.slice(0, 8)}-${p.get('enddatetime')!.slice(0, 8)}`;
+    expect(gdelt.slice(0, 4).map(label)).toEqual([
+      'timelinevolraw 20260916-20260929',
+      'artlist 20260920-20260920',
+      'artlist 20260916-20260929',
+      'timelinevolraw 20170101-20260929',
+    ]);
+  });
+
+  it('a run after Sep 30 gives the final reading and no past due dates', async () => {
+    const { outputs } = await run(ALL_OK, tmp());
+    const now = outputs.report.seasons.at(-1)!;
+    expect(now.risk.text.endsWith('The growing season closed on Sep 30, so this is its final reading.')).toBe(true);
+    expect(now.risk.pill.endsWith('· final reading')).toBe(true);
+    expect(outputs.report.actions.every((a) => !a.due.startsWith('By '))).toBe(true);
+  });
+
+  it('a run in July keeps the weekly wording and dates', async () => {
+    const { outputs } = await runPipeline({ http: fakeHttp(ALL_OK), now: new Date('2026-07-20T15:00:00Z'), outDir: tmp(), nassKey: FAKE_KEY });
+    const now = outputs.report.seasons.at(-1)!;
+    expect(now.asOf).toBe('Jul 20, 2026');
+    expect(now.risk.text).not.toContain('final reading');
+    expect(now.risk.pill).not.toContain('final reading');
+    const dated = outputs.report.actions.filter((a) => a.due.startsWith('By '));
+    for (const a of dated) expect(a.due).toBe('By Jul 23');
   });
 
   it('for any mix of source results, writes parseable files or nothing, and never the key', async () => {

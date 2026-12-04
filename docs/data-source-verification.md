@@ -104,14 +104,18 @@ Three full runs of `npm run pipeline` (9:21 PM, 9:46 PM and 9:58 PM Chicago time
 - 2020: 1,014 against 105, gauge 100, high.
 - 2026: GDELT throttled the one-day checks for the 5 left-out days (Sep 16 to 19 and Sep 26) after all retries, so the current season has no news reading and the score uses weather only. The report says so.
 - 2020 article links: the artlist request was throttled after all retries, so the 2020 observation has no links in the committed run. The observation says "Article links were not available for this run."
-- A run took 9 to 14 minutes, almost all of it GDELT waits. The workflow timeout is 20 minutes.
+- A run took 9 to 14 minutes, almost all of it GDELT waits. The workflow timeout was raised from 20 to 30 minutes.
+
+Fourth run (10:52 PM), with the current season's requests moved first. The current window's daily volume worked after 3 throttled tries. The first one-day check (Sep 16) was throttled through all retries, so `newsChecks.result` is `rate-limited`. The long series was then throttled too. In the per-window fallback, 2 of 18 searches worked before the third was refused. GDELT is therefore "unavailable" for the whole run, and every season scores on weather only. Moving the current season first did not get its checks through on this run.
 
 GDELT throttling is the main open risk. It answered HTTP 429 to most requests after the first few in a run, even with 10 s between requests and the 20, 40 and 80 s retries. One trial with 30 s between requests did not help, so it was reverted.
 
 ## Kiro registration
-- `.kiro/settings/mcp.json` could not be written by the agent: a permission rule in this Kiro session blocks agent writes under `.kiro/settings/`. The owner adds it by hand (content in the data-01-pipeline tasks file, task 23).
-- The config uses a workspace-relative command (`docker compose ... run --rm -T app ./node_modules/.bin/tsx pipeline/mcp/server.ts`), with no absolute path and `autoApprove: []`. Whether Kiro starts it from the workspace root still needs to be confirmed after the owner adds the file and reloads.
-- Every MCP check in this file went through the JSON-RPC client `pipeline/mcp/client-check.ts` in Docker, which starts the server over stdio the same way Kiro does. No check went through Kiro's own tool calls.
+- `.kiro/settings/mcp.json` could not be written by the agent: a permission rule in this Kiro session blocks agent writes under `.kiro/settings/`.
+- The config uses a workspace-relative command (`docker compose ... run --rm -T app ./node_modules/.bin/tsx pipeline/mcp/server.ts`) and `autoApprove: []`.
+- The owner added `.kiro/settings/mcp.json` by hand. Kiro starts the server with the workspace-relative command; no absolute path was needed.
+- Checks through Kiro's own tool calls (Dec 3, 2026): `get_weather` with start 2026-06-01 and end 2026-09-29, the current season's rain window. It returned `requestUrl` `https://archive-api.open-meteo.com/v1/archive?latitude=42.04&longitude=-93.47&start_date=2026-06-01&end_date=2026-09-29&daily=precipitation_sum%2Cet0_fao_evapotranspiration&precipitation_unit=inch&timezone=America%2FChicago`, grid point 42.07381, -93.41107, unit inch, `totalRainInch` 27.82 and `totalEt0Inch` 18.98. `report.json` has 27.82 inches for 2026 in `history.rain`, and the observation says 27.8 inches. They match.
+- All other MCP checks in this file went through the JSON-RPC client `pipeline/mcp/client-check.ts` in Docker, which starts the server over stdio the same way Kiro does.
 
 ## Kiro registration
 To be filled in task 23.

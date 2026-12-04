@@ -48,7 +48,7 @@ const view = computed(() => {
     tag: 'PEST & DAMAGE SIGNAL',
     title: s.news.title,
     rain: false,
-    num: String(s.news.count),
+    num: s.news.count.toLocaleString('en-US'),
     sep: ' ',
     unit: `/ ${s.news.windowDays} days`,
     zone: s.news.zone,

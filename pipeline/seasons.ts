@@ -65,8 +65,26 @@ export function priceMonth(asOf: Iso): number {
   return m === 1 ? 12 : m - 1;
 }
 
-/** "Oct 3": the reading date plus 3 days, for action due tags. */
-export function dueDate(asOf: Iso): string {
-  const p = parts(addDays(asOf, 3));
+/** The last day of a growing season: Sep 30. */
+export function seasonEnd(year: number): Iso {
+  return iso(year, 9, 30);
+}
+
+/** A season is closed once the run date is after its last day. */
+export function isClosed(runDate: Iso, year: number): boolean {
+  return runDate > seasonEnd(year);
+}
+
+/**
+ * The date an action is due: 3 days after the reading date, or after the run date when that is later,
+ * so a due date is never in the past.
+ */
+export function dueIso(asOf: Iso, runDate: Iso): Iso {
+  return addDays(runDate > asOf ? runDate : asOf, 3);
+}
+
+/** "Oct 3", for action due tags. */
+export function dueDate(asOf: Iso, runDate: Iso = asOf): string {
+  const p = parts(dueIso(asOf, runDate));
   return `${monthShort(p.m)} ${p.d}`;
 }

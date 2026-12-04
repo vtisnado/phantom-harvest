@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "phantom-harvest-data": {
+      "command": "docker",
+      "args": ["compose", "--progress", "quiet", "run", "--rm", "-T", "app", "./node_modules/.bin/tsx", "pipeline/mcp/server.ts"],
+      "autoApprove": [],
+      "disabled": false
+    }
+  }
+}

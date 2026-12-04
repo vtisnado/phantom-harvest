@@ -18,7 +18,8 @@ import {
   type NewsInput,
   type SeasonInputs,
 } from './fusion';
-import { historyYears } from './seasons';
+import { dueIso, historyYears, isClosed, seasonEnd } from './seasons';
+import { addDays, parts } from './dates';
 
 const years = historyYears(2026);
 const flat = (v: number): number[] => years.map(() => v);
@@ -333,7 +334,7 @@ describe('actions', () => {
     const i = inputs({ rain: 7, news: okNews(20, 5), history: history({ rain: { 2026: 7 }, price: { 2026: 3.5 } }), price: { value: 3.5, reason: null } });
     const acts = buildActions({ asOf: '2026-09-30', season: buildSeason(i), pricePercent: pricePercentFor(i.history, 2026, 3.5) });
     expect(Object.fromEntries(acts.map((a) => [a.id, a.due]))).toMatchObject({
-      'hold-sales': 'After your field check',
+      'hold-sales': 'Before your next sale',
       extension: 'Only if damage is found',
       'walk-fields': 'By Oct 3',
     });
@@ -351,5 +352,130 @@ describe('the output passes the parser', () => {
       actions: buildActions({ asOf: '2026-09-30', season: s, pricePercent: 0 }),
     };
     expect(() => parseReportFile(file)).not.toThrow();
+  });
+});
+
+describe('closed season', () => {
+  const closed = (over: Partial<SeasonInputs> = {}) => buildSeason(inputs({ rain: 4, closedOn: '2026-09-30', ...over }));
+
+  it('gives the final reading instead of advice, with the real last day', () => {
+    const s = closed();
+    expect(s.risk.text.endsWith('The growing season closed on Sep 30, so this is its final reading.')).toBe(true);
+    expect(s.risk.text).not.toContain('Act this week');
+    expect(s.risk.pill).toBe('High · final reading');
+    expect(buildSeason(inputs({ rain: 8, closedOn: '2026-09-30' })).risk.pill).toBe('Moderate · final reading');
+  });
+
+  it('keeps the weekly wording while the season runs', () => {
+    const s = buildSeason(inputs({ rain: 4 }));
+    expect(s.risk.text.endsWith('Act this week.')).toBe(true);
+    expect(s.risk.pill).toBe('High · act now');
+  });
+
+  it('wet and closed: drainage and the season review wait for spring', () => {
+    const i = inputs({ rain: 18, news: okNews(5, 5), closedOn: '2026-09-30', history: history({ rain: { 2026: 18 }, price: { 2026: 3.8 } }), price: { value: 3.8, reason: null } });
+    const season = buildSeason(i);
+    const acts = buildActions({ asOf: '2026-09-30', season, pricePercent: pricePercentFor(i.history, 2026, 3.8), runDate: '2026-12-03', closed: true });
+    expect(acts.map((a) => [a.id, a.due])).toEqual([
+      ['drainage', 'Before spring planting'],
+      ['walk-fields', 'Before spring planting'],
+      ['hold-sales', 'Before your next sale'],
+      ['extension', 'Only if damage is found'],
+    ]);
+    expect(acts[1]).toMatchObject({
+      title: "Review this season's problem areas",
+      detail: 'The season closed at high risk. Note where the crop struggled, so you can plan for next year.',
+    });
+    expect(acts[2].detail).toBe('The corn price is 5% below average (USDA NASS). There is no need to sell into a low price in a hurry.');
+  });
+
+  it('uses the real zone word in the review', () => {
+    const i = inputs({ rain: 9, news: okNews(30, 10), closedOn: '2026-09-30' }); // soil 30, news 75: score 48
+    const season = buildSeason(i);
+    expect(season.risk.zone).toBe('mod');
+    const review = buildActions({ asOf: '2026-09-30', season, pricePercent: 0, runDate: '2026-12-03', closed: true }).find((a) => a.id === 'walk-fields')!;
+    expect(review.detail).toBe('The season closed at moderate risk. Note where the crop struggled, so you can plan for next year.');
+  });
+
+  it('open season in July: dated actions are due 3 days after the reading date', () => {
+    const i = { ...inputs({ rain: 12 }), spec: { year: 2026, asOf: '2026-07-20', event: 'Now', tone: 'now' as const, label: 'now' } };
+    const acts = buildActions({ asOf: '2026-07-20', season: buildSeason(i), pricePercent: 0, runDate: '2026-07-20' });
+    expect(acts[0]).toMatchObject({ id: 'drainage', due: 'By Jul 23' });
+  });
+
+  it('leaves hold-sales out when the price is above average', () => {
+    const i = inputs({ rain: 4, history: history({ rain: { 2026: 4 }, price: { 2026: 5 } }), price: { value: 5, reason: null } });
+    const ids = buildActions({ asOf: '2026-09-30', season: buildSeason(i), pricePercent: pricePercentFor(i.history, 2026, 5), runDate: '2026-12-03', closed: true }).map((a) => a.id);
+    expect(ids).not.toContain('hold-sales');
+  });
+
+  it('no action is ever due before the run date', () => {
+    const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const NON_DATES = new Set(['Before spring planting', 'Before your next sale', 'Only if damage is found', 'This week']);
+    fc.assert(
+      fc.property(
+        fc.integer({ min: 0, max: 107 }), // reading date: Jun 15 to Sep 30
+        fc.integer({ min: 0, max: 400 }), // run date: that many days after the archive's last day
+        fc.integer({ min: 1, max: 30 }), // rain, inches (average 10)
+        fc.nat(60),
+        fc.integer({ min: 1, max: 40 }),
+        fc.double({ min: 2, max: 7, noNaN: true }),
+        (asOfOffset, lag, rain, count, median, price) => {
+          const asOf = addDays('2026-06-15', asOfOffset);
+          const runDate = addDays(asOf, lag);
+          const closedNow = isClosed(runDate, 2026);
+          const i: SeasonInputs = {
+            ...inputs({ rain, news: okNews(count, median) }),
+            spec: { year: 2026, asOf, event: 'Now', tone: 'now', label: 'now' },
+            history: history({ rain: { 2026: rain }, price: { 2026: price } }),
+            price: { value: price, reason: null },
+            ...(closedNow ? { closedOn: seasonEnd(2026) } : {}),
+          };
+          const acts = buildActions({
+            asOf,
+            season: buildSeason(i),
+            pricePercent: pricePercentFor(i.history, 2026, price),
+            runDate,
+            closed: closedNow,
+          });
+          for (const a of acts) {
+            const m = /^By (\w{3}) (\d+)$/.exec(a.due);
+            if (!m) {
+              expect(NON_DATES.has(a.due)).toBe(true);
+              continue;
+            }
+            // A dated tag only appears in an open season, so it falls in the run's own year or just after.
+            const due = dueIso(asOf, runDate);
+            expect(MONTHS[parts(due).m - 1]).toBe(m[1]);
+            expect(parts(due).d).toBe(Number(m[2]));
+            expect(due >= runDate).toBe(true);
+            expect(closedNow).toBe(false);
+          }
+        },
+      ),
+    );
+  });
+});
+
+describe('wording', () => {
+  it('writes counts with a thousands separator', () => {
+    const o = buildSeason(inputs({ rain: 8, news: okNews(1014, 105) })).observations[3];
+    expect(o.headline).toBe('1,014 news reports about corn trouble in Iowa in 14 days');
+    expect(o.detail).toContain('GDELT counted 1,014 articles');
+    expect(o.detail).toContain('The usual level is 105 articles');
+  });
+
+  it('says GDELT rate-limited the checks, with the real day count', () => {
+    const s = buildSeason(inputs({ rain: 8, news: { state: 'incomplete', gapDays: 5, reason: 'rate-limited' } }));
+    expect(s.risk.text).toContain('GDELT rate-limited our news checks for this window, so this season has no news signal.');
+    expect(s.observations[3].detail).toBe(
+      'GDELT left 5 days out of its daily counts and rate-limited our checks of those days, so this season uses weather only.',
+    );
+  });
+
+  it('keeps the incomplete wording when a check found an article', () => {
+    const s = buildSeason(inputs({ rain: 8, news: { state: 'incomplete', gapDays: 1, reason: 'article-found' } }));
+    expect(s.risk.text).toContain("GDELT's daily counts were incomplete for this window");
+    expect(s.observations[3].detail).toContain('GDELT left 1 day out of its daily counts, and we could not confirm');
   });
 });

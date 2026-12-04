@@ -19,6 +19,7 @@ import {
   fetchArticles,
   fetchVolume,
   inArchive,
+  missingDays,
   newsReading,
   newsReadingWith,
   newsWindow,
@@ -40,8 +41,8 @@ import {
 } from './nass';
 import { fetchWeather, sumWindow, weatherUrl, type Weather } from './open-meteo';
 import { redact } from './redact';
-import { buildSeasons, historyYears, priceMonth, rainWindow, HISTORY_START, type SeasonSpec } from './seasons';
-import { writeLive, type Outputs, type RunLog } from './write';
+import { buildSeasons, historyYears, isClosed, priceMonth, rainWindow, seasonEnd, HISTORY_START, type SeasonSpec } from './seasons';
+import { writeLive, type NewsCheckLog, type Outputs, type RunLog } from './write';
 
 export interface RunOptions {
   http: HttpClient;
@@ -143,18 +144,89 @@ export async function runPipeline(opts: RunOptions): Promise<{ files: string[]; 
   const marketOk = prices.ok && yields.ok;
   for (const r of [prices, yields]) if (!r.ok) notes.push(`NASS failed: ${redact(r.detail)}.`);
 
-  // 3. News counts, then article links per season.
+  // 3. News. The current season goes first while GDELT's rate limit is still fresh: its own window,
+  //    then a one-day article search for each day GDELT left out, then its article links.
+  //    Only then the long series for the usual levels, and the links of the past seasons.
   const session = new GdeltSession(http);
+  const current = seasons[seasons.length - 1];
+  const [curFrom, curTo] = newsWindow(current.asOf);
+  const links = new Map<number, ArticleLink[] | null>();
+  let check: (NewsCheckLog & { count: number | null }) | undefined;
+  if (inArchive(curFrom)) {
+    const window = `${curFrom} to ${curTo}`;
+    try {
+      log(`GDELT: daily volume ${window} (current season)`);
+      const days = await fetchVolume(session, newsQuery, curFrom, curTo);
+      const left = missingDays(days, curFrom, curTo);
+      // Left-out days add nothing here; they count as zero only if the checks below pass.
+      const total = [...days.entries()].filter(([d]) => d >= curFrom && d <= curTo).reduce((n, [, v]) => n + v, 0);
+      check = { season: current.year, window, leftOutDays: left, result: left.length ? 'passed' : 'none-needed', detail: '', count: total };
+      for (const day of left) {
+        log(`GDELT: checking left-out day ${day}`);
+        try {
+          const found = (await fetchArticles(session, newsQuery, day, day)).unique;
+          if (found > 0) {
+            check.result = 'article-found';
+            check.detail = `An article search found ${found} articles on ${day}, a day GDELT left out of its daily counts.`;
+            break;
+          }
+        } catch (err) {
+          check.result = 'rate-limited';
+          check.detail = `The check of ${day} failed: ${redact(err instanceof Error ? err.message : 'error')}.`;
+          break;
+        }
+      }
+      if (check.result === 'passed') {
+        const n = left.length;
+        check.detail = `A one-day article search found nothing for any of the ${n} left-out ${n === 1 ? 'day' : 'days'} (${left.join(', ')}), so they count as zero.`;
+      }
+      if (check.result === 'none-needed') check.detail = 'GDELT gave a value for every day of the window.';
+      if (check.result === 'passed' || check.result === 'none-needed') {
+        try {
+          log(`GDELT: articles ${window}`);
+          links.set(current.year, (await fetchArticles(session, newsQuery, curFrom, curTo)).links);
+        } catch (err) {
+          links.set(current.year, null);
+          notes.push(`Article links for ${current.year} were not available: ${redact(err instanceof Error ? err.message : 'error')}.`);
+        }
+      }
+    } catch (err) {
+      check = {
+        season: current.year,
+        window,
+        leftOutDays: [],
+        result: 'volume-failed',
+        detail: `The daily volume for the current window failed first (${redact(err instanceof Error ? err.message : 'error')}). The checks ran after the long series instead.`,
+        count: null,
+      };
+    }
+    notes.push(`News checks for ${current.year}: ${check.result}. ${check.detail}`);
+  }
   const counts = await loadNewsCounts(session, newsQuery, seasons, lastYear, notes, log);
   const newsOk = counts !== 'failed';
-  const links = new Map<number, ArticleLink[] | null>();
   const newsFor = async (s: SeasonSpec): Promise<NewsInput> => {
     const [from, to] = newsWindow(s.asOf);
     if (!inArchive(from)) return { state: 'before-2017' };
     if (counts === 'failed') return { state: 'failed' };
     const reading = counts.get(s.year);
     if (!reading || reading.median === null) return { state: 'no-baseline' };
-    // Days GDELT left out of this season's own window count as zero only if a one-day article search finds nothing.
+    // The current season was checked first (above).
+    if (check && s.year === check.season && check.result !== 'volume-failed') {
+      if (check.result === 'article-found' || check.result === 'rate-limited') {
+        return { state: 'incomplete', gapDays: check.leftOutDays.length, reason: check.result };
+      }
+      return {
+        state: 'ok',
+        count: check.count ?? reading.count,
+        median: reading.median,
+        yearsUsed: reading.yearsUsed,
+        from,
+        to,
+        gapDays: check.leftOutDays.length,
+        links: links.get(s.year) ?? null,
+      };
+    }
+    // Fallback path: days GDELT left out count as zero only if a one-day article search finds nothing.
     if (reading.gapDays.length > 0) {
       const list = reading.gapDays.join(', ');
       try {
@@ -163,21 +235,24 @@ export async function runPipeline(opts: RunOptions): Promise<{ files: string[]; 
           const found = (await fetchArticles(session, newsQuery, day, day)).unique;
           if (found > 0) {
             notes.push(`${s.year}: GDELT left ${day} out of its daily counts, but an article search found ${found} articles that day. The news reading for ${s.year} was not used.`);
-            return { state: 'incomplete', gapDays: reading.gapDays.length };
+            return { state: 'incomplete', gapDays: reading.gapDays.length, reason: 'article-found' };
           }
         }
         notes.push(`${s.year}: GDELT left out ${reading.gapDays.length} days of the news window (${list}). A one-day article search found nothing for each, so they count as zero.`);
       } catch (err) {
         notes.push(`${s.year}: could not check the days GDELT left out (${list}): ${redact(err instanceof Error ? err.message : 'error')}. The news reading for ${s.year} was not used.`);
-        return { state: 'incomplete', gapDays: reading.gapDays.length };
+        if (check && s.year === check.season) check.result = 'rate-limited';
+        return { state: 'incomplete', gapDays: reading.gapDays.length, reason: 'rate-limited' };
       }
     }
-    try {
-      log(`GDELT: articles ${from} to ${to}`);
-      links.set(s.year, (await fetchArticles(session, newsQuery, from, to)).links);
-    } catch (err) {
-      links.set(s.year, null);
-      notes.push(`Article links for ${s.year} were not available: ${redact(err instanceof Error ? err.message : 'error')}.`);
+    if (!links.has(s.year)) {
+      try {
+        log(`GDELT: articles ${from} to ${to}`);
+        links.set(s.year, (await fetchArticles(session, newsQuery, from, to)).links);
+      } catch (err) {
+        links.set(s.year, null);
+        notes.push(`Article links for ${s.year} were not available: ${redact(err instanceof Error ? err.message : 'error')}.`);
+      }
     }
     return {
       state: 'ok',
@@ -214,6 +289,7 @@ export async function runPipeline(opts: RunOptions): Promise<{ files: string[]; 
       retrieved,
       lastYear,
       newsQuery,
+      ...(spec.tone === 'now' && isClosed(run.date, spec.year) ? { closedOn: seasonEnd(spec.year) } : {}),
     };
     reports.push(buildSeason(inputs));
     if (spec.tone === 'now') {
@@ -221,8 +297,8 @@ export async function runPipeline(opts: RunOptions): Promise<{ files: string[]; 
       currentPricePercent = pricePercentFor(history, spec.year, price.value);
     }
   }
-  const current = reports.find((r) => r.tone === 'now');
-  if (!current || !currentHistory) throw new FusionError('No current season was built.');
+  const currentReport = reports.find((r) => r.tone === 'now');
+  if (!currentReport || !currentHistory) throw new FusionError('No current season was built.');
 
   const report: ReportFile = {
     _note: `Real data from Open-Meteo, USDA NASS and GDELT, built by the data pipeline on ${retrieved}. Every number is in sources.json and run-log.json.`,
@@ -230,7 +306,13 @@ export async function runPipeline(opts: RunOptions): Promise<{ files: string[]; 
     generatedAt: now.toISOString(),
     seasons: reports,
     history: currentHistory,
-    actions: buildActions({ asOf: seasons[seasons.length - 1].asOf, season: current, pricePercent: currentPricePercent }),
+    actions: buildActions({
+      asOf: current.asOf,
+      season: currentReport,
+      pricePercent: currentPricePercent,
+      runDate: run.date,
+      closed: isClosed(run.date, current.year),
+    }),
   };
 
   const newsTo = newsWindow(seasons[seasons.length - 1].asOf)[1];
@@ -266,6 +348,7 @@ export async function runPipeline(opts: RunOptions): Promise<{ files: string[]; 
     runDate: run.date,
     durationMs: Date.now() - started,
     sources: { weather: 'retrieved', market: marketOk ? 'retrieved' : 'unavailable', news: newsOk ? 'retrieved' : 'unavailable' },
+    ...(check ? { newsChecks: { season: check.season, window: check.window, leftOutDays: check.leftOutDays, result: check.result, detail: check.detail } } : {}),
     notes: [`GDELT scheme used: ${session.scheme}.`, `Weather grid point: ${weather.grid.latitude}, ${weather.grid.longitude}. Last archive day: ${weather.lastDay}.`, ...notes],
     requests: http.log,
   };

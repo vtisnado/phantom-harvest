@@ -15,7 +15,18 @@ export interface RunLog {
   sources: Record<'weather' | 'market' | 'news', 'retrieved' | 'unavailable'>;
   /** Plain-words notes: fallbacks used, links missing, caps hit. */
   notes: string[];
+  /** The one-day checks of the days GDELT left out of the current season's news window. */
+  newsChecks?: NewsCheckLog;
   requests: RequestRecord[];
+}
+
+export interface NewsCheckLog {
+  season: number;
+  window: string;
+  leftOutDays: string[];
+  /** passed: every left-out day had no articles. none-needed: no day was left out. */
+  result: 'passed' | 'none-needed' | 'article-found' | 'rate-limited' | 'volume-failed';
+  detail: string;
 }
 
 export interface Outputs {
