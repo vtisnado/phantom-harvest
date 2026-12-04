@@ -1,16 +1,18 @@
 # Phantom Harvest
 
-A plain-language corn risk report for Story County, Iowa, built from weather, market and news data.
+An explainable crop risk report that stitches weather, market and news data into one plain-language reading. This proof of concept covers corn in Story County, Iowa; the crop and zone selectors already list more crops and regions as coming soon.
 
 Live app: https://phantom-harvest.pages.dev/
+
+Demo video: https://youtu.be/bhVdhjQF8Yo
 
 ![The current season's report: risk gauge, soil and news instruments, observations, actions, history charts and sources](docs/screenshots/data-01-pipeline/current-1280.png)
 
 ## The problem
 
-A corn grower in Story County, Iowa, has to watch three things that never talk to each other: the weather, the corn market and the news about crop damage. Phantom Harvest reads all three and gives one answer, in plain words, with the source of every claim.
+A corn grower in Story County, Iowa, has to watch three things that never talk to each other: the weather, the corn market and the news about crop damage. Phantom Harvest reads all three and gives one answer, in plain words, with the source of every claim. The same approach applies to other crops and regions, which is why the crop and zone selectors exist.
 
-Scope is one county and one crop on purpose.
+This first release covers one county and one crop on purpose.
 
 ## How the reading works
 
