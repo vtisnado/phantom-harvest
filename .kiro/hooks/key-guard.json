@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Key guard",
+      "trigger": "Stop",
+      "description": "When the agent finishes, scans every tracked and staged file, plus new files not yet ignored, for the NASS key and for strings that look like API keys, inside the Docker app service. Reports only file names and line numbers, never the key. A finding keeps the agent working. Logic: scripts/hooks/key-guard.mjs.",
+      "action": {
+        "type": "command",
+        "command": "git ls-files -z --cached --others --exclude-standard | docker compose --progress quiet run --rm -T app node scripts/hooks/key-guard.mjs",
+        "timeout": 120
+      }
+    }
+  ]
+}

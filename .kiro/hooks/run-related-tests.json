@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run related tests",
+      "trigger": "PostFileSave",
+      "description": "When a TypeScript file under src/lib/ or pipeline/ is saved, runs only the tests related to that file (vitest related) inside the Docker app service and reports the result in plain words. Logic: scripts/hooks/related-tests.mjs.",
+      "matcher": "(^|/)(src/lib|pipeline)/.*\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "docker compose --progress quiet run --rm -T app node scripts/hooks/related-tests.mjs",
+        "timeout": 180
+      }
+    }
+  ]
+}
