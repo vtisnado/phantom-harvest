@@ -1,6 +1,6 @@
 // Used by the refresh workflow: did the data change beyond the run time?
-// Compares report.json and sources.json in the working tree with the committed versions,
-// ignoring `updatedLabel` and `generatedAt`. Prints "true" or "false".
+// Compares report.json, sources.json and the GDELT history cache in the working tree with the committed
+// versions, ignoring `updatedLabel` and `generatedAt`. Prints "true" or "false".
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -29,7 +29,7 @@ function committedText(path: string): string | null {
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  const files = ['src/data/live/report.json', 'src/data/live/sources.json'];
+  const files = ['src/data/live/report.json', 'src/data/live/sources.json', 'pipeline/cache/gdelt-history.json'];
   const changed = files.some((f) => existsSync(f) && differs(committedText(f), readFileSync(f, 'utf8')));
   process.stdout.write(`${changed}\n`);
 }

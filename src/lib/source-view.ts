@@ -19,6 +19,8 @@ export function describeSource(source: SourceStatus): SourceView {
     cableDashed: unavailable,
     statusLabel: unavailable ? '✕ Unavailable' : '✓ Retrieved',
     statusTone: unavailable ? 'red' : 'teal',
-    unavailableCopy: `We could not reach ${source.name}, so no ${source.id} signal appears anywhere in this report. We never guess a value when a source fails.`,
+    unavailableCopy:
+      source.detail ??
+      `We could not reach ${source.name}, so no ${source.id} signal appears anywhere in this report. We never guess a value when a source fails.`,
   };
 }

@@ -213,6 +213,7 @@ export function parseSourcesFile(input: unknown): SourcesFile {
     if (s.status !== 'retrieved' && s.status !== 'unavailable') {
       fail(`${p}.status`, 'must be "retrieved" or "unavailable"');
     }
+    if (s.detail !== undefined) str(s.detail, `${p}.detail`);
   });
   return input as SourcesFile;
 }

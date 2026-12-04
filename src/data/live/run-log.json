@@ -1,156 +1,105 @@
 {
-  "generatedAt": "2026-12-04T03:58:27.421Z",
+  "generatedAt": "2026-12-04T05:34:35.314Z",
   "runDate": "2026-12-03",
-  "durationMs": 811346,
+  "durationMs": 319421,
   "sources": {
     "weather": "retrieved",
     "market": "retrieved",
-    "news": "retrieved"
+    "news": "unavailable"
+  },
+  "newsChecks": {
+    "season": 2026,
+    "window": "2026-09-16 to 2026-09-29",
+    "leftOutDays": [],
+    "result": "volume-failed",
+    "detail": "The daily volume for the current window failed: api.gdeltproject.org: the source kept asking us to slow down."
+  },
+  "newsCache": {
+    "seasonsFromCache": [
+      2019,
+      2020
+    ],
+    "windowsFromCache": 0,
+    "added": []
   },
   "notes": [
     "GDELT scheme used: http.",
     "Weather grid point: 42.07381, -93.41107. Last archive day: 2026-12-03.",
-    "Usual news level for 2019: 5 days that GDELT left out of its daily series, inside the other-year windows, count as zero articles. They were not checked one by one.",
+    "News checks for 2026: volume-failed. The daily volume for the current window failed: api.gdeltproject.org: the source kept asking us to slow down.",
     "Article links for 2020 were not available: api.gdeltproject.org: the source kept asking us to slow down.",
-    "2026: could not check the days GDELT left out (2026-09-16, 2026-09-17, 2026-09-18, 2026-09-19, 2026-09-26): api.gdeltproject.org: the source kept asking us to slow down. The news reading for 2026 was not used."
+    "News for 2019 and 2020 came from pipeline/cache/gdelt-history.json, with the retrieval dates stored there."
   ],
   "requests": [
     {
       "url": "https://archive-api.open-meteo.com/v1/archive?latitude=42.04&longitude=-93.47&start_date=2012-01-01&end_date=2026-12-03&daily=precipitation_sum%2Cet0_fao_evapotranspiration&precipitation_unit=inch&timezone=America%2FChicago",
       "status": 200,
-      "durationMs": 2158,
+      "durationMs": 1924,
       "failure": null
     },
     {
       "url": "https://quickstats.nass.usda.gov/api/api_GET/?key=REDACTED&source_desc=SURVEY&commodity_desc=CORN&statisticcat_desc=PRICE+RECEIVED&short_desc=CORN%2C+GRAIN+-+PRICE+RECEIVED%2C+MEASURED+IN+%24+%2F+BU&agg_level_desc=STATE&state_alpha=IA&freq_desc=MONTHLY&year__GE=2012&format=JSON",
       "status": 200,
-      "durationMs": 609,
+      "durationMs": 652,
       "failure": null
     },
     {
       "url": "https://quickstats.nass.usda.gov/api/api_GET/?key=REDACTED&source_desc=SURVEY&commodity_desc=CORN&statisticcat_desc=YIELD&short_desc=CORN%2C+GRAIN+-+YIELD%2C+MEASURED+IN+BU+%2F+ACRE&agg_level_desc=COUNTY&state_alpha=IA&county_ansi=169&year__GE=2012&format=JSON",
       "status": 200,
-      "durationMs": 372,
+      "durationMs": 431,
       "failure": null
     },
     {
-      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28corn+OR+maize%29+%28drought+OR+pest+OR+pests+OR+rootworm+OR+derecho+OR+hail+OR+flooding+OR+%22crop+damage%22%29+Iowa+sourcelang%3Aenglish+-futures+-CBOT&mode=timelinevolraw&format=json&startdatetime=20170101000000&enddatetime=20260929235959",
-      "status": 429,
-      "durationMs": 9601,
-      "failure": "the source asked us to slow down"
-    },
-    {
-      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28corn+OR+maize%29+%28drought+OR+pest+OR+pests+OR+rootworm+OR+derecho+OR+hail+OR+flooding+OR+%22crop+damage%22%29+Iowa+sourcelang%3Aenglish+-futures+-CBOT&mode=timelinevolraw&format=json&startdatetime=20170101000000&enddatetime=20260929235959",
-      "status": 429,
-      "durationMs": 10041,
-      "failure": "the source asked us to slow down"
-    },
-    {
-      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28corn+OR+maize%29+%28drought+OR+pest+OR+pests+OR+rootworm+OR+derecho+OR+hail+OR+flooding+OR+%22crop+damage%22%29+Iowa+sourcelang%3Aenglish+-futures+-CBOT&mode=timelinevolraw&format=json&startdatetime=20170101000000&enddatetime=20260929235959",
-      "status": 429,
-      "durationMs": 11059,
-      "failure": "the source asked us to slow down"
-    },
-    {
-      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28corn+OR+maize%29+%28drought+OR+pest+OR+pests+OR+rootworm+OR+derecho+OR+hail+OR+flooding+OR+%22crop+damage%22%29+Iowa+sourcelang%3Aenglish+-futures+-CBOT&mode=timelinevolraw&format=json&startdatetime=20170101000000&enddatetime=20260929235959",
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28corn+OR+maize%29+%28drought+OR+pest+OR+pests+OR+rootworm+OR+derecho+OR+hail+OR+flooding+OR+%22crop+damage%22%29+Iowa+sourcelang%3Aenglish+-futures+-CBOT&mode=timelinevolraw&format=json&startdatetime=20260916000000&enddatetime=20260929235959",
       "status": null,
-      "durationMs": 10503,
+      "durationMs": 10110,
       "failure": "could not connect"
     },
     {
-      "url": "http://api.gdeltproject.org/api/v2/doc/doc?query=%28corn+OR+maize%29+%28drought+OR+pest+OR+pests+OR+rootworm+OR+derecho+OR+hail+OR+flooding+OR+%22crop+damage%22%29+Iowa+sourcelang%3Aenglish+-futures+-CBOT&mode=timelinevolraw&format=json&startdatetime=20170101000000&enddatetime=20260929235959",
+      "url": "http://api.gdeltproject.org/api/v2/doc/doc?query=%28corn+OR+maize%29+%28drought+OR+pest+OR+pests+OR+rootworm+OR+derecho+OR+hail+OR+flooding+OR+%22crop+damage%22%29+Iowa+sourcelang%3Aenglish+-futures+-CBOT&mode=timelinevolraw&format=json&startdatetime=20260916000000&enddatetime=20260929235959",
       "status": 429,
-      "durationMs": 579,
+      "durationMs": 1789,
       "failure": "the source asked us to slow down"
     },
     {
-      "url": "http://api.gdeltproject.org/api/v2/doc/doc?query=%28corn+OR+maize%29+%28drought+OR+pest+OR+pests+OR+rootworm+OR+derecho+OR+hail+OR+flooding+OR+%22crop+damage%22%29+Iowa+sourcelang%3Aenglish+-futures+-CBOT&mode=timelinevolraw&format=json&startdatetime=20170101000000&enddatetime=20260929235959",
+      "url": "http://api.gdeltproject.org/api/v2/doc/doc?query=%28corn+OR+maize%29+%28drought+OR+pest+OR+pests+OR+rootworm+OR+derecho+OR+hail+OR+flooding+OR+%22crop+damage%22%29+Iowa+sourcelang%3Aenglish+-futures+-CBOT&mode=timelinevolraw&format=json&startdatetime=20260916000000&enddatetime=20260929235959",
       "status": 429,
-      "durationMs": 1037,
+      "durationMs": 2711,
       "failure": "the source asked us to slow down"
     },
     {
-      "url": "http://api.gdeltproject.org/api/v2/doc/doc?query=%28corn+OR+maize%29+%28drought+OR+pest+OR+pests+OR+rootworm+OR+derecho+OR+hail+OR+flooding+OR+%22crop+damage%22%29+Iowa+sourcelang%3Aenglish+-futures+-CBOT&mode=timelinevolraw&format=json&startdatetime=20170101000000&enddatetime=20260929235959",
-      "status": 200,
-      "durationMs": 4951,
-      "failure": null
-    },
-    {
-      "url": "http://api.gdeltproject.org/api/v2/doc/doc?query=%28corn+OR+maize%29+%28drought+OR+pest+OR+pests+OR+rootworm+OR+derecho+OR+hail+OR+flooding+OR+%22crop+damage%22%29+Iowa+sourcelang%3Aenglish+-futures+-CBOT&mode=artlist&format=json&maxrecords=250&sort=hybridrel&startdatetime=20190701000000&enddatetime=20190714235959",
-      "status": 200,
-      "durationMs": 10710,
-      "failure": null
-    },
-    {
-      "url": "http://api.gdeltproject.org/api/v2/doc/doc?query=%28corn+OR+maize%29+%28drought+OR+pest+OR+pests+OR+rootworm+OR+derecho+OR+hail+OR+flooding+OR+%22crop+damage%22%29+Iowa+sourcelang%3Aenglish+-futures+-CBOT&mode=artlist&format=json&maxrecords=250&sort=hybridrel&startdatetime=20200731000000&enddatetime=20200813235959",
+      "url": "http://api.gdeltproject.org/api/v2/doc/doc?query=%28corn+OR+maize%29+%28drought+OR+pest+OR+pests+OR+rootworm+OR+derecho+OR+hail+OR+flooding+OR+%22crop+damage%22%29+Iowa+sourcelang%3Aenglish+-futures+-CBOT&mode=timelinevolraw&format=json&startdatetime=20260916000000&enddatetime=20260929235959",
       "status": 429,
-      "durationMs": 488,
+      "durationMs": 1911,
+      "failure": "the source asked us to slow down"
+    },
+    {
+      "url": "http://api.gdeltproject.org/api/v2/doc/doc?query=%28corn+OR+maize%29+%28drought+OR+pest+OR+pests+OR+rootworm+OR+derecho+OR+hail+OR+flooding+OR+%22crop+damage%22%29+Iowa+sourcelang%3Aenglish+-futures+-CBOT&mode=timelinevolraw&format=json&startdatetime=20260916000000&enddatetime=20260929235959",
+      "status": 429,
+      "durationMs": 1940,
       "failure": "the source asked us to slow down"
     },
     {
       "url": "http://api.gdeltproject.org/api/v2/doc/doc?query=%28corn+OR+maize%29+%28drought+OR+pest+OR+pests+OR+rootworm+OR+derecho+OR+hail+OR+flooding+OR+%22crop+damage%22%29+Iowa+sourcelang%3Aenglish+-futures+-CBOT&mode=artlist&format=json&maxrecords=250&sort=hybridrel&startdatetime=20200731000000&enddatetime=20200813235959",
       "status": 429,
-      "durationMs": 2341,
+      "durationMs": 2015,
       "failure": "the source asked us to slow down"
     },
     {
       "url": "http://api.gdeltproject.org/api/v2/doc/doc?query=%28corn+OR+maize%29+%28drought+OR+pest+OR+pests+OR+rootworm+OR+derecho+OR+hail+OR+flooding+OR+%22crop+damage%22%29+Iowa+sourcelang%3Aenglish+-futures+-CBOT&mode=artlist&format=json&maxrecords=250&sort=hybridrel&startdatetime=20200731000000&enddatetime=20200813235959",
       "status": 429,
-      "durationMs": 3033,
+      "durationMs": 2083,
       "failure": "the source asked us to slow down"
     },
     {
       "url": "http://api.gdeltproject.org/api/v2/doc/doc?query=%28corn+OR+maize%29+%28drought+OR+pest+OR+pests+OR+rootworm+OR+derecho+OR+hail+OR+flooding+OR+%22crop+damage%22%29+Iowa+sourcelang%3Aenglish+-futures+-CBOT&mode=artlist&format=json&maxrecords=250&sort=hybridrel&startdatetime=20200731000000&enddatetime=20200813235959",
       "status": 429,
-      "durationMs": 1877,
+      "durationMs": 2762,
       "failure": "the source asked us to slow down"
     },
     {
-      "url": "http://api.gdeltproject.org/api/v2/doc/doc?query=%28corn+OR+maize%29+%28drought+OR+pest+OR+pests+OR+rootworm+OR+derecho+OR+hail+OR+flooding+OR+%22crop+damage%22%29+Iowa+sourcelang%3Aenglish+-futures+-CBOT&mode=artlist&format=json&maxrecords=250&sort=hybridrel&startdatetime=20260916000000&enddatetime=20260916235959",
-      "status": 200,
-      "durationMs": 6167,
-      "failure": null
-    },
-    {
-      "url": "http://api.gdeltproject.org/api/v2/doc/doc?query=%28corn+OR+maize%29+%28drought+OR+pest+OR+pests+OR+rootworm+OR+derecho+OR+hail+OR+flooding+OR+%22crop+damage%22%29+Iowa+sourcelang%3Aenglish+-futures+-CBOT&mode=artlist&format=json&maxrecords=250&sort=hybridrel&startdatetime=20260917000000&enddatetime=20260917235959",
+      "url": "http://api.gdeltproject.org/api/v2/doc/doc?query=%28corn+OR+maize%29+%28drought+OR+pest+OR+pests+OR+rootworm+OR+derecho+OR+hail+OR+flooding+OR+%22crop+damage%22%29+Iowa+sourcelang%3Aenglish+-futures+-CBOT&mode=artlist&format=json&maxrecords=250&sort=hybridrel&startdatetime=20200731000000&enddatetime=20200813235959",
       "status": 429,
-      "durationMs": 2460,
-      "failure": "the source asked us to slow down"
-    },
-    {
-      "url": "http://api.gdeltproject.org/api/v2/doc/doc?query=%28corn+OR+maize%29+%28drought+OR+pest+OR+pests+OR+rootworm+OR+derecho+OR+hail+OR+flooding+OR+%22crop+damage%22%29+Iowa+sourcelang%3Aenglish+-futures+-CBOT&mode=artlist&format=json&maxrecords=250&sort=hybridrel&startdatetime=20260917000000&enddatetime=20260917235959",
-      "status": 429,
-      "durationMs": 1936,
-      "failure": "the source asked us to slow down"
-    },
-    {
-      "url": "http://api.gdeltproject.org/api/v2/doc/doc?query=%28corn+OR+maize%29+%28drought+OR+pest+OR+pests+OR+rootworm+OR+derecho+OR+hail+OR+flooding+OR+%22crop+damage%22%29+Iowa+sourcelang%3Aenglish+-futures+-CBOT&mode=artlist&format=json&maxrecords=250&sort=hybridrel&startdatetime=20260917000000&enddatetime=20260917235959",
-      "status": 200,
-      "durationMs": 5764,
-      "failure": null
-    },
-    {
-      "url": "http://api.gdeltproject.org/api/v2/doc/doc?query=%28corn+OR+maize%29+%28drought+OR+pest+OR+pests+OR+rootworm+OR+derecho+OR+hail+OR+flooding+OR+%22crop+damage%22%29+Iowa+sourcelang%3Aenglish+-futures+-CBOT&mode=artlist&format=json&maxrecords=250&sort=hybridrel&startdatetime=20260918000000&enddatetime=20260918235959",
-      "status": 429,
-      "durationMs": 1947,
-      "failure": "the source asked us to slow down"
-    },
-    {
-      "url": "http://api.gdeltproject.org/api/v2/doc/doc?query=%28corn+OR+maize%29+%28drought+OR+pest+OR+pests+OR+rootworm+OR+derecho+OR+hail+OR+flooding+OR+%22crop+damage%22%29+Iowa+sourcelang%3Aenglish+-futures+-CBOT&mode=artlist&format=json&maxrecords=250&sort=hybridrel&startdatetime=20260918000000&enddatetime=20260918235959",
-      "status": 429,
-      "durationMs": 2858,
-      "failure": "the source asked us to slow down"
-    },
-    {
-      "url": "http://api.gdeltproject.org/api/v2/doc/doc?query=%28corn+OR+maize%29+%28drought+OR+pest+OR+pests+OR+rootworm+OR+derecho+OR+hail+OR+flooding+OR+%22crop+damage%22%29+Iowa+sourcelang%3Aenglish+-futures+-CBOT&mode=artlist&format=json&maxrecords=250&sort=hybridrel&startdatetime=20260918000000&enddatetime=20260918235959",
-      "status": 429,
-      "durationMs": 2657,
-      "failure": "the source asked us to slow down"
-    },
-    {
-      "url": "http://api.gdeltproject.org/api/v2/doc/doc?query=%28corn+OR+maize%29+%28drought+OR+pest+OR+pests+OR+rootworm+OR+derecho+OR+hail+OR+flooding+OR+%22crop+damage%22%29+Iowa+sourcelang%3Aenglish+-futures+-CBOT&mode=artlist&format=json&maxrecords=250&sort=hybridrel&startdatetime=20260918000000&enddatetime=20260918235959",
-      "status": 429,
-      "durationMs": 2760,
+      "durationMs": 2668,
       "failure": "the source asked us to slow down"
     }
   ]

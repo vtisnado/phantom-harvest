@@ -1,0 +1,45 @@
+{
+  "_note": "GDELT results for past periods, kept so a rate-limited run does not lose them. Written only by the pipeline, only from complete, successful responses. Each entry keeps its query and retrieval date.",
+  "seasons": {
+    "2019": {
+      "query": "(corn OR maize) (drought OR pest OR pests OR rootworm OR derecho OR hail OR flooding OR \"crop damage\") Iowa sourcelang:english -futures -CBOT",
+      "asOf": "2019-07-15",
+      "from": "2019-07-01",
+      "to": "2019-07-14",
+      "count": 135,
+      "median": 86,
+      "yearsUsed": 9,
+      "gapDays": 0,
+      "links": [
+        {
+          "title": "Despite tough planting season , corn  knee high  or better – Charles City Press",
+          "url": "http://www.charlescitypress.com/charlescitypress/front/2019/07/02/despite-tough-planting-season-corn-knee-high-or-better/"
+        },
+        {
+          "title": "Past 12 months have been the wettest on record in the continental U . S .",
+          "url": "https://www.omaha.com/weather/past-months-have-been-the-wettest-on-record-in-the/article_7c9f5fb6-67e0-5182-a241-fc50307e0794.html"
+        },
+        {
+          "title": "Climate change is affecting crop yields and reducing global food supplies",
+          "url": "https://menafn.com/1098739905/Climate-change-is-affecting-crop-yields-and-reducing-global-food-supplies"
+        }
+      ],
+      "retrieved": "2026-12-03",
+      "linksRetrieved": "2026-12-03"
+    },
+    "2020": {
+      "query": "(corn OR maize) (drought OR pest OR pests OR rootworm OR derecho OR hail OR flooding OR \"crop damage\") Iowa sourcelang:english -futures -CBOT",
+      "asOf": "2020-08-14",
+      "from": "2020-07-31",
+      "to": "2020-08-13",
+      "count": 1014,
+      "median": 105,
+      "yearsUsed": 9,
+      "gapDays": 0,
+      "links": null,
+      "retrieved": "2026-12-03",
+      "linksRetrieved": null
+    }
+  },
+  "windows": {}
+}

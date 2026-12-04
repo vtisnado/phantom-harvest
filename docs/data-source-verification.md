@@ -108,6 +108,15 @@ Three full runs of `npm run pipeline` (9:21 PM, 9:46 PM and 9:58 PM Chicago time
 
 Fourth run (10:52 PM), with the current season's requests moved first. The current window's daily volume worked after 3 throttled tries. The first one-day check (Sep 16) was throttled through all retries, so `newsChecks.result` is `rate-limited`. The long series was then throttled too. In the per-window fallback, 2 of 18 searches worked before the third was refused. GDELT is therefore "unavailable" for the whole run, and every season scores on weather only. Moving the current season first did not get its checks through on this run.
 
+### GDELT history cache
+After the fourth run the owner added a cache, because every throttled run would otherwise wipe the 2019 and 2020 news the time machine depends on.
+- File: `pipeline/cache/gdelt-history.json`, committed, and committed by the refresh workflow together with the data files when it changes.
+- Seed: from the `a11374b` report. 2019: 135 articles, usual level 86 (9 years), 3 links. 2020: 1,014 articles, usual level 105 (9 years), no links. Both retrieved Dec 3, 2026, with the current `NEWS_QUERY`.
+- Rules: past periods are read from the cache, and GDELT is asked only for the current season (window, one-day checks, links) and for missing entries. Only complete, successful responses enter it. A throttled or failed request never overwrites or removes a value. Each entry stores its query; an entry made with another query is ignored and rebuilt. Cached readings are cited with their own retrieval date. The current season is never cached.
+- Earlier-year windows for the current usual level are cached by date range. During the season (Jun 15 to Sep 30) the reading date moves every day, so each run needs nine new windows and the long series again. Once the season has closed the windows stay the same and come from the cache.
+- First run with the cache (11:34 PM Chicago, Dec 3, 2026, just over 30 minutes after the previous run's last GDELT request): the current window's daily volume failed (one connection failure over HTTPS, then 4 throttle replies over HTTP), so `newsChecks.result` is `volume-failed` and 2026 has no news signal. 2019 and 2020 came from the cache, unchanged. The 2020 links request was throttled, so 2020 still has no links, and the cache file did not change. Run time 5 minutes 19 seconds.
+- The per-window artlist fallback was removed: it counted unique titles, a different measure from the daily volume counts in the cache, and mixing the two in one median would not be honest. When the long series is refused, a period missing from the cache has no news reading on that run.
+
 GDELT throttling is the main open risk. It answered HTTP 429 to most requests after the first few in a run, even with 10 s between requests and the 20, 40 and 80 s retries. One trial with 30 s between requests did not help, so it was reverted.
 
 ## Kiro registration

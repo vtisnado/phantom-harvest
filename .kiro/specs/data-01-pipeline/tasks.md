@@ -148,6 +148,14 @@ Before task 1 the owner adds `NASS_API_KEY` to `.env`.
   - The current season's window goes first, then a one-day search for each left-out day, then its article links, then the long series for the usual levels, then the past seasons' links. `run-log.json` gets a `newsChecks` block with the result (`passed`, `none-needed`, `article-found`, `rate-limited` or `volume-failed`). A test asserts the request order
 - [x] 32. Workflow timeout raised from 20 to 30 minutes
 - [x] 33. Kiro MCP check recorded in `docs/data-source-verification.md` (task 23)
+- [x] 34. GDELT history cache
+  - `pipeline/cache/gdelt-history.json` (committed), `pipeline/gdelt-cache.ts` (load, validate, stable text) and `pipeline/news.ts` (the GDELT step). Seeded from the `a11374b` report: 2019 (135, usual 86, 3 links) and 2020 (1,014, usual 105, no links), retrieved Dec 3, 2026
+  - Past periods come from the cache. GDELT is asked only for the current season and missing entries. Only complete, successful responses enter it; a throttled or failed request never changes it. Entries keep their query and retrieval date. Another query is ignored and rebuilt. The current season is never cached
+  - The cache is written with the live files (temp file, rename, key check). The workflow commits it with the data files, still only when something changed
+  - Sources may carry a `detail` (parser and source board) so the board can say which seasons show saved news when GDELT failed
+  - The per-window artlist fallback is removed (different measure from the cached volume counts)
+  - Tests: fast-check property (any GDELT failure leaves every past season's news identical to the cache), changed query ignores the cache, throttled responses never enter it, current season never cached, saved readings cite their own date, cache file validation
+  - Result: 282 tests in 23 files, check 0 errors. Real run at 11:34 PM Chicago: current window `volume-failed` (throttled), 2019 and 2020 from the cache, cache unchanged. Rounds 1 to 4 on a fixture build: round 1 0 FAIL, 69/69, 139/139, 126/126. Live check 46/46. Screenshots retaken (the first 2012 desktop capture was half-painted and was taken again). Key-leak scan clean, fixtures unchanged
 - [ ] 28. Commit proposal (STOP)
   - Show `git status --short` and the exact message. Wait for approval. Stage by name. No push
   - _Requirements: 19_

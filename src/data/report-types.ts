@@ -68,6 +68,8 @@ export interface SourceStatus {
   provides: string;
   endpoint: string;
   status: 'retrieved' | 'unavailable';
+  /** Plain-words explanation shown instead of the default text when the source is unavailable. */
+  detail?: string;
 }
 
 export interface SourcesFile {

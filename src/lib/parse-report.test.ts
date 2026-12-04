@@ -125,6 +125,10 @@ describe('sources fixture', () => {
     expect(sourcesPathOf((d) => (d.sources[0].status = 'ok'))).toBe('sources[0].status');
   });
 
+  it('accepts an optional detail and rejects an empty one', () => {
+    expect(sourcesPathOf((d) => (d.sources[2].detail = ''))).toBe('sources[2].detail');
+  });
+
   it('throws for empty text fields', () => {
     expect(sourcesPathOf((d) => (d.sources[0].endpoint = ''))).toBe('sources[0].endpoint');
     expect(sourcesPathOf((d) => (d.sources[1].name = ' '))).toBe('sources[1].name');

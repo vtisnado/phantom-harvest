@@ -1,7 +1,7 @@
 // Writes the live files. Nothing is written unless both data files pass the same parsers the page uses
 // and no file holds the API key. Files are written as temp files first, then renamed.
 import { mkdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import type { ReportFile, SourcesFile } from '../src/data/report-types';
 import { parseReportFile, parseSourcesFile } from '../src/lib/parse-report';
 import type { RequestRecord } from './http';
@@ -17,6 +17,8 @@ export interface RunLog {
   notes: string[];
   /** The one-day checks of the days GDELT left out of the current season's news window. */
   newsChecks?: NewsCheckLog;
+  /** What came from the GDELT history cache and what this run added to it. */
+  newsCache?: { seasonsFromCache: number[]; windowsFromCache: number; added: string[] };
   requests: RequestRecord[];
 }
 
@@ -53,21 +55,30 @@ export function prepare(out: Outputs, extraSecrets: readonly string[] = []): Rec
   return texts;
 }
 
-/** Validates, then writes all three files. On any error, no live file is changed. */
-export function writeLive(dir: string, out: Outputs, extraSecrets: readonly string[] = []): string[] {
+/** Validates, then writes all three files and any extra file (the GDELT cache). On any error, no file is changed. */
+export function writeLive(
+  dir: string,
+  out: Outputs,
+  extraSecrets: readonly string[] = [],
+  extra: ReadonlyArray<{ path: string; text: string }> = [],
+): string[] {
   const texts = prepare(out, extraSecrets);
+  for (const e of extra) {
+    if (redact(e.text, extraSecrets) !== e.text) throw new Error(`${e.path} contains the API key. Nothing was written.`);
+  }
+  const targets = [...LIVE_FILES.map((n) => ({ path: join(dir, n), text: texts[n] })), ...extra];
   mkdirSync(dir, { recursive: true });
   const temps: string[] = [];
   try {
-    for (const name of LIVE_FILES) {
-      const tmp = join(dir, `${name}.tmp`);
-      writeFileSync(tmp, texts[name]);
-      temps.push(tmp);
+    for (const f of targets) {
+      mkdirSync(dirname(f.path), { recursive: true });
+      writeFileSync(`${f.path}.tmp`, f.text);
+      temps.push(`${f.path}.tmp`);
     }
   } catch (err) {
-    for (const t of temps) rmSync(t, { force: true });
+    for (const tmp of temps) rmSync(tmp, { force: true });
     throw err;
   }
-  for (const name of LIVE_FILES) renameSync(join(dir, `${name}.tmp`), join(dir, name));
-  return LIVE_FILES.map((n) => join(dir, n));
+  for (const f of targets) renameSync(`${f.path}.tmp`, f.path);
+  return targets.map((f) => f.path);
 }

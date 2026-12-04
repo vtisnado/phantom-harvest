@@ -1,7 +1,7 @@
 {
   "_note": "Real data from Open-Meteo, USDA NASS and GDELT, built by the data pipeline on Dec 3, 2026. Every number is in sources.json and run-log.json.",
-  "updatedLabel": "Dec 3, 2026 · 9:58 PM",
-  "generatedAt": "2026-12-04T03:58:27.421Z",
+  "updatedLabel": "Dec 3, 2026 · 11:34 PM",
+  "generatedAt": "2026-12-04T05:34:35.314Z",
   "seasons": [
     {
       "year": 2012,
@@ -426,8 +426,8 @@
         },
         {
           "source": "news",
-          "headline": "1014 news reports about corn trouble in Iowa in 14 days",
-          "detail": "GDELT counted 1014 articles from Jul 31 to Aug 13. That is 9.7 times its usual level. The usual level is 105 articles, the median of the same days in 9 other years since 2017. Article links were not available for this run.",
+          "headline": "1,014 news reports about corn trouble in Iowa in 14 days",
+          "detail": "GDELT counted 1,014 articles from Jul 31 to Aug 13. That is 9.7 times its usual level. The usual level is 105 articles, the median of the same days in 9 other years since 2017. Article links were not available for this run.",
           "citation": "GDELT news index · DOC 2.0 timelinevolraw and artlist, Jul 31 to Aug 13 · query: (corn OR maize) (drought OR pest OR pests OR rootworm OR derecho OR hail OR flooding OR \"crop damage\") Iowa sourcelang:english -futures -CBOT · retrieved Dec 3, 2026"
         }
       ],
@@ -513,8 +513,8 @@
         "score": 100,
         "zone": "high",
         "title": "🔥 High risk: too wet",
-        "text": "Rain since Jun 1 is 85% above the 2012 to 2026 average. GDELT's daily counts were incomplete for this window, so this season has no news signal. Act this week.",
-        "pill": "High · act now"
+        "text": "Rain since Jun 1 is 85% above the 2012 to 2026 average. News was unavailable for this run. The growing season closed on Sep 30, so this is its final reading.",
+        "pill": "High · final reading"
       },
       "soil": {
         "gauge": 100,
@@ -544,9 +544,9 @@
         },
         {
           "source": "news",
-          "headline": "News could not be confirmed for this window",
-          "detail": "GDELT left 5 days out of its daily counts, and we could not confirm that nothing was published on those days, so this season uses weather only.",
-          "citation": "GDELT news index · DOC 2.0 timelinevolraw and artlist · retrieved Dec 3, 2026"
+          "headline": "News was unavailable for this run",
+          "detail": "We could not get this season's news from GDELT on this run, so this season has no news signal. Other seasons show news saved from earlier GDELT runs. We never guess a value when a source fails.",
+          "citation": "GDELT news index · DOC 2.0 · request failed · retrieved Dec 3, 2026"
         }
       ],
       "specimenHealth": 0.1,
@@ -696,20 +696,20 @@
     {
       "id": "drainage",
       "title": "Check field drainage",
-      "detail": "Rain is 85% above average (Open-Meteo). Look for standing water and make sure ditches and tile outlets run clear.",
-      "due": "By Oct 3"
+      "detail": "Rain was 85% above average (Open-Meteo). Look for standing water and make sure ditches and tile outlets run clear.",
+      "due": "Before spring planting"
     },
     {
       "id": "walk-fields",
-      "title": "Walk your fields for damage",
-      "detail": "The risk is high. Check leaves and stalks, starting near field edges.",
-      "due": "By Oct 3"
+      "title": "Review this season's problem areas",
+      "detail": "The season closed at high risk. Note where the crop struggled, so you can plan for next year.",
+      "due": "Before spring planting"
     },
     {
       "id": "hold-sales",
       "title": "Hold selling decisions for now",
-      "detail": "The corn price is 5% below average (USDA NASS). Selling into a further dip from confirmed damage would compound the loss.",
-      "due": "After your field check"
+      "detail": "The corn price is 5% below average (USDA NASS). There is no need to sell into a low price in a hurry.",
+      "due": "Before your next sale"
     },
     {
       "id": "extension",

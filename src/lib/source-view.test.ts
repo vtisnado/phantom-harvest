@@ -23,6 +23,11 @@ describe('describeSource', () => {
     );
   });
 
+  it('an unavailable source with its own detail shows that detail instead', () => {
+    const v = describeSource({ ...make('news', 'unavailable'), detail: 'GDELT limited our requests on this run.' });
+    expect(v.unavailableCopy).toBe('GDELT limited our requests on this run.');
+  });
+
   it('a retrieved source gets a solid cable and a teal status', () => {
     const v = describeSource(make('weather', 'retrieved'));
     expect(v.cableDashed).toBe(false);

@@ -118,12 +118,17 @@ export type NewsInput =
       /** Days in this window that had no matching articles (GDELT left them out, each one was checked). */
       gapDays: number;
       links: ArticleLink[] | null;
+      /** Set for a reading saved by an earlier run: the day GDELT returned it. */
+      retrievedOn?: Iso;
+      /** The day the links were returned, when that differs. */
+      linksRetrievedOn?: Iso | null;
     }
   /** The season's own window had left-out days that could not be confirmed as zero. */
   | { state: 'incomplete'; gapDays: number; reason: 'article-found' | 'rate-limited' }
   | { state: 'before-2017' }
   | { state: 'no-baseline' }
-  | { state: 'failed' };
+  /** GDELT failed for this season on this run. `othersHaveNews`: other seasons still show saved news. */
+  | { state: 'failed'; othersHaveNews?: boolean };
 
 /** The news block, or null when there is no signal. */
 export function newsBlock(news: NewsInput): NewsGauge | null {
@@ -302,7 +307,9 @@ function newsObservation(i: SeasonInputs, block: NewsGauge | null): Observation 
     return {
       source: 'news',
       headline: 'News was unavailable for this run',
-      detail: 'We could not reach GDELT, so no news signal appears anywhere in this report. We never guess a value when a source fails.',
+      detail: news.othersHaveNews
+        ? 'We could not get this season\'s news from GDELT on this run, so this season has no news signal. Other seasons show news saved from earlier GDELT runs. We never guess a value when a source fails.'
+        : 'We could not reach GDELT, so no news signal appears anywhere in this report. We never guess a value when a source fails.',
       citation: `GDELT news index · DOC 2.0 · request failed · retrieved ${i.retrieved}`,
     };
   }
@@ -335,7 +342,10 @@ function newsObservation(i: SeasonInputs, block: NewsGauge | null): Observation 
       `GDELT counted ${countText(news.count)} articles from ${shortDate(news.from)} to ${shortDate(news.to)}. That is ${phrase}. ` +
       (news.gapDays > 0 ? `${countText(news.gapDays)} ${news.gapDays === 1 ? 'day' : 'days'} in this window had no matching articles. ` : '') +
       `The usual level is ${countText(news.median)} articles, the median of the same days in ${news.yearsUsed} other ${news.yearsUsed === 1 ? 'year' : 'years'} since 2017.${linkNote}`,
-    citation: `GDELT news index · DOC 2.0 timelinevolraw and artlist, ${shortDate(news.from)} to ${shortDate(news.to)} · query: ${i.newsQuery} · retrieved ${i.retrieved}`,
+    citation:
+      `GDELT news index · DOC 2.0 timelinevolraw and artlist, ${shortDate(news.from)} to ${shortDate(news.to)} · query: ${i.newsQuery} · ` +
+      `retrieved ${news.retrievedOn ? asOfLabel(news.retrievedOn) : i.retrieved}` +
+      (news.linksRetrievedOn && news.linksRetrievedOn !== news.retrievedOn ? ` · article links retrieved ${asOfLabel(news.linksRetrievedOn)}` : ''),
     ...(links ? { links } : {}),
   };
 }

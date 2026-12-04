@@ -27,7 +27,8 @@ Checked on Dec 3, 2026 from the `node:22-alpine` container. Details and replies 
 - The archive starts on 2017-01-01. An earlier start returns HTTP 200 with the text `Invalid query start date.`.
 - Throttle: text starting `Please limit requests to one every 5 seconds`, with HTTP 429 (earlier seen as 200). Never send two requests less than 10 s apart. Retry up to 3 times, waiting 20, 40 and 80 s. Check that a body is JSON.
 - `timelinevolraw` gives one `{date, value}` per day. GDELT leaves out days with no matching articles. In the other-year windows, a left-out day counts as zero. In a season's own window, each left-out day gets a one-day article search first. Zero articles means zero. Any article, or a failed or throttled check, means that season has no news reading.
-- Request order: the current season's window, its one-day checks and its links come first, while the rate limit is fresh. The long series for the usual levels and the past seasons' links come after. `run-log.json` records the check result in `newsChecks`.
+- Request order: the current season's window, its one-day checks and its links come first, while the rate limit is fresh. `run-log.json` records the check result in `newsChecks`.
+- History cache, `pipeline/cache/gdelt-history.json` (committed): past seasons' readings (count, usual level, links) and the earlier-year counts behind the current usual level. Each entry keeps its query and retrieval date, and cached readings are cited with that date. A run asks GDELT only for the current season and for entries the cache lacks. Only complete, successful responses enter the cache; a throttled or failed request never overwrites or removes a value. An entry with another query is ignored and rebuilt. The current season is never cached. There is no per-window artlist fallback any more.
 - `artlist` returns at most 250 records. Count unique titles. A capped count is a lower bound.
 - The query is `NEWS_QUERY` in `pipeline/gdelt.ts`: the base crop-damage query plus `-futures -CBOT`.
 - The news gauge is `round(count / usual * 25)`. A normal level reads 25 and is low.
@@ -35,6 +36,6 @@ Checked on Dec 3, 2026 from the `node:22-alpine` container. Details and replies 
 ## Failure rules
 - Weather fails: the run exits non-zero and writes nothing.
 - NASS fails: price and yield are null in every season, the source is "unavailable", and the score still runs.
-- GDELT fails: `news` is null in every season, the source is "unavailable", and the score uses weather only.
+- GDELT fails: every season that needed a request on this run has `news` null and uses weather only; seasons read from the cache keep their saved news. The source is "unavailable" and its `detail` says which seasons show saved news.
 - Any output that fails `parseReportFile` or `parseSourcesFile`, or that contains the key: non-zero exit, nothing written.
 - The report says in plain words which source failed. No default, interpolation or model-made value.

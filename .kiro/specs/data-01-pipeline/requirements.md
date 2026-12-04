@@ -58,7 +58,7 @@ Scope stays at one crop (corn) and one county (Story County, IA). `.kiro/steerin
 5. THE Key SHALL be sent only as a query parameter to NASS and SHALL NOT appear in any output, log or error (Requirement 13).
 
 ### Requirement 5: GDELT module
-1. THE module SHALL use one `timelinevolraw` request from Jan 1 2017 to the Current_Season As_Of for daily counts. IF GDELT refuses it, THE module SHALL fall back to one artlist request per Window, with unique titles.
+1. THE module SHALL use `timelinevolraw` daily counts: one request for the Current_Season Window and, only when the cache lacks a past period, one request from Jan 1 2017. There is no per-window artlist fallback (removed with the cache, see 5.10).
 2. THE module SHALL try HTTPS first and fall back to HTTP on a TLS error, and SHALL record which one worked.
 3. THE client SHALL never send two requests less than 10 seconds apart.
 4. WHEN GDELT throttles (HTTP 200 with text starting "Please limit requests"), THE client SHALL retry up to 3 times, waiting 20, 40 and 80 seconds.
@@ -69,6 +69,7 @@ Scope stays at one crop (corn) and one county (Story County, IA). `.kiro/steerin
    - THE news observation SHALL name how many days in the Window had no matching articles.
 7. Seasons before 2017 SHALL have `news` null.
 8. IF GDELT fails, THEN `news` SHALL be null in every Season, the GDELT source SHALL be "unavailable", and the score SHALL use weather only.
+10. Past periods SHALL come from `pipeline/cache/gdelt-history.json`. Only complete, successful GDELT responses SHALL enter it; a throttled or failed request SHALL NOT overwrite or remove a cached value. Each entry SHALL keep its query and retrieval date; an entry with another query SHALL be ignored. Cached readings SHALL be cited with their own retrieval date. The Current_Season SHALL NOT be cached. When GDELT fails, Seasons read from the cache keep their news.
 9. THE query SHALL be one constant, `NEWS_QUERY`: the base query plus `-futures -CBOT`, chosen at the calibration stop (Requirement 15).
 
 ### Requirement 6: Fusion rules

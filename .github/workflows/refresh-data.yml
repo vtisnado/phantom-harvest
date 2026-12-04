@@ -1,6 +1,6 @@
 # Refreshes the real data every 6 hours.
-# Fetches Open-Meteo, USDA NASS and GDELT, checks and builds the site, and commits report.json and
-# sources.json only when the data changed beyond the run time. run-log.json is uploaded as an
+# Fetches Open-Meteo, USDA NASS and GDELT, checks and builds the site, and commits report.json,
+# sources.json and the GDELT history cache only when the data changed beyond the run time. run-log.json is uploaded as an
 # artifact and never committed here. NASS_API_KEY comes from the repository secrets.
 name: Refresh data
 
@@ -56,7 +56,7 @@ jobs:
         run: |
           git config user.name "phantom-harvest-bot"
           git config user.email "phantom-harvest-bot@users.noreply.github.com"
-          git add src/data/live/report.json src/data/live/sources.json
+          git add src/data/live/report.json src/data/live/sources.json pipeline/cache/gdelt-history.json
           git commit -m "Refreshed data"
           git pull --rebase --autostash
           git push
