@@ -1,6 +1,5 @@
 ---
-// Footer: disclaimer, links, methodology, credit.
-// TODO(owner): "Contact" has no destination yet. Replace href="#" with a real one.
+// Footer: disclaimer, links, methodology, model credit and the data attributions the providers ask for.
 ---
 
 <footer class="footer">
@@ -14,7 +13,7 @@
     <ul class="links">
       <li><a href="#sources">How we get and process this data</a></li>
       <li><a href="#sources">View raw sources</a></li>
-      <li><a href="#">Contact</a></li>
+      <li><a href="https://github.com/vtisnado/phantom-harvest" target="_blank" rel="noopener noreferrer">Source code</a></li>
     </ul>
 
     <details class="method">
@@ -27,12 +26,22 @@
       </p>
     </details>
 
-    <p class="credit">
-      3D model: "<a href="https://poly.pizza/m/3zsUEPnTdFt" target="_blank" rel="noopener noreferrer">Ear of corn</a>"
-      by Poly by Google,
-      <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>,
-      via Poly Pizza.
-    </p>
+    <div class="credits">
+      <p class="credit">
+        3D model: "<a href="https://poly.pizza/m/3zsUEPnTdFt" target="_blank" rel="noopener noreferrer">Ear of corn</a>"
+        by Poly by Google,
+        <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>,
+        via Poly Pizza.
+      </p>
+      <p class="credit">
+        Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a>,
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.
+      </p>
+      <p class="credit">This product uses the NASS API but is not endorsed or certified by NASS.</p>
+      <p class="credit">
+        News data from <a href="https://www.gdeltproject.org/" target="_blank" rel="noopener noreferrer">the GDELT Project</a>.
+      </p>
+    </div>
   </div>
 </footer>
 
@@ -88,6 +97,10 @@
     max-width: 52rem;
     color: var(--ink-soft);
     font-size: 0.9rem;
+  }
+  .credits {
+    display: grid;
+    gap: 0.35rem;
   }
   .credit {
     margin: 0;
