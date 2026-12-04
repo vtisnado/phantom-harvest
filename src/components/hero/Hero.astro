@@ -14,6 +14,7 @@ import ReplayBanner from './ReplayBanner.vue';
     where things stand; scroll for the reasoning and what to do next.
   </p>
   {store.isSample && <p class="sample-note">Sample data for UI development</p>}
+  {!store.isSample && <p class="live-note">Current season reading as of {store.currentAsOf}</p>}
 
   <!-- Below 1150px the time machine lives here. From 1150px it lives in the aside. -->
   <div class="tm-hero">
@@ -67,6 +68,12 @@ import ReplayBanner from './ReplayBanner.vue';
     font-family: var(--font-mono);
     font-size: 0.7rem;
     color: var(--amber);
+  }
+  .live-note {
+    margin: 0.5rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--ink-soft);
   }
   /* Below 1150px the time machine sits in the hero: 1.3rem above, 1.1rem below, and the
      stage adds no extra gap. From 1150px it moves to the aside and the stage keeps the

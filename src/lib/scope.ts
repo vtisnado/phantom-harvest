@@ -53,8 +53,11 @@ export interface Chip {
   tone: ChipTone;
 }
 
+/** A missing yield is "Not published" (NASS releases it in the new year). Other missing values are "Not available". */
+export const missingWord = (kind: ScopeKind): string => (kind === 'yield' ? 'not published' : 'not available');
+
 export function chipFor(kind: ScopeKind, value: number | null, avg: number | null): Chip {
-  if (value === null) return { text: 'Not published', tone: 'faint' };
+  if (value === null) return { text: kind === 'yield' ? 'Not published' : 'Not available', tone: 'faint' };
   const pct = percentVsAverage(value, avg);
   if (pct === null) return { text: 'No average yet', tone: 'faint' };
 
@@ -105,13 +108,13 @@ export function formatValue(kind: ScopeKind, v: number): string {
 /** Tooltip text, for example "2026 (selected) · 6.7 in" or "2021 · not published". */
 export function tooltipText(kind: ScopeKind, year: number, value: number | null, selected: boolean): string {
   const tag = selected ? ' (selected)' : '';
-  if (value === null) return `${year}${tag} · not published`;
+  if (value === null) return `${year}${tag} · ${missingWord(kind)}`;
   return `${year}${tag} · ${formatValue(kind, value)} ${SCOPE_SPECS[kind].unit}`;
 }
 
 /** Text alternative for a screen, for example "Rainfall 2026: 6.7 in, average 8.9 in". */
 export function altText(kind: ScopeKind, year: number, value: number | null, avg: number | null): string {
   const s = SCOPE_SPECS[kind];
-  const head = `${s.title} ${year}: ${value === null ? 'not published' : `${formatValue(kind, value)} ${s.unit}`}`;
+  const head = `${s.title} ${year}: ${value === null ? missingWord(kind) : `${formatValue(kind, value)} ${s.unit}`}`;
   return avg === null ? head : `${head}, average ${formatValue(kind, avg)} ${s.unit}`;
 }

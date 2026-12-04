@@ -1,0 +1,5 @@
+{
+ "url": "http://api.gdeltproject.org/api/v2/doc/doc?query=%28corn+OR+maize%29+%28drought+OR+pest+OR+pests+OR+rootworm+OR+derecho+OR+hail+OR+flooding+OR+%22crop+damage%22%29+Iowa+sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=250&sort=hybridrel&startdatetime=20200801000000&enddatetime=20200802235959",
+ "status": 429,
+ "body": "Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic users should switch to our ngrams dataset: https://blog.gdeltproject.org/using-the-new-web-ngrams-dataset-to-find-relevant-coverage/. For trend analysis, please see our daily newsletter briefings: https://blog.gdeltproject.org/announcing-our-new-daily-todays-trends-on-capitol-hill-todays-media-trends-newsletter-briefings/.\n\n"
+}

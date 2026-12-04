@@ -8,20 +8,25 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "vitest run"
+    "test": "vitest run",
+    "pipeline": "tsx pipeline/run.ts"
   },
   "dependencies": {
     "@astrojs/vue": "^5.0.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@tailwindcss/vite": "^4.0.0",
     "astro": "^5.0.0",
     "tailwindcss": "^4.0.0",
     "three": "^0.187.0",
-    "vue": "^3.5.0"
+    "vue": "^3.5.0",
+    "zod": "^3.25.76"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.0",
+    "@types/node": "^22.20.7",
     "@types/three": "^0.187.0",
     "fast-check": "^4.11.0",
+    "tsx": "^4.23.15",
     "typescript": "^5.6.0",
     "vitest": "^2.1.0"
   }

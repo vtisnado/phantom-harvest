@@ -1,18 +1,24 @@
 import { reactive } from 'vue';
 import raw from '../fixtures/seasons.sample.json';
-import type { SeasonReport } from '../data/report-types';
+import type { History, SeasonReport } from '../data/report-types';
 import sourcesRaw from '../fixtures/sources.sample.json';
 import { parseReportFile, parseSourcesFile } from './parse-report';
 
 /**
- * Where the data comes from. The pipeline round switches this line and the
- * import above. While it is 'fixture', the page labels everything as sample data.
+ * Where the data comes from. The data pipeline writes real files to src/data/live/.
+ * When both exist they are used. PUBLIC_DATA_SOURCE=fixture forces the sample
+ * fixtures (tests and the round 1 to 4 browser checks do this). Only the fixtures
+ * are labelled as sample data.
  */
-const DATA_SOURCE: 'fixture' | 'pipeline' = 'fixture';
+const live = import.meta.glob('../data/live/*.json', { eager: true, import: 'default' }) as Record<string, unknown>;
+const liveReport = live['../data/live/report.json'];
+const liveSources = live['../data/live/sources.json'];
+const forceFixture = import.meta.env.PUBLIC_DATA_SOURCE === 'fixture';
+const useLive = !forceFixture && liveReport !== undefined && liveSources !== undefined;
 
 // Invalid data throws here, so a build never ships a guessed value.
-const file = parseReportFile(raw);
-const sourcesFile = parseSourcesFile(sourcesRaw);
+const file = parseReportFile(useLive ? liveReport : raw);
+const sourcesFile = parseSourcesFile(useLive ? liveSources : sourcesRaw);
 
 /** "Now" is the one season tagged with tone "now" (the parser guarantees exactly one). */
 const currentYear = file.seasons.find((s) => s.tone === 'now')!.year;
@@ -31,14 +37,13 @@ export const store = reactive({
   year: currentYear,
   /** Grows on every season change. Instruments watch it to replay their motion. */
   replayToken: 0,
-  history: file.history,
   actions: file.actions,
   updatedLabel: file.updatedLabel,
   /** Source retrieval status, in file order. */
   sources: sourcesFile.sources,
   /** The seasons the time machine offers, in year order. */
   seasonStops,
-  isSample: DATA_SOURCE === 'fixture',
+  isSample: !useLive,
   /** performance.now() value until which the arcs surge. */
   surgeUntil: 0,
   get currentYear(): number {
@@ -47,6 +52,14 @@ export const store = reactive({
   /** True while a past season is selected. */
   get isReplaying(): boolean {
     return this.year !== currentYear;
+  },
+  /** The history charts as they read on the selected season's date. Falls back to the file's history. */
+  get history(): History {
+    return this.season.history ?? file.history;
+  },
+  /** Reading date of the current season, for the hero note. */
+  get currentAsOf(): string {
+    return file.seasons.find((s) => s.tone === 'now')!.asOf;
   },
   get season(): SeasonReport {
     const found = file.seasons.find((s) => s.year === this.year);

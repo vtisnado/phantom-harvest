@@ -11,11 +11,12 @@ const STEP_MS = 1000 / 60;
  * itself live in the same update (see the html.js rules in AnalogGauge.vue).
  * The first swing starts when 40% of the gauge is visible.
  */
-export function useNeedle(value: Ref<number>, root: Ref<HTMLElement | null>, replayToken?: Ref<number>) {
-  const targetAngle = () => valueToAngle(value.value);
-
+export function useNeedle(value: Ref<number | null>, root: Ref<HTMLElement | null>, replayToken?: Ref<number>) {
+  // A null value means "no data": no needle, no swing. The angle rests at zero.
+  const targetAngle = () => (value.value === null ? -90 : valueToAngle(value.value));
+  const shown = () => (value.value === null ? 0 : Math.round(value.value));
   const angle = ref(targetAngle());
-  const display = ref(Math.round(value.value));
+  const display = ref(shown());
   const live = ref(false);
   const settled = ref(true);
 
@@ -53,7 +54,7 @@ export function useNeedle(value: Ref<number>, root: Ref<HTMLElement | null>, rep
 
     if (settled.value) {
       angle.value = targetAngle() + tremble(now);
-      display.value = Math.round(value.value);
+      display.value = shown();
     } else {
       angle.value = state.a;
       const r = readoutValue(state.a);
@@ -63,7 +64,7 @@ export function useNeedle(value: Ref<number>, root: Ref<HTMLElement | null>, rep
   }
 
   function ensureLoop() {
-    if (raf || reduce || !started || !visible) return;
+    if (raf || reduce || !started || !visible || value.value === null) return;
     last = 0;
     acc = 0;
     raf = requestAnimationFrame(frame);
@@ -71,7 +72,7 @@ export function useNeedle(value: Ref<number>, root: Ref<HTMLElement | null>, rep
 
   /** Swing again from zero. Only runs when settled. Returns true when it ran. */
   function replay(): boolean {
-    if (reduce || !live.value || !started || !settled.value) return false;
+    if (reduce || !live.value || !started || !settled.value || value.value === null) return false;
     state = { a: -90, vel: 0 };
     settled.value = false;
     angle.value = -90;
@@ -84,9 +85,11 @@ export function useNeedle(value: Ref<number>, root: Ref<HTMLElement | null>, rep
 
   watch(value, () => {
     if (!live.value) return;
-    if (reduce) {
+    if (reduce || value.value === null) {
+      state = { a: targetAngle(), vel: 0 };
+      settled.value = true;
       angle.value = targetAngle();
-      display.value = Math.round(value.value);
+      display.value = shown();
       return;
     }
     state = { a: angle.value, vel: 0 };
@@ -100,9 +103,10 @@ export function useNeedle(value: Ref<number>, root: Ref<HTMLElement | null>, rep
   if (replayToken) {
     watch(replayToken, () => {
       if (!live.value) return;
-      if (reduce) {
+      if (reduce || value.value === null) {
+        state = { a: targetAngle(), vel: 0 };
         angle.value = targetAngle();
-        display.value = Math.round(value.value);
+        display.value = shown();
         settled.value = true;
         return;
       }

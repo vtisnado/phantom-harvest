@@ -11,6 +11,17 @@ const SOURCE: Record<SourceId, { letter: string; word: string }> = {
   news: { letter: 'N', word: 'News' },
 };
 
+/** "domain: title" for an article link. */
+function linkText(link: { title: string; url: string }): string {
+  let host = link.url;
+  try {
+    host = new URL(link.url).hostname.replace(/^www\./, '');
+  } catch {
+    // the parser already checked the address
+  }
+  return `${host}: ${link.title}`;
+}
+
 // Everything is computed from the store, so a new year redraws the notebook.
 const entries = computed(() =>
   store.season.observations.map((o, i) => ({
@@ -50,6 +61,11 @@ const entries = computed(() =>
       <div class="body">
         <p class="detail">{{ o.detail }}</p>
         <p class="cite">{{ o.citation }}</p>
+        <ul v-if="o.links && o.links.length" class="links">
+          <li v-for="l in o.links" :key="l.url">
+            <a :href="l.url" target="_blank" rel="noopener noreferrer">{{ linkText(l) }}</a>
+          </li>
+        </ul>
       </div>
     </details>
   </div>
@@ -166,6 +182,25 @@ summary::-webkit-details-marker {
   color: var(--ink-faint);
 }
 
+/* Article links: mono .75rem, soft ink, underline on hover. They open in a new tab. */
+.links {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.links li + li {
+  margin-top: 0.3rem;
+}
+.links a {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.links a:hover {
+  text-decoration: underline;
+}
 @media (max-width: 639.98px) {
   .notebook {
     padding-left: 2.4rem;

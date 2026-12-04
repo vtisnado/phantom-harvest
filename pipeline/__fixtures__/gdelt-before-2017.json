@@ -1,0 +1,5 @@
+{
+ "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28corn+OR+maize%29+%28drought+OR+pest+OR+pests+OR+rootworm+OR+derecho+OR+hail+OR+flooding+OR+%22crop+damage%22%29+Iowa+sourcelang%3Aenglish&mode=timelinevolraw&format=json&startdatetime=20161201000000&enddatetime=20161214235959",
+ "status": 200,
+ "body": "Invalid query start date.\n"
+}

@@ -1,6 +1,5 @@
 # Architecture overview
-
-Repo documentation, not a Kiro spec. Describes the target design. Only the UI prototype exists so far.
+Repo documentation, not a Kiro spec. The UI and the data pipeline (`data-01-pipeline`) exist. The Cloudflare deployment and the live-refresh Pages Function are not built yet.
 
 ```mermaid
 flowchart LR
@@ -9,17 +8,27 @@ flowchart LR
     NASS[USDA NASS QuickStats]
     GD[GDELT DOC 2.0]
   end
-  MCP[Custom MCP server<br/>3 unified tools]
-  OM --> MCP
-  NASS --> MCP
-  GD --> MCP
-  MCP --> FUSE[Risk fusion rules]
-  FUSE --> GHA[GitHub Actions cron<br/>writes data/latest.json, data/historical.json]
-  GHA --> REPO[(Repo JSON files)]
-  REPO --> ASTRO[Astro build<br/>Vue islands + Tailwind]
+  HTTP[pipeline/http.ts<br/>pacing, retries, redact]
+  OM --> HTTP
+  NASS --> HTTP
+  GD --> HTTP
+  HTTP --> FUSE[pipeline/fusion.ts<br/>fixed fusion rules]
+  FUSE --> WRITE[pipeline/write.ts<br/>parse, temp file, rename]
+  WRITE --> LIVE[(src/data/live<br/>report.json, sources.json, run-log.json)]
+  GHA[GitHub Actions cron, every 6 hours] --> HTTP
+  LIVE --> ASTRO[Astro build<br/>Vue islands + Tailwind]
+  FIX[(src/fixtures<br/>sample data)] -.-> ASTRO
   ASTRO --> CF[Cloudflare Pages]
-  CF --> FN[Pages Function<br/>live refresh, holds NASS key]
-  FN --> NASS
+  MCP[pipeline/mcp/server.ts<br/>get_weather, get_market, get_news] --> HTTP
+  KIRO[Kiro] --> MCP
 ```
 
-Constraints: one county (Story, IA), one crop (corn), no database, no auth. The NASS key stays in Pages Functions or GitHub secrets.
+## How the data flows
+- `npm run pipeline` (in Docker) fetches the three sources through one HTTP client, applies the fusion rules in `pipeline/fusion.ts` and writes `src/data/live/report.json`, `sources.json` and `run-log.json`. The page reads the same shapes it read from the sample fixtures.
+- Nothing is written unless both data files pass `parseReportFile` and `parseSourcesFile` and no file holds the API key. Files go to temp names first, then are renamed.
+- Weather failure stops the run. A NASS or GDELT failure leaves that signal empty and says so in the report.
+- The store (`src/lib/season-store.ts`) loads the live files when they exist, and the sample fixtures otherwise. `PUBLIC_DATA_SOURCE=fixture` forces the fixtures (tests and the round 1 to 4 browser checks use it). Only fixtures are labelled sample data.
+- `.github/workflows/refresh-data.yml` runs the pipeline every 6 hours, tests and builds, and commits `report.json` and `sources.json` only when the data changed beyond the run time. `run-log.json` is uploaded as an artifact.
+- The MCP server lets Kiro query the same three sources. It starts through `docker compose run -T`.
+
+Constraints: one county (Story, IA), one crop (corn), no database, no auth. The NASS key stays in the container environment, GitHub secrets or Pages Functions. It has no `PUBLIC_` prefix, so it cannot reach the client bundle.

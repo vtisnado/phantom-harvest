@@ -4,6 +4,7 @@ import { valueToZone } from './gauge';
 /** Thrown when report data is malformed. The message names the field path. */
 export class ReportParseError extends Error {
   readonly path: string;
+
   constructor(path: string, problem: string) {
     super(`${path}: ${problem}`);
     this.name = 'ReportParseError';
@@ -55,6 +56,45 @@ function zone(v: unknown, path: string, value: number): Zone {
 const TONES = ['bad', 'good', 'warn', 'now'];
 const SOURCES = ['weather', 'market', 'news'];
 
+/** Checks a history block and returns its years. Never repairs a value: a null entry stays null. */
+function parseHistory(input: unknown, path: string): number[] {
+  const h = rec(input, path);
+  const hy = arr(h.years, `${path}.years`);
+  if (hy.length === 0) fail(`${path}.years`, 'must not be empty');
+  hy.forEach((y, i) => {
+    int(y, `${path}.years[${i}]`);
+    if (i > 0 && (y as number) <= (hy[i - 1] as number)) fail(`${path}.years[${i}]`, 'must be ascending');
+  });
+  for (const key of ['rain', 'price', 'yield'] as const) {
+    const series = arr(h[key], `${path}.${key}`);
+    if (series.length !== hy.length) {
+      fail(`${path}.${key}`, `has ${series.length} entries but ${path}.years has ${hy.length}`);
+    }
+    series.forEach((v, i) => {
+      if (v !== null) num(v, `${path}.${key}[${i}]`);
+    });
+  }
+  return hy as number[];
+}
+
+function parseLinks(input: unknown, path: string): void {
+  const links = arr(input, path);
+  if (links.length > 3) fail(path, `has ${links.length} links, the most allowed is 3`);
+  links.forEach((l, j) => {
+    const lp = `${path}[${j}]`;
+    const link = rec(l, lp);
+    str(link.title, `${lp}.title`);
+    const url = str(link.url, `${lp}.url`);
+    let protocol = '';
+    try {
+      protocol = new URL(url).protocol;
+    } catch {
+      fail(`${lp}.url`, 'must be a full web address');
+    }
+    if (protocol !== 'http:' && protocol !== 'https:') fail(`${lp}.url`, 'must start with http or https');
+  });
+}
+
 function parseSeason(input: unknown, path: string): void {
   const s = rec(input, path);
   int(s.year, `${path}.year`);
@@ -76,13 +116,16 @@ function parseSeason(input: unknown, path: string): void {
   zone(soil.zone, `${path}.soil.zone`, soilGauge);
   str(soil.pill, `${path}.soil.pill`);
 
-  const news = rec(s.news, `${path}.news`);
-  const newsGauge = num(news.gauge, `${path}.news.gauge`, 0, 100);
-  str(news.title, `${path}.news.title`);
-  int(news.count, `${path}.news.count`, 0);
-  int(news.windowDays, `${path}.news.windowDays`, 1);
-  zone(news.zone, `${path}.news.zone`, newsGauge);
-  str(news.pill, `${path}.news.pill`);
+  // null means "no news signal for this season". It is never read as zero.
+  if (s.news !== null) {
+    const news = rec(s.news, `${path}.news`);
+    const newsGauge = num(news.gauge, `${path}.news.gauge`, 0, 100);
+    str(news.title, `${path}.news.title`);
+    int(news.count, `${path}.news.count`, 0);
+    int(news.windowDays, `${path}.news.windowDays`, 1);
+    zone(news.zone, `${path}.news.zone`, newsGauge);
+    str(news.pill, `${path}.news.pill`);
+  }
 
   arr(s.observations, `${path}.observations`).forEach((o, i) => {
     const p = `${path}.observations[${i}]`;
@@ -91,9 +134,15 @@ function parseSeason(input: unknown, path: string): void {
     str(obs.headline, `${p}.headline`);
     str(obs.detail, `${p}.detail`);
     str(obs.citation, `${p}.citation`);
+    if (obs.links !== undefined) parseLinks(obs.links, `${p}.links`);
   });
 
   num(s.specimenHealth, `${path}.specimenHealth`, 0, 1);
+
+  if (s.history !== undefined) {
+    const years = parseHistory(s.history, `${path}.history`);
+    if (!years.includes(s.year as number)) fail(`${path}.history.years`, `does not include the season year ${String(s.year)}`);
+  }
 }
 
 /**
@@ -104,6 +153,10 @@ export function parseReportFile(input: unknown): ReportFile {
   const f = rec(input, 'file');
   str(f._note, '_note');
   str(f.updatedLabel, 'updatedLabel');
+  if (f.generatedAt !== undefined) {
+    const at = str(f.generatedAt, 'generatedAt');
+    if (!/^\d{4}-\d{2}-\d{2}T/.test(at) || Number.isNaN(Date.parse(at))) fail('generatedAt', 'must be an ISO date and time');
+  }
 
   const seasons = arr(f.seasons, 'seasons');
   if (seasons.length === 0) fail('seasons', 'must not be empty');
@@ -121,27 +174,12 @@ export function parseReportFile(input: unknown): ReportFile {
     fail('seasons', `must contain exactly one season with tone "now", found ${nowCount}`);
   }
 
-  const h = rec(f.history, 'history');
-  const hy = arr(h.years, 'history.years');
-  if (hy.length === 0) fail('history.years', 'must not be empty');
-  hy.forEach((y, i) => {
-    int(y, `history.years[${i}]`);
-    if (i > 0 && (y as number) <= (hy[i - 1] as number)) fail(`history.years[${i}]`, 'must be ascending');
-  });
-  for (const key of ['rain', 'price', 'yield'] as const) {
-    const series = arr(h[key], `history.${key}`);
-    if (series.length !== hy.length) {
-      fail(`history.${key}`, `has ${series.length} entries but history.years has ${hy.length}`);
-    }
-    series.forEach((v, i) => {
-      if (v !== null) num(v, `history.${key}[${i}]`);
-    });
-  }
+  const hy = parseHistory(f.history, 'history');
 
   // A selected year must have a bar in the history charts.
   seasons.forEach((s, i) => {
     const y = (s as { year: number }).year;
-    if (!(hy as number[]).includes(y)) fail(`seasons[${i}].year`, `year ${y} is not in history.years`);
+    if (!hy.includes(y)) fail(`seasons[${i}].year`, `year ${y} is not in history.years`);
   });
 
   arr(f.actions, 'actions').forEach((a, i) => {
@@ -160,7 +198,6 @@ export function parseReportFile(input: unknown): ReportFile {
 export function parseSourcesFile(input: unknown): SourcesFile {
   const f = rec(input, 'file');
   str(f._note, '_note');
-
   const list = arr(f.sources, 'sources');
   if (list.length === 0) fail('sources', 'must not be empty');
   const seen = new Set<string>();
@@ -177,6 +214,5 @@ export function parseSourcesFile(input: unknown): SourcesFile {
       fail(`${p}.status`, 'must be "retrieved" or "unavailable"');
     }
   });
-
   return input as SourcesFile;
 }

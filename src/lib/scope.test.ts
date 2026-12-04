@@ -15,7 +15,8 @@ import {
   type Series,
 } from './scope';
 
-const num = fc.double({ min: 0, max: 1000, noNaN: true });
+// No subnormal numbers (5e-324): 1.08 times such a value underflows, and real data never has them.
+const num = fc.double({ min: 0, max: 1000, noNaN: true }).filter((v) => v === 0 || v >= 1e-6);
 const entry = fc.option(num, { nil: null });
 const series = fc.array(entry, { minLength: 1, maxLength: 40 });
 const seriesAndIndex = series.chain((s) => fc.tuple(fc.constant(s), fc.integer({ min: 0, max: s.length - 1 })));

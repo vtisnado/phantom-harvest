@@ -27,6 +27,21 @@ const view = computed(() => {
       pill: s.soil.pill,
     };
   }
+  // No news signal for this season (before 2017, or GDELT could not be used): empty gauge, "n/a", faint pill.
+  if (s.news === null) {
+    return {
+      value: null,
+      label: 'News alert level',
+      tag: 'PEST & DAMAGE SIGNAL',
+      title: 'News alert level',
+      rain: false,
+      num: 'n/a',
+      sep: '',
+      unit: '',
+      zone: null,
+      pill: 'No news data',
+    };
+  }
   return {
     value: s.news.gauge,
     label: s.news.title,

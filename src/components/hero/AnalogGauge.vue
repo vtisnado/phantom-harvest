@@ -13,8 +13,8 @@ import { store, surge } from '../../lib/season-store';
 import { useNeedle } from '../../lib/use-needle';
 
 const props = defineProps<{
-  /** Target value, 0 to 100. */
-  value: number;
+  /** Target value, 0 to 100. null means no data: no needle, no swing. */
+  value: number | null;
   /** Name used in the text alternative, for example "Risk score". */
   label: string;
   /** Draw LOW, MOD and HIGH labels (main gauge only). */
@@ -34,9 +34,11 @@ const value = toRef(props, 'value');
 // The token makes the needle swing again from zero on every season change.
 const { angle, display, live, replay } = useNeedle(value, root, toRef(store, 'replayToken'));
 
-const zone = computed(() => valueToZone(props.value));
-const zoneWord = computed(() => ({ low: 'low', mod: 'moderate', high: 'high' })[zone.value]);
-const ariaLabel = computed(() => `${props.label}: ${Math.round(props.value)} out of 100, ${zoneWord.value}`);
+const zone = computed(() => (props.value === null ? null : valueToZone(props.value)));
+const zoneWord = computed(() => (zone.value ? { low: 'low', mod: 'moderate', high: 'high' }[zone.value] : ''));
+const ariaLabel = computed(() =>
+  props.value === null ? `${props.label}: no data` : `${props.label}: ${Math.round(props.value)} out of 100, ${zoneWord.value}`,
+);
 
 const arcs = ZONE_ARCS.map((a) => ({ ...a, d: arcPath(a.from, a.to, RADIUS), color: ZONE_COLOR[a.zone] }));
 const tickList = ticks();
@@ -46,7 +48,9 @@ const zoneLabels = [
   { text: 'HIGH', value: 84, color: ZONE_COLOR.high },
 ].map((l) => ({ ...l, ...polar(l.value, RADIUS - 34) }));
 
-const readoutColor = computed(() => ({ low: 'var(--teal)', mod: 'var(--amber)', high: 'var(--red)' })[zone.value]);
+const readoutColor = computed(() =>
+  zone.value ? { low: 'var(--teal)', mod: 'var(--amber)', high: 'var(--red)' }[zone.value] : 'var(--ink-faint)',
+);
 const needleTransform = computed(() => `rotate(${angle.value.toFixed(3)} 100 100)`);
 
 function onEnter() {
@@ -57,7 +61,14 @@ defineExpose({ replay });
 </script>
 
 <template>
-  <div ref="root" class="gauge-wrap" data-gauge :data-live="live ? '' : undefined" @pointerenter="onEnter">
+  <div
+    ref="root"
+    class="gauge-wrap"
+    data-gauge
+    :data-empty="value === null ? '' : undefined"
+    :data-live="live ? '' : undefined"
+    @pointerenter="onEnter"
+  >
     <svg
       class="gauge"
       viewBox="0 0 200 110"
@@ -74,7 +85,7 @@ defineExpose({ replay });
         fill="none"
         :stroke="a.color"
         stroke-width="13"
-        opacity="0.9"
+        :opacity="value === null ? 0.25 : 0.9"
       />
       <line
         v-for="t in tickList"
@@ -101,7 +112,7 @@ defineExpose({ replay });
           letter-spacing="1"
         >{{ l.text }}</text>
       </template>
-      <g class="needle" :transform="needleTransform">
+      <g v-if="value !== null" class="needle" :transform="needleTransform">
         <path d="M97.6 100 L100 28 L102.4 100 Z" fill="#eef0fb" />
       </g>
       <circle cx="100" cy="100" r="8" fill="#20223f" stroke="#eef0fb" stroke-width="2" />
@@ -109,7 +120,8 @@ defineExpose({ replay });
     </svg>
 
     <div v-if="readout" class="readout" :style="{ color: readoutColor }" aria-hidden="true">
-      <span class="num">{{ display }}</span><span class="of">/ 100</span>
+      <template v-if="value === null"><span class="num">n/a</span></template>
+      <template v-else><span class="num">{{ display }}</span><span class="of">/ 100</span></template>
     </div>
   </div>
 </template>

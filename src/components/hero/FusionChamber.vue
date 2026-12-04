@@ -6,6 +6,8 @@ import AnalogGauge from './AnalogGauge.vue';
 import ArcCanvas from './ArcCanvas.vue';
 import ZonePill from './ZonePill.vue';
 
+// The news electrode goes dark when this season has no news signal.
+const dim = (id: string): boolean => id === 'news' && store.season.news === null;
 const inputs = [
   { id: 'weather', name: 'Weather', source: 'Open-Meteo', color: 'var(--src-weather)', delay: '0s' },
   { id: 'market', name: 'Market', source: 'USDA NASS', color: 'var(--src-market)', delay: '.6s' },
@@ -41,11 +43,12 @@ function onAnimationEnd(e: AnimationEvent) {
       <div v-for="inp in inputs" :key="inp.id" class="row">
         <div class="label">
           <b>{{ inp.name }}</b>
-          <small>{{ inp.source }}</small>
+          <small>{{ inp.source }}{{ dim(inp.id) ? ' · no data' : '' }}</small>
         </div>
         <span
           class="electrode"
           data-electrode
+          :data-dim="dim(inp.id) ? '' : undefined"
           :style="{ '--c': inp.color, animationDelay: inp.delay }"
         ></span>
       </div>
@@ -139,6 +142,11 @@ function onAnimationEnd(e: AnimationEvent) {
     0 0 0 4px color-mix(in srgb, var(--c) 18%, transparent),
     0 0 16px var(--c);
   animation: pulse 2.4s ease-in-out infinite;
+}
+.electrode[data-dim] {
+  opacity: 0.35;
+  animation: none;
+  box-shadow: none;
 }
 @keyframes pulse {
   0%,

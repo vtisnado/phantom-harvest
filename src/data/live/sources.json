@@ -1,0 +1,26 @@
+{
+  "_note": "Source statuses for the run on Dec 3, 2026. Endpoints are the real queries, without the API key.",
+  "sources": [
+    {
+      "id": "weather",
+      "name": "Open-Meteo Historical Weather",
+      "provides": "Daily rainfall and evapotranspiration for Story County, 2012 to 2026.",
+      "endpoint": "archive-api.open-meteo.com/v1/archive?latitude=42.04&longitude=-93.47&start_date=2012-01-01&end_date=2026-12-03&daily=precipitation_sum%2Cet0_fao_evapotranspiration&precipitation_unit=inch&timezone=America%2FChicago",
+      "status": "retrieved"
+    },
+    {
+      "id": "market",
+      "name": "USDA NASS QuickStats",
+      "provides": "Corn price received (Iowa) and corn yield per acre (Story County).",
+      "endpoint": "quickstats.nass.usda.gov/api/api_GET/?source_desc=SURVEY&commodity_desc=CORN&statisticcat_desc=PRICE+RECEIVED&short_desc=CORN%2C+GRAIN+-+PRICE+RECEIVED%2C+MEASURED+IN+%24+%2F+BU&agg_level_desc=STATE&state_alpha=IA&freq_desc=MONTHLY&year__GE=2012&format=JSON and quickstats.nass.usda.gov/api/api_GET/?source_desc=SURVEY&commodity_desc=CORN&statisticcat_desc=YIELD&short_desc=CORN%2C+GRAIN+-+YIELD%2C+MEASURED+IN+BU+%2F+ACRE&agg_level_desc=COUNTY&state_alpha=IA&county_ansi=169&year__GE=2012&format=JSON",
+      "status": "retrieved"
+    },
+    {
+      "id": "news",
+      "name": "GDELT news index",
+      "provides": "News about corn pests, storms and drought in Iowa, counted by day.",
+      "endpoint": "api.gdeltproject.org/api/v2/doc/doc?query=%28corn+OR+maize%29+%28drought+OR+pest+OR+pests+OR+rootworm+OR+derecho+OR+hail+OR+flooding+OR+%22crop+damage%22%29+Iowa+sourcelang%3Aenglish+-futures+-CBOT&mode=timelinevolraw&format=json&startdatetime=20170101000000&enddatetime=20260929235959",
+      "status": "retrieved"
+    }
+  ]
+}

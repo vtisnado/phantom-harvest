@@ -2,11 +2,12 @@
 import type { Zone } from '../../data/report-types';
 
 // Risk is always a word on a colored pill, never color alone.
-defineProps<{ zone: Zone; text: string }>();
+// A null zone is a faint pill for "no data".
+defineProps<{ zone: Zone | null; text: string }>();
 </script>
 
 <template>
-  <span class="pill" :class="`z-${zone}`">{{ text }}</span>
+  <span class="pill" :class="zone ? `z-${zone}` : 'z-none'">{{ text }}</span>
 </template>
 
 <style scoped>
@@ -21,4 +22,5 @@ defineProps<{ zone: Zone; text: string }>();
 .z-low { color: var(--teal); background: var(--teal-dim); }
 .z-mod { color: var(--amber); background: var(--amber-dim); }
 .z-high { color: var(--red); background: var(--red-dim); }
+.z-none { color: var(--ink-soft); background: var(--bg-soft); border: 1px dashed var(--line); }
 </style>

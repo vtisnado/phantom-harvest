@@ -40,7 +40,7 @@ function layout(): { sources: Source[]; hub: Pt } | null {
   const hb = hubEl.getBoundingClientRect();
   // The hub circle sits at (100,100) in a 200 x 110 viewBox.
   const hub = { x: hb.left - ox + hb.width / 2, y: hb.top - oy + (hb.height * 100) / 110 };
-  const sources = Array.from(host.querySelectorAll<HTMLElement>('[data-electrode]')).map((el) => {
+  const sources = Array.from(host.querySelectorAll<HTMLElement>('[data-electrode]:not([data-dim])')).map((el) => {
     const r = el.getBoundingClientRect();
     return {
       x: r.left - ox + r.width / 2,

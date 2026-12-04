@@ -16,6 +16,7 @@ services:
       - astro_cache:/app/.astro
     environment:
       - ASTRO_TELEMETRY_DISABLED=1
+      - NASS_API_KEY
   dev:
     <<: *app
     command: npm run dev -- --host 0.0.0.0 --port 4321
