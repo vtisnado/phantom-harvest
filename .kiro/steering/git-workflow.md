@@ -4,7 +4,7 @@ inclusion: always
 
 # Git workflow
 
-The repository uses `main` as its default branch. It has no remote and must stay that way.
+The repository uses `main` as its default branch. The owner added a GitHub remote and pushes. Kiro never pushes and never changes remotes.
 
 ## Hard limits
 

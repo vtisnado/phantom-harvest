@@ -63,6 +63,22 @@ function onResize() {
 
 let observer: IntersectionObserver | null = null;
 const states = new Map<string, SectionState>();
+/** True when the page cannot scroll any further down. */
+function atBottom(): boolean {
+  return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+}
+function updateActive() {
+  const links = navLinksSnapshot();
+  activeId.value = pickActive([...states.values()], activeId.value, { atBottom: atBottom(), lastId: links[links.length - 1] ?? null });
+}
+let scrollRaf = 0;
+function onScroll() {
+  if (scrollRaf) return;
+  scrollRaf = requestAnimationFrame(() => {
+    scrollRaf = 0;
+    if (states.size > 0) updateActive();
+  });
+}
 
 onMounted(() => {
   window.addEventListener('beforeinstallprompt', onBeforeInstall);
@@ -78,10 +94,11 @@ onMounted(() => {
             top: entry.boundingClientRect.top,
           });
         }
-        activeId.value = pickActive([...states.values()], activeId.value);
+        updateActive();
       },
       { rootMargin: '-35% 0px -55% 0px' },
     );
+    window.addEventListener('scroll', onScroll, { passive: true });
     for (const link of navLinksSnapshot()) {
       const el = document.getElementById(link);
       if (el) observer.observe(el);
@@ -98,6 +115,8 @@ function navLinksSnapshot(): string[] {
 onBeforeUnmount(() => {
   window.removeEventListener('beforeinstallprompt', onBeforeInstall);
   window.removeEventListener('resize', onResize);
+  window.removeEventListener('scroll', onScroll);
+  if (scrollRaf) cancelAnimationFrame(scrollRaf);
   observer?.disconnect();
 });
 </script>

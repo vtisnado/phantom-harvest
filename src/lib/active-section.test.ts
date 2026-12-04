@@ -27,4 +27,22 @@ describe('pickActive', () => {
     ];
     expect(pickActive(states, null)).toBe('why');
   });
+
+  it('picks the last section when the page is scrolled to the bottom', () => {
+    const states = [
+      { id: 'history', isIntersecting: true, top: 120 },
+      { id: 'sources', isIntersecting: false, top: 640 },
+    ];
+    expect(pickActive(states, 'history', { atBottom: true, lastId: 'sources' })).toBe('sources');
+    expect(pickActive([], 'history', { atBottom: true, lastId: 'sources' })).toBe('sources');
+  });
+
+  it('ignores the bottom rule when the page is not at the bottom', () => {
+    const states = [
+      { id: 'history', isIntersecting: true, top: 120 },
+      { id: 'sources', isIntersecting: false, top: 640 },
+    ];
+    expect(pickActive(states, 'history', { atBottom: false, lastId: 'sources' })).toBe('history');
+    expect(pickActive(states, 'history', { atBottom: true, lastId: null })).toBe('history');
+  });
 });

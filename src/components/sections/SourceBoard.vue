@@ -87,7 +87,14 @@ summary::-webkit-details-marker {
   margin-left: -2px;
 }
 
+/* The name wraps on narrow screens; the status always stays on one line. */
+.name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .status {
+  flex: none;
+  white-space: nowrap;
   margin-left: 0.4rem;
   font-family: var(--font-mono);
   font-size: 0.72rem;

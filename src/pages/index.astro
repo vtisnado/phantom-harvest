@@ -6,7 +6,6 @@ import StitchDivider from '../components/StitchDivider.astro';
 import LabNotebook from '../components/sections/LabNotebook.vue';
 import TestTubeChecklist from '../components/sections/TestTubeChecklist.vue';
 import Oscilloscope from '../components/sections/Oscilloscope.vue';
-import KnifeSwitchSubscribe from '../components/sections/KnifeSwitchSubscribe.vue';
 import SourceBoard from '../components/sections/SourceBoard.vue';
 import SpecimenChamber from '../components/specimen/SpecimenChamber.vue';
 import TimeMachine from '../components/TimeMachine.vue';
@@ -60,12 +59,6 @@ const counts = {
       <Oscilloscope client:visible={{ rootMargin: '200px' }} kind="price" />
       <Oscilloscope client:visible={{ rootMargin: '200px' }} kind="yield" />
     </div>
-  </section>
-
-  <StitchDivider />
-
-  <section aria-label="Subscribe">
-    <KnifeSwitchSubscribe client:visible />
   </section>
 
   <StitchDivider />

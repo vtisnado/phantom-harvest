@@ -27,7 +27,12 @@
       </p>
     </details>
 
-    <p class="credit">3D model: "Ear of corn" by Poly by Google, CC-BY 4.0.</p>
+    <p class="credit">
+      3D model: "<a href="https://poly.pizza/m/3zsUEPnTdFt" target="_blank" rel="noopener noreferrer">Ear of corn</a>"
+      by Poly by Google,
+      <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>,
+      via Poly Pizza.
+    </p>
   </div>
 </footer>
 
@@ -89,5 +94,19 @@
     font-family: var(--font-mono);
     font-size: 0.7rem;
     color: var(--ink-soft);
+  }
+  .credit a {
+    color: var(--ink-soft);
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 3px;
+  }
+  .credit a:hover { text-decoration-color: var(--lab); color: var(--ink); }
+  /* Touch screens: the Methodology summary is at least 44px tall (more padding, same marker and text).
+     Desktop keeps its look. */
+  @media (pointer: coarse) {
+    .method summary {
+      padding: 0.875rem 0;
+    }
   }
 </style>

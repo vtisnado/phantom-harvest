@@ -22,3 +22,4 @@ Decisions and reasons. Newest last.
 | 2016 keeps "Record" | Story County's 2016 yield (211.9 bu/acre) is the highest of 2012 to 2016. The dry early weather with a record yield is a useful lesson. |
 | 2019 is "Late start" | Wet weather delayed planting before Jun 1, which the Jun 1 window does not cover. "Too wet" would contradict the readings. |
 | Workflow commits only real data changes | Run time and run log change every run. The workflow compares report.json and sources.json without `updatedLabel` and `generatedAt` and keeps the run log as an artifact. |
+| Subscribe block removed for this release | No email service exists yet. The knife switch stays in design-system.md as visual vocabulary. |

@@ -142,13 +142,20 @@ function onChange(id: string) {
   border-radius: 12px;
   background: var(--card);
   cursor: pointer;
-  transition: opacity 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
+/* Done: dimmed with token colors, not opacity, so text stays above 4.5:1
+   (title --ink-soft 8.3:1, detail and due --ink-faint 5.6:1 on --bg-soft). */
 .card.done {
-  opacity: 0.5;
+  background: var(--bg-soft);
 }
 .card.done .title {
+  color: var(--ink-soft);
   text-decoration: line-through;
+}
+.card.done .detail,
+.card.done .due {
+  color: var(--ink-faint);
 }
 
 .tubewrap {
