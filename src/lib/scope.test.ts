@@ -15,8 +15,8 @@ import {
   type Series,
 } from './scope';
 
-// No subnormal numbers (5e-324): 1.08 times such a value underflows, and real data never has them.
-const num = fc.double({ min: 0, max: 1000, noNaN: true }).filter((v) => v === 0 || v >= 1e-6);
+// The full range, including tiny positive values such as 5e-324 (this caught a bar-height bug).
+const num = fc.double({ min: 0, max: 1000, noNaN: true });
 const entry = fc.option(num, { nil: null });
 const series = fc.array(entry, { minLength: 1, maxLength: 40 });
 const seriesAndIndex = series.chain((s) => fc.tuple(fc.constant(s), fc.integer({ min: 0, max: s.length - 1 })));
@@ -103,6 +103,11 @@ describe('barHeights (properties)', () => {
         return nullsEmpty && max < 100;
       }),
     );
+  });
+
+  it('keeps the headroom for the smallest positive number (5e-324)', () => {
+    expect(barHeights([5e-324])[0]).toBeLessThan(100);
+    expect(baselineHeight(5e-324, [5e-324])).toBeLessThan(100);
   });
 
   it('draws the baseline on the same scale', () => {

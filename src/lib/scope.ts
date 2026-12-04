@@ -67,14 +67,15 @@ export function chipFor(kind: ScopeKind, value: number | null, avg: number | nul
 }
 
 /**
- * Bar heights in percent: value / (max * 1.08) * 100, so the tallest bar stays
- * below 100%. Null years are 0.
+ * Bar heights in percent: (value / max) / 1.08 * 100, so the tallest bar stays
+ * below 100%. Null years are 0. Dividing by the maximum first keeps the headroom
+ * even for a tiny maximum: max * 1.08 rounds back to max when max is 5e-324.
  */
 export function barHeights(values: Series): number[] {
   const max = maxOf(values);
   return values.map((v) => {
     if (!isNum(v) || max === null || max <= 0) return 0;
-    return clamp((v / (max * HEADROOM)) * 100, 0, 100);
+    return clamp((v / max / HEADROOM) * 100, 0, 100);
   });
 }
 
@@ -82,7 +83,7 @@ export function barHeights(values: Series): number[] {
 export function baselineHeight(avg: number | null, values: Series): number | null {
   const max = maxOf(values);
   if (avg === null || max === null || max <= 0) return null;
-  return clamp((avg / (max * HEADROOM)) * 100, 0, 100);
+  return clamp((avg / max / HEADROOM) * 100, 0, 100);
 }
 
 export interface AxisLabel {
