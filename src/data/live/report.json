@@ -1,7 +1,7 @@
 {
-  "_note": "Real data from Open-Meteo, USDA NASS and GDELT, built by the data pipeline on Dec 7, 2026. Every number is in sources.json and run-log.json.",
-  "updatedLabel": "Dec 7, 2026 · 8:02 PM",
-  "generatedAt": "2026-12-08T02:02:37.304Z",
+  "_note": "Real data from Open-Meteo, USDA NASS and GDELT, built by the data pipeline on Dec 8, 2026. Every number is in sources.json and run-log.json.",
+  "updatedLabel": "Dec 8, 2026 · 12:31 PM",
+  "generatedAt": "2026-12-08T18:31:31.027Z",
   "seasons": [
     {
       "year": 2012,
@@ -28,25 +28,25 @@
           "source": "weather",
           "headline": "Rainfall is 68% below the 2012 to 2026 average",
           "detail": "Rain from Jun 1 to Jul 14 totaled 2.4 inches, versus 7.5 inches on average over the other seasons from 2012 to 2026.",
-          "citation": "Open-Meteo Historical Weather · daily precipitation_sum · retrieved Dec 7, 2026"
+          "citation": "Open-Meteo Historical Weather · daily precipitation_sum · retrieved Dec 8, 2026"
         },
         {
           "source": "weather",
           "headline": "Fields are losing water faster than rain replaces it",
           "detail": "From Jun 1 to Jul 14, about 10.6 inches could evaporate or be used by plants (evapotranspiration), while 2.4 inches of rain fell.",
-          "citation": "Open-Meteo Historical Weather · daily et0_fao_evapotranspiration and precipitation_sum · retrieved Dec 7, 2026"
+          "citation": "Open-Meteo Historical Weather · daily et0_fao_evapotranspiration and precipitation_sum · retrieved Dec 8, 2026"
         },
         {
           "source": "market",
           "headline": "Corn price is 34% above the 2012 to 2026 average",
           "detail": "The Iowa price received in June 2012 was $6.37 per bushel. The average of the other seasons' June prices is $4.74. Story County yield for 2012: 157.6 bushels per acre.",
-          "citation": "USDA NASS QuickStats · Iowa corn PRICE RECEIVED, $ / BU, monthly; Story County corn grain YIELD, BU / ACRE, annual · retrieved Dec 7, 2026"
+          "citation": "USDA NASS QuickStats · Iowa corn PRICE RECEIVED, $ / BU, monthly; Story County corn grain YIELD, BU / ACRE, annual · retrieved Dec 8, 2026"
         },
         {
           "source": "news",
           "headline": "No news archive for 2012",
           "detail": "GDELT's article search starts in January 2017, so the score for this season uses weather only.",
-          "citation": "GDELT news index · DOC 2.0 article search, which starts in January 2017 · retrieved Dec 7, 2026"
+          "citation": "GDELT news index · DOC 2.0 article search, which starts in January 2017 · retrieved Dec 8, 2026"
         }
       ],
       "specimenHealth": 0.1,
@@ -146,25 +146,25 @@
           "source": "weather",
           "headline": "Rainfall is 29% below the 2012 to 2026 average",
           "detail": "Rain from Jun 1 to Jul 14 totaled 5.2 inches, versus 7.3 inches on average over the other seasons from 2012 to 2026.",
-          "citation": "Open-Meteo Historical Weather · daily precipitation_sum · retrieved Dec 7, 2026"
+          "citation": "Open-Meteo Historical Weather · daily precipitation_sum · retrieved Dec 8, 2026"
         },
         {
           "source": "weather",
           "headline": "Fields are losing water faster than rain replaces it",
           "detail": "From Jun 1 to Jul 14, about 9.4 inches could evaporate or be used by plants (evapotranspiration), while 5.2 inches of rain fell.",
-          "citation": "Open-Meteo Historical Weather · daily et0_fao_evapotranspiration and precipitation_sum · retrieved Dec 7, 2026"
+          "citation": "Open-Meteo Historical Weather · daily et0_fao_evapotranspiration and precipitation_sum · retrieved Dec 8, 2026"
         },
         {
           "source": "market",
           "headline": "Corn price is 24% below the 2012 to 2026 average",
           "detail": "The Iowa price received in June 2016 was $3.75 per bushel. The average of the other seasons' June prices is $4.93. Story County yield for 2016: 211.9 bushels per acre.",
-          "citation": "USDA NASS QuickStats · Iowa corn PRICE RECEIVED, $ / BU, monthly; Story County corn grain YIELD, BU / ACRE, annual · retrieved Dec 7, 2026"
+          "citation": "USDA NASS QuickStats · Iowa corn PRICE RECEIVED, $ / BU, monthly; Story County corn grain YIELD, BU / ACRE, annual · retrieved Dec 8, 2026"
         },
         {
           "source": "news",
           "headline": "No news archive for 2016",
           "detail": "GDELT's article search starts in January 2017, so the score for this season uses weather only.",
-          "citation": "GDELT news index · DOC 2.0 article search, which starts in January 2017 · retrieved Dec 7, 2026"
+          "citation": "GDELT news index · DOC 2.0 article search, which starts in January 2017 · retrieved Dec 8, 2026"
         }
       ],
       "specimenHealth": 0.23,
@@ -271,19 +271,19 @@
           "source": "weather",
           "headline": "Rainfall is 26% below the 2012 to 2026 average",
           "detail": "Rain from Jun 1 to Jul 14 totaled 5.4 inches, versus 7.3 inches on average over the other seasons from 2012 to 2026.",
-          "citation": "Open-Meteo Historical Weather · daily precipitation_sum · retrieved Dec 7, 2026"
+          "citation": "Open-Meteo Historical Weather · daily precipitation_sum · retrieved Dec 8, 2026"
         },
         {
           "source": "weather",
           "headline": "Fields are losing water faster than rain replaces it",
           "detail": "From Jun 1 to Jul 14, about 8.2 inches could evaporate or be used by plants (evapotranspiration), while 5.4 inches of rain fell.",
-          "citation": "Open-Meteo Historical Weather · daily et0_fao_evapotranspiration and precipitation_sum · retrieved Dec 7, 2026"
+          "citation": "Open-Meteo Historical Weather · daily et0_fao_evapotranspiration and precipitation_sum · retrieved Dec 8, 2026"
         },
         {
           "source": "market",
           "headline": "Corn price is 20% below the 2012 to 2026 average",
           "detail": "The Iowa price received in June 2019 was $3.95 per bushel. The average of the other seasons' June prices is $4.92. Story County yield for 2019: 189.3 bushels per acre.",
-          "citation": "USDA NASS QuickStats · Iowa corn PRICE RECEIVED, $ / BU, monthly; Story County corn grain YIELD, BU / ACRE, annual · retrieved Dec 7, 2026"
+          "citation": "USDA NASS QuickStats · Iowa corn PRICE RECEIVED, $ / BU, monthly; Story County corn grain YIELD, BU / ACRE, annual · retrieved Dec 8, 2026"
         },
         {
           "source": "news",
@@ -410,19 +410,19 @@
           "source": "weather",
           "headline": "Rainfall is 24% below the 2012 to 2026 average",
           "detail": "Rain from Jun 1 to Aug 13 totaled 7.9 inches, versus 10.4 inches on average over the other seasons from 2012 to 2026.",
-          "citation": "Open-Meteo Historical Weather · daily precipitation_sum · retrieved Dec 7, 2026"
+          "citation": "Open-Meteo Historical Weather · daily precipitation_sum · retrieved Dec 8, 2026"
         },
         {
           "source": "weather",
           "headline": "Fields are losing water faster than rain replaces it",
           "detail": "From Jun 1 to Aug 13, about 14.9 inches could evaporate or be used by plants (evapotranspiration), while 7.9 inches of rain fell.",
-          "citation": "Open-Meteo Historical Weather · daily et0_fao_evapotranspiration and precipitation_sum · retrieved Dec 7, 2026"
+          "citation": "Open-Meteo Historical Weather · daily et0_fao_evapotranspiration and precipitation_sum · retrieved Dec 8, 2026"
         },
         {
           "source": "market",
           "headline": "Corn price is 36% below the 2012 to 2026 average",
           "detail": "The Iowa price received in July 2020 was $3.14 per bushel. The average of the other seasons' July prices is $4.94. Story County yield for 2020: 148.4 bushels per acre.",
-          "citation": "USDA NASS QuickStats · Iowa corn PRICE RECEIVED, $ / BU, monthly; Story County corn grain YIELD, BU / ACRE, annual · retrieved Dec 7, 2026"
+          "citation": "USDA NASS QuickStats · Iowa corn PRICE RECEIVED, $ / BU, monthly; Story County corn grain YIELD, BU / ACRE, annual · retrieved Dec 8, 2026"
         },
         {
           "source": "news",
@@ -542,25 +542,25 @@
           "source": "weather",
           "headline": "Rainfall is 85% above the 2012 to 2026 average",
           "detail": "Rain from Jun 1 to Sep 29 totaled 27.8 inches, versus 15.0 inches on average over the other seasons from 2012 to 2026.",
-          "citation": "Open-Meteo Historical Weather · daily precipitation_sum · retrieved Dec 7, 2026"
+          "citation": "Open-Meteo Historical Weather · daily precipitation_sum · retrieved Dec 8, 2026"
         },
         {
           "source": "weather",
           "headline": "Rain is keeping up with water loss",
           "detail": "From Jun 1 to Sep 29, 27.8 inches of rain fell and about 19.0 inches could evaporate or be used by plants (evapotranspiration).",
-          "citation": "Open-Meteo Historical Weather · daily et0_fao_evapotranspiration and precipitation_sum · retrieved Dec 7, 2026"
+          "citation": "Open-Meteo Historical Weather · daily et0_fao_evapotranspiration and precipitation_sum · retrieved Dec 8, 2026"
         },
         {
           "source": "market",
           "headline": "Corn price is 5% below the 2012 to 2026 average",
           "detail": "The Iowa price received in August 2026 was $4.44 per bushel. The average of the other seasons' August prices is $4.68. Story County yield for 2026 is not available: USDA NASS has not published this value yet.",
-          "citation": "USDA NASS QuickStats · Iowa corn PRICE RECEIVED, $ / BU, monthly; Story County corn grain YIELD, BU / ACRE, annual · retrieved Dec 7, 2026"
+          "citation": "USDA NASS QuickStats · Iowa corn PRICE RECEIVED, $ / BU, monthly; Story County corn grain YIELD, BU / ACRE, annual · retrieved Dec 8, 2026"
         },
         {
           "source": "news",
           "headline": "News could not be confirmed for this window",
           "detail": "GDELT left 5 days out of its daily counts and rate-limited our checks of those days, so this season uses weather only.",
-          "citation": "GDELT news index · DOC 2.0 timelinevolraw and artlist · retrieved Dec 7, 2026"
+          "citation": "GDELT news index · DOC 2.0 timelinevolraw and artlist · retrieved Dec 8, 2026"
         }
       ],
       "specimenHealth": 0.1,
