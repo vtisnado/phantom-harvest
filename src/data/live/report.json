@@ -1,7 +1,7 @@
 {
   "_note": "Real data from Open-Meteo, USDA NASS and GDELT, built by the data pipeline on Dec 7, 2026. Every number is in sources.json and run-log.json.",
-  "updatedLabel": "Dec 7, 2026 · 2:18 AM",
-  "generatedAt": "2026-12-07T08:18:11.270Z",
+  "updatedLabel": "Dec 7, 2026 · 8:02 PM",
+  "generatedAt": "2026-12-08T02:02:37.304Z",
   "seasons": [
     {
       "year": 2012,
@@ -527,7 +527,7 @@
         "score": 100,
         "zone": "high",
         "title": "🔥 High risk: too wet",
-        "text": "Rain since Jun 1 is 85% above the 2012 to 2026 average. News was unavailable for this run. The growing season closed on Sep 30, so this is its final reading.",
+        "text": "Rain since Jun 1 is 85% above the 2012 to 2026 average. GDELT rate-limited our news checks for this window, so this season has no news signal. The growing season closed on Sep 30, so this is its final reading.",
         "pill": "High · final reading"
       },
       "soil": {
@@ -558,9 +558,9 @@
         },
         {
           "source": "news",
-          "headline": "News was unavailable for this run",
-          "detail": "We could not get this season's news from GDELT on this run, so this season has no news signal. Other seasons show news saved from earlier GDELT runs. We never guess a value when a source fails.",
-          "citation": "GDELT news index · DOC 2.0 · request failed · retrieved Dec 7, 2026"
+          "headline": "News could not be confirmed for this window",
+          "detail": "GDELT left 5 days out of its daily counts and rate-limited our checks of those days, so this season uses weather only.",
+          "citation": "GDELT news index · DOC 2.0 timelinevolraw and artlist · retrieved Dec 7, 2026"
         }
       ],
       "specimenHealth": 0.1,
