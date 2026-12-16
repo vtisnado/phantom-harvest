@@ -1,7 +1,7 @@
 {
   "_note": "Real data from Open-Meteo, USDA NASS and GDELT, built by the data pipeline on Dec 16, 2026. Every number is in sources.json and run-log.json.",
-  "updatedLabel": "Dec 16, 2026 · 2:36 AM",
-  "generatedAt": "2026-12-16T08:36:33.677Z",
+  "updatedLabel": "Dec 16, 2026 · 3:05 PM",
+  "generatedAt": "2026-12-16T21:05:55.579Z",
   "seasons": [
     {
       "year": 2012,
@@ -415,7 +415,7 @@
         {
           "source": "weather",
           "headline": "Fields are losing water faster than rain replaces it",
-          "detail": "From Jun 1 to Aug 13, about 14.9 inches could evaporate or be used by plants (evapotranspiration), while 7.9 inches of rain fell.",
+          "detail": "From Jun 1 to Aug 13, about 15.0 inches could evaporate or be used by plants (evapotranspiration), while 7.9 inches of rain fell.",
           "citation": "Open-Meteo Historical Weather · daily et0_fao_evapotranspiration and precipitation_sum · retrieved Dec 16, 2026"
         },
         {
