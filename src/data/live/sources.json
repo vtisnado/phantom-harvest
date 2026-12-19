@@ -20,7 +20,8 @@
       "name": "GDELT news index",
       "provides": "News about corn pests, storms and drought in Iowa, counted by day.",
       "endpoint": "api.gdeltproject.org/api/v2/doc/doc?query=%28corn+OR+maize%29+%28drought+OR+pest+OR+pests+OR+rootworm+OR+derecho+OR+hail+OR+flooding+OR+%22crop+damage%22%29+Iowa+sourcelang%3Aenglish+-futures+-CBOT&mode=timelinevolraw&format=json&startdatetime=20170101000000&enddatetime=20260929235959",
-      "status": "retrieved"
+      "status": "unavailable",
+      "detail": "GDELT limited or refused our requests on this run, so 2026 has no news signal. 2019 and 2020 show news saved from earlier GDELT runs, each with its own retrieval date. We never guess a value when a source fails."
     }
   ]
 }
