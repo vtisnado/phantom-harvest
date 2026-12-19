@@ -54,5 +54,78 @@
       "linksRetrieved": "2026-12-04"
     }
   },
-  "windows": {}
+  "windows": {
+    "2017-09-16|2017-09-29": {
+      "query": "(corn OR maize) (drought OR pest OR pests OR rootworm OR derecho OR hail OR flooding OR \"crop damage\") Iowa sourcelang:english -futures -CBOT",
+      "from": "2017-09-16",
+      "to": "2017-09-29",
+      "count": 114,
+      "leftOutDays": 0,
+      "retrieved": "2026-12-19"
+    },
+    "2018-09-16|2018-09-29": {
+      "query": "(corn OR maize) (drought OR pest OR pests OR rootworm OR derecho OR hail OR flooding OR \"crop damage\") Iowa sourcelang:english -futures -CBOT",
+      "from": "2018-09-16",
+      "to": "2018-09-29",
+      "count": 68,
+      "leftOutDays": 0,
+      "retrieved": "2026-12-19"
+    },
+    "2019-09-16|2019-09-29": {
+      "query": "(corn OR maize) (drought OR pest OR pests OR rootworm OR derecho OR hail OR flooding OR \"crop damage\") Iowa sourcelang:english -futures -CBOT",
+      "from": "2019-09-16",
+      "to": "2019-09-29",
+      "count": 201,
+      "leftOutDays": 0,
+      "retrieved": "2026-12-19"
+    },
+    "2020-09-16|2020-09-29": {
+      "query": "(corn OR maize) (drought OR pest OR pests OR rootworm OR derecho OR hail OR flooding OR \"crop damage\") Iowa sourcelang:english -futures -CBOT",
+      "from": "2020-09-16",
+      "to": "2020-09-29",
+      "count": 174,
+      "leftOutDays": 0,
+      "retrieved": "2026-12-19"
+    },
+    "2021-09-16|2021-09-29": {
+      "query": "(corn OR maize) (drought OR pest OR pests OR rootworm OR derecho OR hail OR flooding OR \"crop damage\") Iowa sourcelang:english -futures -CBOT",
+      "from": "2021-09-16",
+      "to": "2021-09-29",
+      "count": 87,
+      "leftOutDays": 0,
+      "retrieved": "2026-12-19"
+    },
+    "2022-09-16|2022-09-29": {
+      "query": "(corn OR maize) (drought OR pest OR pests OR rootworm OR derecho OR hail OR flooding OR \"crop damage\") Iowa sourcelang:english -futures -CBOT",
+      "from": "2022-09-16",
+      "to": "2022-09-29",
+      "count": 121,
+      "leftOutDays": 0,
+      "retrieved": "2026-12-19"
+    },
+    "2023-09-16|2023-09-29": {
+      "query": "(corn OR maize) (drought OR pest OR pests OR rootworm OR derecho OR hail OR flooding OR \"crop damage\") Iowa sourcelang:english -futures -CBOT",
+      "from": "2023-09-16",
+      "to": "2023-09-29",
+      "count": 132,
+      "leftOutDays": 0,
+      "retrieved": "2026-12-19"
+    },
+    "2024-09-16|2024-09-29": {
+      "query": "(corn OR maize) (drought OR pest OR pests OR rootworm OR derecho OR hail OR flooding OR \"crop damage\") Iowa sourcelang:english -futures -CBOT",
+      "from": "2024-09-16",
+      "to": "2024-09-29",
+      "count": 78,
+      "leftOutDays": 0,
+      "retrieved": "2026-12-19"
+    },
+    "2025-09-16|2025-09-29": {
+      "query": "(corn OR maize) (drought OR pest OR pests OR rootworm OR derecho OR hail OR flooding OR \"crop damage\") Iowa sourcelang:english -futures -CBOT",
+      "from": "2025-09-16",
+      "to": "2025-09-29",
+      "count": 19,
+      "leftOutDays": 0,
+      "retrieved": "2026-12-19"
+    }
+  }
 }
