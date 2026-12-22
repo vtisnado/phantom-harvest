@@ -1,7 +1,7 @@
 {
   "_note": "Real data from Open-Meteo, USDA NASS and GDELT, built by the data pipeline on Dec 22, 2026. Every number is in sources.json and run-log.json.",
-  "updatedLabel": "Dec 22, 2026 · 8:05 AM",
-  "generatedAt": "2026-12-22T14:05:35.206Z",
+  "updatedLabel": "Dec 22, 2026 · 5:09 PM",
+  "generatedAt": "2026-12-22T23:09:50.004Z",
   "seasons": [
     {
       "year": 2012,
@@ -524,11 +524,11 @@
       "tone": "now",
       "label": "now",
       "risk": {
-        "score": 62,
-        "zone": "mod",
-        "title": "⚠️ Moderate risk: too wet",
-        "text": "Rain since Jun 1 is 85% above the 2012 to 2026 average. News coverage is below its usual level. The growing season closed on Sep 30, so this is its final reading.",
-        "pill": "Moderate · final reading"
+        "score": 100,
+        "zone": "high",
+        "title": "🔥 High risk: too wet",
+        "text": "Rain since Jun 1 is 85% above the 2012 to 2026 average. News was unavailable for this run. The growing season closed on Sep 30, so this is its final reading.",
+        "pill": "High · final reading"
       },
       "soil": {
         "gauge": 100,
@@ -536,14 +536,7 @@
         "zone": "high",
         "pill": "Much wetter than usual"
       },
-      "news": {
-        "gauge": 4,
-        "title": "News alert level",
-        "count": 17,
-        "windowDays": 14,
-        "zone": "low",
-        "pill": "Normal coverage"
-      },
+      "news": null,
       "observations": [
         {
           "source": "weather",
@@ -565,12 +558,12 @@
         },
         {
           "source": "news",
-          "headline": "17 news reports about corn trouble in Iowa in 14 days",
-          "detail": "GDELT counted 17 articles from Sep 16 to Sep 29. That is below its usual level. 5 days in this window had no matching articles. The usual level is 114 articles, the median of the same days in 9 other years since 2017. Article links were not available for this run.",
-          "citation": "GDELT news index · DOC 2.0 timelinevolraw and artlist, Sep 16 to Sep 29 · query: (corn OR maize) (drought OR pest OR pests OR rootworm OR derecho OR hail OR flooding OR \"crop damage\") Iowa sourcelang:english -futures -CBOT · retrieved Dec 22, 2026"
+          "headline": "News was unavailable for this run",
+          "detail": "We could not get this season's news from GDELT on this run, so this season has no news signal. Other seasons show news saved from earlier GDELT runs. We never guess a value when a source fails.",
+          "citation": "GDELT news index · DOC 2.0 · request failed · retrieved Dec 22, 2026"
         }
       ],
-      "specimenHealth": 0.48,
+      "specimenHealth": 0.1,
       "history": {
         "years": [
           2012,
@@ -721,10 +714,22 @@
       "due": "Before spring planting"
     },
     {
+      "id": "walk-fields",
+      "title": "Review this season's problem areas",
+      "detail": "The season closed at high risk. Note where the crop struggled, so you can plan for next year.",
+      "due": "Before spring planting"
+    },
+    {
       "id": "hold-sales",
       "title": "Hold selling decisions for now",
       "detail": "The corn price is 5% below average (USDA NASS). There is no need to sell into a low price in a hurry.",
       "due": "Before your next sale"
+    },
+    {
+      "id": "extension",
+      "title": "Call your local extension office",
+      "detail": "If you find damage, they can confirm the cause and recommend treatment.",
+      "due": "Only if damage is found"
     }
   ]
 }
